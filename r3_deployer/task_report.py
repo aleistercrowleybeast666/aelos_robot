@@ -721,6 +721,8 @@ def _route_notes(result):
         if type(tag) is int and policy in ("continue_estimated", "hold_load_for_placement"):
             nominal = policy == "continue_estimated" or tag == 5 and corridor.get("release_protocol_completed") is True
             followup = "已记录，按预定路线继续" if nominal else "保持持物，放物区未确认"
+            if tag == 2 and policy == "continue_estimated":
+                followup = "入口直行结束时仍待确认右跨起点"
             cause = entry.get("cause")
             if cause in ("temporary_camera_gap","camera_stream_unhealthy"):
                 summary = f"Tag {tag} 扫码流暂未恢复"
@@ -733,7 +735,9 @@ def _route_notes(result):
         tag = _as_dict(fallback).get("tag_id")
         if type(tag) is int:
             detail = TaskReport_Message(_as_dict(fallback).get("detail") or "未取得稳定的视觉位姿")
-            line = f"Tag {tag} · {detail} · 已转入该段剩余的预设动作"
+            line = f"Tag {tag} · {detail}"
+            if tag != 2:
+                line += " · 已转入该段剩余的预设动作"
             if line not in lines:
                 lines.append(line)
     for leg in corridor.get("legs") or ():
@@ -744,7 +748,19 @@ def _route_notes(result):
         recheck = _as_dict(leg.get("tag2_departure_recheck"))
         far_reframe = _as_dict(leg.get("tag2_far_reframe"))
         reframe = far_reframe or _as_dict(leg.get("tag2_close_reframe"))
-        if reframe.get("completed_steps") == 2:
+        shortfall = _as_dict(far_reframe.get("entry_shortfall"))
+        if shortfall:
+            gap = shortfall.get("minimum_shortfall_m")
+            cue = (f"由 Tag 1 距离和已走步数估算，直行至少还差 {gap*100:.1f} cm"
+                   if type(gap) in (int, float) and math.isfinite(gap) else "根据 Tag 1 距离和已走步数找码")
+            if far_reframe.get("completed_steps") == 2:
+                outcome = {"recovered": "在新位置重新读到 Tag 2",
+                           "distance_unconfirmed": "在新位置重读仍未确认 Tag 2"}.get(
+                               far_reframe.get("status"), "新位置复扫结果待确认")
+                lines.append(f"Tag 2 进近探步 · {cue} · 已前进 2 步 · {outcome}")
+            else:
+                lines.append(f"Tag 2 进近探步 · {cue} · 前进两步尚无完成回执")
+        elif reframe.get("completed_steps") == 2:
             distance = reframe.get("before_distance_m")
             depth = f"距码约 {distance*100:.1f} cm · " if type(distance) in (int,float) and math.isfinite(distance) else ""
             outcome = "已取得新帧" if reframe.get("status") == "recovered" else "复扫仍待确认"
@@ -753,6 +769,8 @@ def _route_notes(result):
         if recheck.get("status") == "recovered":
             if not reframe:
                 lines.append("右跨前已重扫 Tag 2 并取得新帧")
+        elif recheck.get("status") == "unseen_continue_estimated" and not reframe:
+            lines.append("Tag 2 右跨起点距离未确认 · 未执行前后探步")
         elif recheck.get("status") == "distance_unconfirmed":
             sighting = _as_dict(recheck.get("boundary_sighting"))
             seen = sighting.get("accepted_frames")
@@ -929,6 +947,8 @@ def _route_notes(result):
             groups = short_groups.get("groups")
             grouping = ("先右跨 2 步，航向复查后连续右跨 3 步" if groups == [2, 3]
                         else f"每 {size} 跨复查航向")
+            if short_groups.get("first_group") == 1:
+                grouping = "首组仅安排右跨 1 步，落脚后复查航向"
             lines.append(" · ".join(filter(None, (f"Tag 2 → 3 {grouping}", observed))))
         hint = _as_dict(side.get("trial_lateral_hint"))
         actual, nominal = side.get("large_count"), side.get("nominal_count")

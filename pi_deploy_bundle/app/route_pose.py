@@ -41,6 +41,8 @@ _TAG1_TRIAL_TARGET_M = 0.18
 _TAG1_TRIAL_EFFECTIVE_START_M = (0.13, 0.28)
 _TAG1_FAR_OBSERVATION_M = 0.45
 _TAG1_FAR_EFFECTIVE_START_M = (0.13, 0.33)
+_TAG1_HEADING_FULL_WEIGHT_DEG = 12.
+_TAG1_HEADING_ZERO_WEIGHT_DEG = 15.
 
 
 def RoutePose_Load(project):
@@ -428,6 +430,13 @@ def _trial_ground_samples(checkpoint, nav_cfg, tag_id, *, minimum=0):
     return valid, poses, None
 
 
+def _tag1_heading_weight(yaw):
+    # Smoothly blend out distance guidance over the supported departure-angle margin.
+    width = _TAG1_HEADING_ZERO_WEIGHT_DEG - _TAG1_HEADING_FULL_WEIGHT_DEG
+    t = min(1., max(0., (abs(yaw) - _TAG1_HEADING_FULL_WEIGHT_DEG) / width))
+    return (1. - t) ** 2 * (1. + 2. * t)
+
+
 def _trial_ground_depth(checkpoint, nav_cfg, tag_id):
     rows, poses, problem = _trial_ground_samples(checkpoint, nav_cfg, tag_id)
     if problem:
@@ -442,6 +451,8 @@ def _trial_ground_depth(checkpoint, nav_cfg, tag_id):
             'max_abs_yaw_deg': max(map(abs, headings)),
             'max_abs_lateral_m': max(map(abs, lateral)), 'lateral_bounds_m': (min(lateral), max(lateral)),
             'projection_bounds': (min(projection), max(projection)), 'latest_stamp_ns': max(rows)}
+    if tag_id == 1:
+        evidence['heading_weight'] = sum(_tag1_heading_weight(yaw) for yaw in headings) / len(headings)
     if tag_id == 3:
         # Horizontal view from the body origin. This is a proxy for peripheral
         # viewing, distinct from an optical bearing or a measured corner pixel.
@@ -582,9 +593,18 @@ def RoutePose_PlanTag1ForwardTrial(checkpoint, nav_cfg, nominal, candidate_count
     result.update(evidence, camera_fingerprint=checkpoint['camera_info']['fingerprint'])
     nearest, farthest = evidence['distance_bounds_m']
     projections = evidence['projection_bounds']
-    if (evidence['max_abs_yaw_deg'] > 12.0 or farthest - nearest > .025 or projections[0] <= 0
+    peak = evidence['max_abs_yaw_deg']
+    heading = abs(evidence['heading_deg'])
+    spread = evidence['max_heading_deviation_deg']
+    weight = evidence['heading_weight']
+    marginal = peak > _TAG1_HEADING_FULL_WEIGHT_DEG
+    far_heading_consistent = (nearest > _TAG1_NOMINAL_START_M[1] and evidence['max_abs_lateral_m'] <= .10
+                              and spread <= 3. and spread < heading)
+    if ((marginal and not far_heading_consistent) or weight <= 0. or farthest - nearest > .025 or projections[0] <= 0
             or not _within((nearest, farthest), (.08, _TAG1_FAR_OBSERVATION_M))):
         return dict(result, reason='Tag 1 heading, distance or measurement spread outside trial window')
+    if marginal:
+        result['used_consistent_heading_window'] = True
     if farthest < _TAG1_NOMINAL_START_M[0]:
         direction = -1
     elif nearest > _TAG1_NOMINAL_START_M[1]:
@@ -596,6 +616,9 @@ def RoutePose_PlanTag1ForwardTrial(checkpoint, nav_cfg, nominal, candidate_count
     landing_window = (_TAG1_FAR_EFFECTIVE_START_M if nearest > .38 and evidence['max_abs_lateral_m'] <= .10
                       else _TAG1_TRIAL_EFFECTIVE_START_M)
     residual = (nearest - _TAG1_TRIAL_TARGET_M, farthest - _TAG1_TRIAL_TARGET_M)
+    # Shrink the requested correction toward the nominal route as evidence weakens.
+    # Check the physical landing interval with all original measurements and stride limits.
+    requested = tuple(error * weight for error in residual)
     candidates = []
     partial = []
     for count in candidate_counts:
@@ -608,17 +631,21 @@ def RoutePose_PlanTag1ForwardTrial(checkpoint, nav_cfg, nominal, candidate_count
                   for distance in two_step_distance_m for projection in projections]
         landing = (nearest + min(shifts), farthest + max(shifts))
         gain, _ = _projected_effect({'projection': 1.0, 'residual': residual}, shifts)
-        if gain >= .01 and _within(landing, landing_window):
-            candidates.append((gain, -abs(difference), count, landing))
-        elif (allow_partial_far and direction > 0 and gain >= .01 and landing[0] >= _TAG1_TRIAL_TARGET_M
+        score, _ = _projected_effect({'projection': 1.0, 'residual': requested}, shifts)
+        if gain < .01 or score <= 0.:
+            continue
+        candidate = (score, -abs(difference), count, landing, gain)
+        if _within(landing, landing_window):
+            candidates.append(candidate)
+        elif ((allow_partial_far or marginal) and direction > 0 and landing[0] >= _TAG1_TRIAL_TARGET_M
               and evidence['max_abs_lateral_m'] <= .10 and evidence['max_heading_deviation_deg'] <= 3.):
-            partial.append((gain, -abs(difference), count, landing))
-    if not candidates and partial:
+            partial.append(candidate)
+    if partial and (not candidates or marginal and max(partial) > max(candidates)):
         candidates = partial
         result['partial_depth_compensation'] = True
     if not candidates:
         return dict(result, reason='no supported Tag 1 forward count reliably improves trial geometry')
-    gain, _, count, landing = max(candidates)
+    _, _, count, landing, gain = max(candidates)
     return dict(result, status=RoutePosePlanResult.ADJUSTED.value, count=count,
                 reason='Tag 1 depth error absorbed into the Tag 2 forward group',
                 conservative_improvement_m=gain, equivalent_nominal_start_bounds_m=landing)
@@ -643,23 +670,25 @@ def RoutePose_PlanTag2ForwardTrial(checkpoint, nav_cfg, settings, *, candidate_c
     # An offset marker is still usable for a straight retreat if both ends of
     # its measured lateral interval stay inside the corridor during the move.
     reverse_lane = evidence['max_abs_lateral_m'] <= .10
-    if 'minimum_strafe_distance_m' in settings and not reverse_lane:
+    yaw, spread = evidence['heading_deg'], evidence['max_heading_deviation_deg']
+    peak = evidence['max_abs_yaw_deg']
+    straddles_heading_limit = abs(yaw) <= 12. < peak and spread <= 3.
+    if straddles_heading_limit or ('minimum_strafe_distance_m' in settings and not reverse_lane):
         left, right = evidence['lateral_bounds_m']
-        yaw, spread = evidence['heading_deg'], evidence['max_heading_deviation_deg']
         shifts = [0., *(-reverse_bound * sin(radians(angle)) for angle in (yaw-spread, yaw+spread))]
         reverse_lane = (spread <= 3. and right-left <= .025 and left + min(shifts) >= -TAG2_DEPARTURE_LATERAL_M
                         and right + max(shifts) <= TAG2_DEPARTURE_LATERAL_M)
+    short_retreat_fits = reverse_lane and projection[0] >= .85 and farthest + reverse_bound <= far
     result.update(confirmed_far=stable and nearest > far,
-                  confirmed_near=close
-                                 and reverse_lane
-                                 and evidence['max_abs_yaw_deg'] <= 12. and projection[0] > 0.,
+                  confirmed_near=close and reverse_lane and projection[0] > 0.
+                                 and (peak <= 12. or straddles_heading_limit and short_retreat_fits),
                   in_departure_window=stable and _within((nearest, farthest), (departure_floor, far)))
     if result['confirmed_near']:
         return dict(result, reason='Tag 2 is inside the near side of its target band',
                     reverse_clearance_available=farthest+reverse_bound <= far)
     if (close and .04 <= nearest < departure_floor and projection[0] >= .75
-            and evidence['max_heading_deviation_deg'] <= 3. and abs(evidence['heading_deg']) > 12.):
-        return dict(result, heading_to_correct_deg=evidence['heading_deg'], retreat_before_turn=True,
+            and spread <= 3. and peak > 12.):
+        return dict(result, heading_to_correct_deg=yaw, retreat_before_turn=True,
                     reason='Tag 2 below departure depth; verify a retreat on the approach before turning')
     approach_range = (near, max(far, TAG2_FAR_APPROACH_LIMIT_M))
     if not stable or projection[0] <= 0 or not _within((nearest, farthest), approach_range):
@@ -773,8 +802,9 @@ def RoutePose_PlanTag4Longitudinal(checkpoint, nav_cfg, settings, *, approach_st
     skewed = evidence['max_abs_yaw_deg'] > 15.
     if skewed:
         left, right = evidence['lateral_bounds_m']
-        if (evidence['max_heading_deviation_deg'] <= 3. and right-left <= .025
-                and abs(evidence['heading_deg']) > 15.):
+        # A coherent window can straddle 15°. Keep its measured direction for
+        # correction; the full yaw range still bounds every guarded translation.
+        if evidence['max_heading_deviation_deg'] <= 3. and right-left <= .025:
             plan['heading_to_correct_deg'] = evidence['heading_deg']
         if near <= target+band or evidence['max_abs_yaw_deg'] > 30. or 'heading_to_correct_deg' not in plan:
             return dict(plan, reason='Tag 4 heading needs correction before translating')

@@ -15,6 +15,7 @@ import struct
 import tempfile
 import threading
 import time
+import traceback
 import uuid
 
 from r3_micro_gate import (PLACEMENT_PROFILE_PROBE, LEVEL_BACKWARD8_PROBE, CORRECTION_PROFILE_PROBE, EMPTY_GROUP_PROBE, EMPTY_PROBES, OPTIONAL_PROBES, CMD0_ROUTE_PROBE, EMPTY_RECOVERY_PROBE, MEDIUM_TURN_PROBE, MicroGate_IsRobot3Identity, PAIR_PROBE, PICKUP_BACKWARD4_PROBE,
@@ -686,7 +687,14 @@ class WarmController:
             job['result']=dict(result,event='done',elapsed_s=time.monotonic()-started)
         except BaseException as exc:
             job['backend'].cancel()
-            job['result']={'event':'done','status':'stopped_no_further_auto_macros','reason':str(exc),'events':getattr(exc,'route_events',[]),'native_immediate_stop':False,'elapsed_s':time.monotonic()-started,'diagnostic':self.gate.status()}
+            job['result']={'event':'done','status':'stopped_no_further_auto_macros','reason':str(exc),
+                'exception_type':type(exc).__name__, 'events':getattr(exc,'route_events',[]),
+                'native_immediate_stop':False,'elapsed_s':time.monotonic()-started,'diagnostic':self.gate.status()}
+            frames=traceback.extract_tb(exc.__traceback__,limit=-1)
+            if frames:
+                location=frames[0]
+                job['result']['exception_location']={'file':Path(location.filename).name,
+                    'line':location.lineno,'function':location.name}
             job['result'].update(getattr(exc,'error_details',{}))
             if 'outbound_pickup' in job['plan']:
                 job['result'].update(command=job['plan']['mode'],deliveries=getattr(exc,'completed_deliveries',0),

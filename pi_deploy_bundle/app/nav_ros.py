@@ -1,5 +1,6 @@
 """显式任务期间的只读ROS缓存；不启动相机/服务、不打开串口。"""
 import collections,threading,time
+from entry_camera import CHEST_IMAGE_BUFFER_BYTES
 from fall_diagnostics import FallDiag_Assess, FallDiag_ImageLuma
 from magnetic_capture import MagneticRebindResult
 from magnetic_ros import make_stream,accept_message
@@ -25,6 +26,8 @@ class RosNavigationIO:
         self.detector_ids=collections.deque(maxlen=256)
         self.fall_image_samples=collections.deque(maxlen=16);self.fall_image_stamp=0
         self.last_image_stamp=0;self.last_image_receipt=0;self.last_stamp=0;self.last_seq=None;self.restart_barrier=0;self.rejected=0;self.publisher_ok=False
+        self.last_image_callback=None
+        self.last_image_result=None
         if subscribe is None:
             import rospy
             from ar_track_alvar_msgs.msg import AlvarMarkers
@@ -35,7 +38,16 @@ class RosNavigationIO:
                 else:
                     from aelos_smart_ros.msg import sensor_topic as magnetic_message
             ros_now_ns=lambda:rospy.Time.now().to_nsec();get_param=rospy.get_param
-            subscribe=lambda kind,callback:rospy.Subscriber(cfg['visual_micro']['camera_info']['topic'] if kind=='camera_info' else cfg['camera_health']['topic'] if kind=='image' else cfg['topic'] if kind=='ar' else '/aelos/magnetic_capture' if self.capture_stream is not None else '/sensor_info',CameraInfo if kind=='camera_info' else Image if kind=='image' else AlvarMarkers if kind=='ar' else magnetic_message,callback,queue_size=8)
+            def subscribe(kind,callback):
+                if kind=='image':
+                    return rospy.Subscriber(cfg['camera_health']['topic'],Image,callback,
+                                            queue_size=1,buff_size=CHEST_IMAGE_BUFFER_BYTES)
+                if kind=='ar':
+                    return rospy.Subscriber(cfg['topic'],AlvarMarkers,callback,queue_size=8)
+                if kind=='camera_info':
+                    return rospy.Subscriber(cfg['visual_micro']['camera_info']['topic'],CameraInfo,callback,queue_size=8)
+                topic='/aelos/magnetic_capture' if self.capture_stream is not None else '/sensor_info'
+                return rospy.Subscriber(topic,magnetic_message,callback,queue_size=8)
         self.ros_now_ns=ros_now_ns
         try:
             self.parameters_ok=get_param('/chest/ar_track_alvar/output_frame',None)==cfg['pose_contract']['frame'] and float(get_param('/chest/ar_track_alvar/marker_size',-1))==cfg['pose_contract']['marker_size_cm']
@@ -150,6 +162,7 @@ class RosNavigationIO:
             and 0<=now-self.last_image_receipt<=health['max_age_s'])
 
     def _camera_window_status(self, now_ns, now, barrier):
+        callback_at = getattr(self, 'last_image_callback', None)
         return {
             'parameters_match': self.parameters_ok,
             'ar_source_matches': self.publisher_ok if self.last_stamp else None,
@@ -159,6 +172,8 @@ class RosNavigationIO:
             'image_stamp_age_s': (now_ns-self.last_image_stamp)/1e9 if self.last_image_stamp else None,
             'ar_stamp_age_s': (now_ns-self.last_stamp)/1e9 if self.last_stamp else None,
             'image_receipt_age_s': now-self.last_image_receipt if self.last_image_stamp else None,
+            'image_callback_age_s': now-callback_at if callback_at is not None else None,
+            'last_image_result': getattr(self, 'last_image_result', None),
         }
 
     def visual_motion_ready(self,stamp_ns):
@@ -172,13 +187,22 @@ class RosNavigationIO:
 
     def on_image(self,msg):
         h=header_info(msg) or {};stamp=h.get('stamp_ns',0);now=self.ros_now_ns()
-        if type(stamp) is not int or not 0<=now-stamp<=self.cfg['camera_health']['max_age_s']*1e9:return
-        if not getattr(msg,'data',None) or getattr(msg,'width',0)<=0 or getattr(msg,'height',0)<=0:return
         receipt=self.clock()
         caller=(getattr(msg,'_connection_header',None) or {}).get('callerid','')
         camera=self.cfg.get('visual_micro',{}).get('camera_info') or {}
         with self.lock:
-            if self.closed or stamp<=self.last_image_stamp:return
+            if self.closed:return
+            self.last_image_callback=receipt
+            if type(stamp) is not int or stamp <= 0 or not 0<=now-stamp<=self.cfg['camera_health']['max_age_s']*1e9:
+                self.last_image_result='invalid_or_stale_stamp'
+                return
+            if not getattr(msg,'data',None) or getattr(msg,'width',0)<=0 or getattr(msg,'height',0)<=0:
+                self.last_image_result='invalid_image'
+                return
+            if stamp<=self.last_image_stamp:
+                self.last_image_result='repeated_or_out_of_order_stamp'
+                return
+            self.last_image_result='accepted'
             self.last_image_stamp=stamp;self.last_image_receipt=receipt
             self.latest_image_metadata=dict(stamp_ns=stamp,frame_id=h.get('frame_id',''),width=msg.width,height=msg.height,received_monotonic=receipt,publisher=caller)
             epoch=self.magnetic_load_epoch

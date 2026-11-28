@@ -1,5 +1,7 @@
 """Present milestones from the robot's current leg."""
 
+import re
+
 _CHECKPOINTS = {"outbound": (1, 2, 3, 4, 5), "return": (5, 6, 7, 1)}
 _LEG_LABELS = {"outbound": "去程", "return": "返程"}
 _LEG_TOTALS = {"outbound": 8, "return": 6}
@@ -152,10 +154,24 @@ def MissionDelivery_Tag5HoldLabel(result):
         ready = last.get("ready_for_forward")
     if ready is False:
         text = "已扫到 Tag 5，入口纠偏尚未完成，放物尚未执行"
-        if result.get("reason") in ("local task cancelled; no automatic resume",
-                                    "manual takeover/cancel; no automatic resume"):
+        if result.get("status") != "stopped_no_further_auto_macros":
+            return text
+        reason = result.get("reason")
+        if not isinstance(reason, str):
+            reason = ""
+        if (reason in ("local task cancelled; no automatic resume", "manual takeover/cancel; no automatic resume",
+                       "local trigger/client cancelled")
+                or re.match(r"^operation [a-zA-Z0-9_]+ failed; reason=local trigger/client cancelled(?:;|$)", reason)):
             return "已取消 · " + text
-        return text
+        # Older Pi builds have no exception_type. Extract only identifiers from
+        # the standard attribute error; arbitrary raw error text stays in the redacted log.
+        missing = re.fullmatch(r"'([.\w]+)' object has no attribute '(\w+)'", reason)
+        if missing:
+            return f"Tag 5 入口程序异常 · 缺少 {missing[1]}.{missing[2]} · 放物尚未执行"
+        error_type = result.get("exception_type")
+        if isinstance(error_type, str) and re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,63}", error_type):
+            return f"Tag 5 入口任务中断（{error_type}），放物尚未执行，原因见运行日志"
+        return "Tag 5 入口任务中断，放物尚未执行，原因见运行日志"
     return None
 
 

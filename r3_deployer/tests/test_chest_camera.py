@@ -1,3 +1,7 @@
+import ast
+from collections import deque
+from io import BytesIO
+from types import SimpleNamespace
 import threading
 import unittest
 from unittest.mock import Mock, patch
@@ -97,6 +101,44 @@ class CameraStreamTests(unittest.TestCase):
         self.assertIn('/usb_cam_chest/image_raw', command)
         self.assertIn(camera.DEVICE_IDENTITY_SHA256, command)
         self.assertNotIn('CMDcontrol', command)
+
+    def test_remote_subscriber_skips_one_bad_image_and_streams_the_next(self):
+        # Execute the actual capture loop without ROS, SSH, or a camera driver.
+        loop = next(node for node in ast.walk(ast.parse(camera._PI_SUBSCRIBER)) if isinstance(node, ast.While))
+        stop = Mock()
+        stop.wait.side_effect = [False, False, True]
+        bridge = Mock()
+        bridge.imgmsg_to_cv2.side_effect = [ValueError('truncated image'), SimpleNamespace(shape=(4,8,3))]
+        cv = Mock()
+        cv.error = RuntimeError
+        encoded = Mock()
+        encoded.tobytes.return_value = b'\xff\xd8ok\xff\xd9'
+        cv.imencode.return_value = True, encoded
+        source = Mock()
+        source.header.stamp.to_sec.return_value = 12.
+        output = BytesIO()
+        scope = dict(stopped=stop, fps=7, rospy=SimpleNamespace(is_shutdown=lambda: False), bridge=bridge,
+                     newest=deque([source, source]), max_width=640, max_height=480, cv2=cv,
+                     CvBridgeError=ValueError, stream=output, struct=camera.struct, math=camera.math)
+        exec(compile(ast.Module(body=[loop], type_ignores=[]), '<Pi capture loop>', 'exec'), scope)
+        frame = camera._FrameDecoder().feed(output.getvalue())
+        self.assertEqual((frame.width, frame.height, frame.timestamp), (8,4,12.))
+
+    def test_authenticated_reset_can_reconnect_but_channel_policy_error_is_terminal(self):
+        import paramiko
+        for failure, retry in ((paramiko.SSHException('Channel closed'), True),
+                               (paramiko.ChannelException(4, 'resources'), True),
+                               (paramiko.ChannelException(1, 'forbidden'), False)):
+            with self.subTest(error=failure):
+                link = Mock()
+                link.__enter__ = Mock(return_value=link)
+                link.__exit__ = Mock(return_value=False)
+                link.get_transport.return_value.open_session.side_effect = failure
+                with patch('paramiko.SSHClient', return_value=link), patch.object(camera, '_connect'):
+                    stream = camera.ChestCamera(camera.settings.DEFAULTS, password='fixture').frames(threading.Event())
+                    with self.assertRaises(RuntimeError) as error:
+                        next(stream)
+                    self.assertEqual(isinstance(error.exception, camera.SshLinkError), retry)
 
 
 if __name__ == '__main__':

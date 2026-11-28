@@ -1,6 +1,6 @@
 """有限视觉窗口：只订阅AR/Image/CameraInfo/TF，不启动服务，不访问UART。"""
 import collections,threading,time
-from entry_camera import CameraUnavailable,pixel_observation,transformed_pose,camera_fingerprint,frame
+from entry_camera import CHEST_IMAGE_BUFFER_BYTES,CameraUnavailable,pixel_observation,transformed_pose,camera_fingerprint,frame
 from r3_scan import Collector,header_info
 
 def image_meta(msg):
@@ -109,7 +109,10 @@ def observe_entry_window(profile,options,check=lambda:None,after_ns=None,timeout
         except ImportError:
             def lookup(*a):raise CameraUnavailable('tf2_ros unavailable; no coordinates for control')
         kinds={'ar':(options['topic'],AlvarMarkers),'image':(profile['camera']['image_topic'],Image),'info':(profile['camera']['info_topic'],CameraInfo)}
-        subscribe=lambda kind,cb:rospy.Subscriber(kinds[kind][0],kinds[kind][1],cb,queue_size=3)
+        def subscribe(kind,cb):
+            if kind=='image':
+                return rospy.Subscriber(*kinds[kind],cb,queue_size=1,buff_size=CHEST_IMAGE_BUFFER_BYTES)
+            return rospy.Subscriber(*kinds[kind],cb,queue_size=3)
     if now_ns is None or lookup is None:raise CameraUnavailable('explicit ROS time and transform provider required')
     start_stamp=now_ns();barrier=start_stamp if after_ns is None else max(start_stamp,after_ns)
     if type(barrier) is not int or barrier<=0:raise CameraUnavailable('ROS time not ready')

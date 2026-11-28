@@ -4,6 +4,10 @@
 明确拒绝。无内参、无同时间TF或光学坐标未验证都不能驱动机器人。
 """
 import hashlib,json,math
+# A 640x480 raw colour frame is roughly 0.9 MiB. The ROS receive buffer must
+# fit a complete frame for a queue of one to discard old pictures under load.
+CHEST_IMAGE_BUFFER_BYTES = 4 * 1024 * 1024
+
 class CameraUnavailable(ValueError):pass
 def finite(v):return type(v) in (float,int) and math.isfinite(v)
 def frame(v):return str(v).lstrip('/')

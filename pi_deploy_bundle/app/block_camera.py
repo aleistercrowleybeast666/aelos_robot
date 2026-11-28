@@ -7,6 +7,7 @@ import math
 import threading
 import time
 from block_vision import BlockDetector, ConfirmedWindow, validate_config, unknown
+from entry_camera import CHEST_IMAGE_BUFFER_BYTES
 
 
 class BlockFrameUnavailable(RuntimeError):
@@ -40,7 +41,7 @@ class BlockCamera:
             if not rospy.core.is_initialized(): raise RuntimeError('ROS must be initialized by owner')
             bridge=CvBridge();convert=lambda msg:bridge.imgmsg_to_cv2(msg,'bgr8')
             ros_now_ns=lambda:rospy.Time.now().to_nsec()
-            subscribe=lambda callback:rospy.Subscriber(cfg['topic'],Image,callback,queue_size=2)
+            subscribe=lambda callback:rospy.Subscriber(cfg['topic'],Image,callback,queue_size=1,buff_size=CHEST_IMAGE_BUFFER_BYTES)
         if convert is None or ros_now_ns is None:raise ValueError('camera clock/converter required')
         self.convert=convert;self.ros_now_ns=ros_now_ns
         try:self.sub=subscribe(self.on_image)

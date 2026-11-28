@@ -1215,8 +1215,10 @@ class Robot:
         self.ensure_navigation_io()
         nav=self.visual_checkpoint(tag_id,direction) if cfg.get('visual_micro',{}).get('enabled') else self.navigator.checkpoint(tag_id,direction)
         obs=nav['scan']
-        scan={'status':'recognized' if obs['ids'] else 'timeout','type':'AR_TAG_ALVAR','reason':nav['reason'],
-              'topic':cfg['topic'],'ids':obs['ids'],'observed_ids':obs['observed_ids'],'observations':obs['observations'],
+        ids=obs.get('ids', [])
+        scan={'status':'recognized' if ids else 'timeout','type':'AR_TAG_ALVAR','reason':nav['reason'],
+              'topic':cfg['topic'],'ids':ids,'observed_ids':obs.get('observed_ids', []),
+              'observations':obs.get('observations', []),
               'navigation_checkpoint':nav}
         from tag_reporting import enrich_for_project
         scan=enrich_for_project(scan,self.project,self.load_kind)
@@ -1478,8 +1480,12 @@ class Robot:
                             recovery.update(status='nominal_entry_accepted',reason_zh=reason)
                             return dict(result,tag1_nominal_entry=True,nominal_entry_evidence=nominal,
                                         reason=reason,reason_zh=reason)
-                        reason=(_TAG1_POSE_UNCONFIRMED_REASON_ZH if 1 in result['scan'].get('ids',())
-                                else _TAG1_UNCONFIRMED_REASON_ZH)
+                        if ((result.get('tag_observation') or {}).get('camera_ready_for_motion') is False
+                                and self._allows_unobserved_tag()):
+                            reason='入口连续复扫未收到可用的新画面，Tag 1 未确认，按预设直行前往 Tag 2。'
+                        else:
+                            reason=(_TAG1_POSE_UNCONFIRMED_REASON_ZH if 1 in result['scan'].get('ids',())
+                                    else _TAG1_UNCONFIRMED_REASON_ZH)
                         recovery.update(status='stalled',reason_zh=reason)
                         result=dict(result,reason=reason,reason_zh=reason)
                     return result
@@ -1948,7 +1954,16 @@ class Robot:
                         'body_commands':0,'reason_zh':issue[1]}})
                 if not issue[2]:
                     raise VisualCameraUnavailable(issue[0])
-                return dict(result,tag_observation=evidence)
+                # The camera and ALVAR streams can both freeze during the pickup exit.
+                # This window has no new observation, even if a previous window saw a marker.
+                scan={'status':'no_tag','expected_id':target,'ids':[],'observed_ids':[],'observations':[],
+                      'pose_usable':False,'position_usable':False,'samples':0,'after_ns':after_ns,
+                      'now_ns':window.get('now_ns'),'camera_healthy':evidence['camera_healthy'],
+                      'contract_match':evidence['contract_match'],'reason':issue[1]}
+                return dict(result,status='partial',expected_id=target,scan=scan,tag_observation=evidence,
+                            fresh_target_detected=False,pose_accepted=False,heading_aligned=False,
+                            ready_for_obstacle=False,position_controlled=False,camera_info=camera,
+                            reason=issue[1],reason_zh=issue[1])
         if not window.get('camera_healthy'):
             raise VisualCameraUnavailable('terminal stationary retry camera/AR stream fault')
         if nav.cfg['visual_micro'].get('execute') and not window.get('camera_info',{}).get('ready'):

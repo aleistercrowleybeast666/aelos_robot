@@ -9,6 +9,44 @@ from r3_deployer.control_api import RobotControlUncertainError
 
 
 class TaskReportTests(unittest.TestCase):
+    def test_tag2_probe_uses_tag1_estimate_and_reports_the_new_scan(self):
+        leg = {"from_tag": 2, "expected_id": 3, "tag2_far_reframe": {
+            "operation": "carry_forward2", "completed_steps": 2, "before_distance_m": None,
+            "entry_shortfall": {"tag1_distance_bounds_m": [.3602, .3659], "completed_steps": 10,
+                                "minimum_shortfall_m": .1402, "extra_steps_accounted": 0}}}
+        result = {"corridor_trial": {"legs": [leg]}}
+        for status, recheck, expected in (
+                ("recovered", "recovered_after_entry_shortfall", "在新位置重新读到 Tag 2"),
+                ("distance_unconfirmed", "unseen_continue_estimated", "在新位置重读仍未确认 Tag 2"),
+                ("rechecking", None, "新位置复扫结果待确认")):
+            with self.subTest(status=status):
+                leg["tag2_far_reframe"]["status"] = status
+                leg["tag2_departure_recheck"] = {"status": recheck}
+                text = "\n".join(task_report.TaskReport_Diagnostics(result))
+                self.assertIn("Tag 2 进近探步 · 由 Tag 1 距离和已走步数估算，直行至少还差 14.0 cm", text)
+                self.assertIn(f"已前进 2 步 · {expected}", text)
+                self.assertNotIn("Tag 2 偏远帧少", text)
+        leg["tag2_far_reframe"].update(status="rechecking", completed_steps=0)
+        text = "\n".join(task_report.TaskReport_Diagnostics(result))
+        self.assertIn("前进两步尚无完成回执", text)
+        self.assertNotIn("已前进 2 步", text)
+
+    def test_tag2_unconfirmed_departure_reports_the_single_planned_stride(self):
+        leg = {"from_tag": 2, "expected_id": 3,
+               "tag2_departure_recheck": {"status": "unseen_continue_estimated",
+                                          "departure_position_confirmed": False},
+               "tag2_cautious_strafes": {"first_group": 1, "max_group": 2}}
+        result = {"next_segment": {"checkpoint_not_seen": {"tag_id": 2, "policy": "continue_estimated"}},
+                  "corridor_trial": {"legs": [leg], "route_fallbacks": [
+                      {"tag_id": 2, "detail": "右跨起点的前后距离仍未确认，先单跨一步复查。"}]}}
+        text = "\n".join(task_report.TaskReport_Diagnostics(result))
+        self.assertIn("未扫到 Tag 2 · 入口直行结束时仍待确认右跨起点", text)
+        self.assertIn("Tag 2 右跨起点距离未确认 · 未执行前后探步", text)
+        self.assertIn("首组仅安排右跨 1 步，落脚后复查航向", text)
+        self.assertNotIn("每 2 跨", text)
+        self.assertNotIn("按预定路线继续", text)
+        self.assertNotIn("已转入该段剩余的预设动作", text)
+
     def test_four_large_baseline_and_taught_station_report_only_confirmed_observations(self):
         side = {"status":"field_baseline", "nominal_count":4, "count":4, "large_count":4,
                 "operation":"strafe_right_once", "trial_lateral_hint":{"tag_id":2}}

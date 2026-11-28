@@ -153,6 +153,33 @@ class MissionProgressTests(unittest.TestCase):
         self.assertEqual(progress.value, 86)
         self.assertIn("已扫到 Tag 5，通道试跑待确认", progress.text)
 
+    def test_tag5_failed_action_takes_precedence_over_the_last_geometry_observation(self):
+        # The 21:34 command-1 receipt only preserved the corridor in its event stream.
+        corridor = {"checkpoint": 5, "release_protocol_completed": False, "delivery": {
+            "entry_lateral_alignment": {"observations": [{"ready_for_forward": False}]}}}
+        result = {"ok": False, "command": "1", "status": "stopped_no_further_auto_macros",
+                  "events": [{"corridor_trial": corridor}]}
+        attribute_error = "'_OutboundPickupRobot' object has no attribute 'nav'"
+        cases = (
+            (dict(reason=attribute_error), "缺少 _OutboundPickupRobot.nav"),
+            (dict(reason=attribute_error, exception_type="AttributeError"), "缺少 _OutboundPickupRobot.nav"),
+            (dict(reason="sensor link lost", exception_type="RuntimeError"), "任务中断（RuntimeError）"),
+            (dict(reason="sensor link lost"), "任务中断"),
+            (dict(reason="operation double_cmd0_strafe_left2 failed; reason=local trigger/client cancelled; last_result={}",
+                  exception_type="RuntimeError"), "已取消"),
+            (dict(status="stage3_trial_unconfirmed", reason="no passable action"), "入口纠偏尚未完成"),
+        )
+        for receipt, expected in cases:
+            with self.subTest(receipt=receipt):
+                terminal = dict(result, **receipt)
+                label = MissionDelivery_Tag5HoldLabel(terminal)
+                self.assertIn(expected, label)
+                self.assertIn("放物尚未执行", label)
+                progress = MissionProgress()
+                progress.finish(terminal)
+                self.assertIn(label, progress.text)
+                self.assertLess(progress.value, 100)
+
     def test_first_outbound_shared_phases_preserve_commands_one_and_two(self):
         for command in ("1", "2"):
             with self.subTest(command=command):

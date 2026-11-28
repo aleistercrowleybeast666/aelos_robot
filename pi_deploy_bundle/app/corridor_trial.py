@@ -22,6 +22,7 @@ from route_pose import (TAG2_APPROACH_COUNTS, TAG2_DEPARTURE_LATERAL_M as _TAG2_
                         RoutePose_PlanTag2ForwardTrial, RoutePose_PlanTag4Longitudinal, RoutePose_PlanTag5EntryLateral,
                         RoutePose_PlanTag5Passage, RoutePose_Tag3HeadingRecovery, RoutePose_Tag3LocalHeading, RoutePose_Tag4DepthOnly,
                         RoutePose_TrialLateralHint)
+from route_pose import _TAG1_FAR_OBSERVATION_M, _TAG1_NOMINAL_START_M
 
 # Retain the result type exported to existing route extensions.
 EntranceTrialResult = CheckpointScanResult
@@ -2196,8 +2197,11 @@ def _tag2_allow_far_edge_probe(robot, nav, leg, trim, plan, scan, settings):
 
 
 def _tag2_reframe_for_view(robot, nav, profile, leg, *, operation, distance_m, reserved_actions,
-                           fresh_turn_pose=None, monitor_only=False, heading_clearance=False):
-    if (leg.get('tag2_close_reframe') or leg.get('tag2_far_reframe') or leg.get('tag2_heading_clearance')
+                           fresh_turn_pose=None, monitor_only=False, heading_clearance=False, origin_shortfall=None,
+                           landing_correction=False):
+    prior = leg.get('tag2_far_reframe') or {}
+    if (leg.get('tag2_close_reframe') or leg.get('tag2_heading_clearance') or leg.get('tag2_probe_landing_correction')
+            or prior and not (landing_correction and prior.get('entry_shortfall') and fresh_turn_pose is not None)
             or not Cmd0Motion_ContinuousReady(robot.backend)
             or robot.count + reserved_actions + 1 > robot.cfg['max_body_macros_per_journey']):
         return None
@@ -2206,6 +2210,8 @@ def _tag2_reframe_for_view(robot, nav, profile, leg, *, operation, distance_m, r
               else 'Tag 2 的少量新帧表明仍偏远，先前探两步，再复核右跨起点。')
     if heading_clearance:
         reason = 'Tag 2 航向偏差较大，沿已走过的路后退两步让开障碍，再用新帧定转向。'
+    if origin_shortfall:
+        reason = 'Tag 2 连续空窗，Tag 1 实测起点偏远且已走步数仍欠程，先前探两步，在新站姿重扫。'
     robot.check()
     if fresh_turn_pose is not None:
         live = VisualCamera_GetFreshnessCheck(nav.io)
@@ -2214,9 +2220,13 @@ def _tag2_reframe_for_view(robot, nav, profile, leg, *, operation, distance_m, r
             return None
     recovery = {'before_distance_m': distance_m, 'operation': operation, 'completed_steps': 0,
                 'status': 'rechecking', 'reason_zh': reason}
+    if origin_shortfall:
+        recovery['entry_shortfall'] = origin_shortfall
     if fresh_turn_pose is not None:
         recovery['after_turn_partial_pose'] = fresh_turn_pose
     key = 'tag2_heading_clearance' if heading_clearance else 'tag2_close_reframe' if backward else 'tag2_far_reframe'
+    if landing_correction:
+        key = 'tag2_probe_landing_correction'
     leg[key] = recovery
     _report_progress(robot, 'cmd0_departure_reobserve', 2, 2, leg=leg, reason_zh=recovery['reason_zh'])
     if fresh_turn_pose is not None or monitor_only:
@@ -2226,6 +2236,20 @@ def _tag2_reframe_for_view(robot, nav, profile, leg, *, operation, distance_m, r
     leg['completed_actions'].append(operation)
     recovery['completed_steps'] = 2
     recovery['windows'] = []
+    if origin_shortfall or landing_correction:
+        _, observation = _refresh_checkpoint_pose(robot, nav, profile, 2, quick_id=True, reuse_settled_cache=True,
+                                                 advisory_windows=_TAG2_DEPARTURE_WINDOWS)
+        recovery['windows'] = observation.get('quick_scan_windows', [])
+        if observation.get('detected'):
+            recovery['status'] = 'recovered'
+            return observation
+        recovery['landing_evidence'] = _tag2_classify_blank(robot, nav, observation)
+        if recovery['landing_evidence'] == 'partial_tag2':
+            plan = _tag2_current_partial_reframe(robot, nav, observation, robot.cfg['route_steps']['tag2_forward_trial'])
+            if plan:
+                recovery['partial_pose_advisory'] = plan
+        recovery['status'] = 'distance_unconfirmed'
+        return None
     for attempt in range(_TAG2_DEPARTURE_WINDOWS):
         _, observation = _refresh_checkpoint_pose(robot, nav, profile, 2, quick_id=True,
                                                   reuse_settled_cache=attempt == 0)
@@ -2317,8 +2341,8 @@ def _tag2_partial_reframe_plan(rows, nav, settings):
     return plan
 
 
-def _tag2_after_turn_partial_reframe(robot, nav, observation, settings):
-    """Authorize one short probe with consistent post-turn frames from the same stance."""
+def _tag2_current_partial_reframe(robot, nav, observation, settings):
+    """Keep a partial depth advisory only for the current camera, stance and time."""
     scan = observation.get('scan') or {}
     camera = observation.get('camera_info') or {}
     pinned = nav.cfg.get('visual_micro',{}).get('camera_info',{})
@@ -2338,9 +2362,89 @@ def _tag2_after_turn_partial_reframe(robot, nav, observation, settings):
             if type(row.get('stamp_ns')) is int and cutoff < row['stamp_ns'] <= now
             and now-row['stamp_ns'] <= age_limit]
     plan = _tag2_partial_reframe_plan(rows,nav,settings)
-    if plan.get('samples',0) < 2 or plan.get('operation') != 'carry_forward2' or not live(plan['latest_stamp_ns']):
+    if not plan.get('samples') or not live(plan['latest_stamp_ns']):
         return None
     return dict(plan,stance_completed_ns=stance)
+
+
+def _tag2_after_turn_partial_reframe(robot, nav, observation, settings):
+    plan = _tag2_current_partial_reframe(robot, nav, observation, settings)
+    if plan and plan['samples'] >= 2 and plan.get('operation') == 'carry_forward2':
+        return plan
+    return None
+
+
+def _tag2_classify_blank(robot, nav, observation):
+    scan = observation.get('scan') or {}
+    miss = observation.get('checkpoint_not_seen') or {}
+    if (not scan.get('camera_healthy') or not scan.get('contract_match') or miss.get('temporary_camera_gaps')
+            or miss.get('cause') in ('temporary_camera_gap', 'camera_unavailable')):
+        return 'camera_unavailable'
+    now = Checkpoint_OptionalScanTime(nav.io, robot.check)
+    start, end, stance = scan.get('after_ns'), scan.get('now_ns'), robot.last_action_completed_ros_ns
+    if (not all(type(t) is int for t in (now, start, end, stance)) or not stance <= start <= end <= now
+            or now-end > nav.cfg['max_age_s']*1e9):
+        return 'stale_window'
+    ids = set(scan.get('observed_ids', ())) | set(miss.get('seen_tags', ()))
+    if 2 in ids or miss.get('cause') == 'insufficient_frames' or observation.get('partial_pose_rows'):
+        return 'partial_tag2'
+    if ids:
+        return 'other_tag_seen'
+    if ('current_scan_windows' in miss or 'observation_windows' in miss) and not Checkpoint_AllScanWindowsHealthy(miss):
+        return 'camera_unavailable'
+    return 'blank'
+
+
+def _tag2_entry_shortfall(checkpoint, nav, robot, observation):
+    """Use a completed straight and a pinned Tag 1 measurement as a search cue only."""
+    plan = checkpoint.get('forward_plan') or {}
+    completed = checkpoint.get('completed_steps')
+    nominal = checkpoint.get('nominal_target_steps')
+    at_measurement = plan.get('measured_after_steps', 0)
+    if (plan.get('source') != 'tag1_forward_trial' or plan.get('tag_id') != 1
+            or checkpoint.get('forward_protocol_complete') is not True
+            or checkpoint.get('expected_load') != robot.load_kind
+            or not all(type(n) is int for n in (completed, nominal, at_measurement))
+            or not 0 <= at_measurement < completed or nominal <= 0
+            or completed != checkpoint.get('planned_steps') or completed < nominal):
+        return None
+    try:
+        if Cmd0Motion_ForwardStepCount(checkpoint.get('completed_actions') or ()) != completed:
+            return None
+    except (KeyError, TypeError):
+        return None
+    scan = observation.get('scan') or {}
+    camera = observation.get('camera_info') or {}
+    pinned = nav.cfg.get('visual_micro', {}).get('camera_info', {})
+    origin = plan.get('latest_stamp_ns')
+    stance = robot.last_action_completed_ros_ns
+    restart = scan.get('camera_restart_ns')
+    now = scan.get('now_ns')
+    after = scan.get('after_ns')
+    if (not pinned.get('source_confirmed') or not plan.get('camera_fingerprint')
+            or camera.get('ready') is not True or camera.get('fingerprint') != plan['camera_fingerprint']
+            or pinned.get('expected_fingerprint') != camera['fingerprint']
+            or not all(type(t) is int for t in (origin, stance, restart, after, now))
+            or not 0 <= restart < origin < stance <= after <= now or now-origin > 30_000_000_000):
+        return None
+    depth = plan.get('distance_bounds_m') or ()
+    if (len(depth) != 2 or not .08 <= depth[0] <= depth[1] <= _TAG1_FAR_OBSERVATION_M
+            or depth[1]-depth[0] > .025 or not 0 <= plan.get('max_heading_deviation_deg', 180.) <= 3.
+            or not 0 <= plan.get('max_abs_yaw_deg', 180.) <= 15.
+            or not 0 <= plan.get('max_abs_lateral_m', 1.) <= .10):
+        return None
+    # Charge the greatest stride for each extra step already walked. Never project
+    # this historical depth as a current Tag 2 range or as permission to strafe.
+    stride = robot.cfg['route_steps']['tag2_forward_trial'].get('approach_two_step_distance_m')
+    if not stride or len(stride) != 2 or not 0 < stride[0] <= stride[1]:
+        return None
+    max_pair = stride[1]
+    extra_steps = max(0, completed-at_measurement-nominal)
+    shortfall = depth[0] - _TAG1_NOMINAL_START_M[1] - extra_steps * max_pair / 2
+    if shortfall >= max_pair > 0:
+        return {'tag1_distance_bounds_m': list(depth), 'extra_steps_accounted': extra_steps,
+                'minimum_shortfall_m': shortfall, 'completed_steps': completed}
+    return None
 
 
 def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading_changed,
@@ -2388,6 +2492,50 @@ def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading
             recheck['camera_read_error'] = str(exc)
             return False
 
+    def finish_blank(observation, heading, *, two_healthy_windows):
+        # A healthy blank may lead to a short search, never a confirmed departure.
+        evidence = _tag2_classify_blank(robot, nav, observation)
+        recheck.update(departure_position_confirmed=False, window_evidence=evidence)
+        if sighted or evidence != 'blank':
+            recheck['status'] = 'distance_unconfirmed'
+            return {}, False
+        if two_healthy_windows and camera_status is not None:
+            cue = _tag2_entry_shortfall(checkpoint, nav, robot, observation)
+            if cue and camera_ready():
+                robot.check()
+                magnetic_age = nav.cfg.get('magnetic', {}).get('max_age_s', nav.cfg['max_age_s'])
+                completed_at = getattr(robot, 'last_action_completed_monotonic', None)
+                def current_heading(reading):
+                    return (reading and type(completed_at) in (int, float) and reading[1] >= completed_at
+                            and 0 <= robot.clock()-reading[1] <= magnetic_age)
+                if not current_heading(heading):
+                    robot.monitor_heading('corridor_departure', allow_correction=False)
+                    heading = CorridorTrial_HeadingSnapshot(robot.last_heading_report or {}, after=True, load=robot.load_kind)
+                if current_heading(heading) and abs(heading[0]) <= nav.cfg['post_action_heading'].get('deadband_deg', 8.):
+                    recovered = _tag2_reframe_for_view(robot, nav, profile, leg, operation='carry_forward2',
+                        distance_m=None, reserved_actions=reserved_actions, monitor_only=True, origin_shortfall=cue)
+                    landing = leg.get('tag2_far_reframe') or {}
+                    plan = landing.get('partial_pose_advisory') or {}
+                    if plan.get('operation') and not recovered:
+                        recovered = _tag2_reframe_for_view(robot, nav, profile, leg, operation=plan['operation'],
+                            distance_m=plan['distance_m'], reserved_actions=reserved_actions,
+                            fresh_turn_pose=plan, landing_correction=True)
+                        landing = leg.get('tag2_probe_landing_correction') or landing
+                    if recovered:
+                        recheck['status'] = 'recovered_after_entry_shortfall'
+                        recheck.pop('departure_position_confirmed', None)
+                        return recovered, True
+                    evidence = landing.get('landing_evidence', evidence)
+                    recheck['window_evidence'] = evidence
+                    if evidence != 'blank':
+                        recheck['status'] = 'distance_unconfirmed'
+                        conflict = _tag2_departure_conflict(landing.get('partial_pose_advisory') or {}, settings)
+                        if conflict:
+                            leg['tag2_departure_conflict'] = conflict
+                        return {}, False
+        recheck['status'] = 'unseen_continue_estimated'
+        return {}, False
+
     scan_at = scan.get('now_ns')
     cutoff = scan.get('after_ns')
     now = Checkpoint_OptionalScanTime(nav.io, robot.check)
@@ -2404,10 +2552,10 @@ def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading
             if retried.get('detected'):
                 return retried,True
             refreshed = retried.get('checkpoint_not_seen') or {}
-            return {}, (refreshed.get('cause') == 'tag_not_visible' and Checkpoint_AllScanWindowsHealthy(refreshed)
-                        and not refreshed.get('seen_tags') and not retried.get('partial_pose_rows'))
-        recheck.update(status='unseen_continue_estimated', reused_healthy_windows=miss['healthy_windows'])
-        return {}, True
+            corrected = CorridorTrial_HeadingSnapshot(robot.last_heading_report or {}, after=True, load=robot.load_kind)
+            return finish_blank(retried, corrected, two_healthy_windows=refreshed.get('healthy_windows', 0) >= 2)
+        recheck['reused_healthy_windows'] = miss['healthy_windows']
+        return finish_blank(checkpoint, departure_heading, two_healthy_windows=True)
     deadband = nav.cfg['post_action_heading'].get('deadband_deg')
     heading_steady = (departure_heading is not None and deadband is not None
                       and abs(departure_heading[0]) <= deadband)
@@ -2416,6 +2564,7 @@ def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading
     _report_progress(robot, 'cmd0_departure_reobserve', 2, 2, leg=leg,
                      reason_zh='复核 Tag 2 的前后距离，再决定是否右跨。')
     healthy = False
+    blank_windows = 0
     for attempt in range(_TAG2_DEPARTURE_WINDOWS):
         _, observation = _refresh_checkpoint_pose(robot, nav, profile, 2, quick_id=True,
                                                   reuse_settled_cache=attempt == 0)
@@ -2428,6 +2577,8 @@ def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading
                    or any(row.get('decoded_since_boundary', row.get('decoded_expected_frames',0))
                           for row in observation.get('quick_scan_windows', ())))
         healthy = observed.get('camera_healthy') is True and observed.get('contract_match') is True
+        if _tag2_classify_blank(robot, nav, observation) == 'blank' and robot.last_action_completed_ros_ns == stance:
+            blank_windows += 1
         if not healthy or robot.last_action_completed_ros_ns != stance:
             rows.clear()
             legacy_near = False
@@ -2470,8 +2621,7 @@ def _tag2_recheck_before_strafe(robot, nav, profile, leg, checkpoint, *, heading
     if sighted or not healthy or forward_plan.get('reused_same_stance_reference') is True:
         recheck['status'] = 'distance_unconfirmed'
         return {}, False
-    recheck['status'] = 'unseen_continue_estimated'
-    return {}, True
+    return finish_blank(observation, departure_heading, two_healthy_windows=blank_windows >= 2)
 
 
 def _tag2_lateral_clearance_issue(plan, live):
@@ -3785,7 +3935,7 @@ def _tag5_repeat_measured_full(plan, last_side, settings):
     return full
 
 
-def _tag5_group_centering(robot, settings, plan, side):
+def _tag5_group_centering(robot, nav, settings, plan, side):
     """Combine two full strides when even the faster measured gait ends near the same side."""
     if (side not in _SIDE_ACTIONS or plan.get('operation') != side or not plan.get('geometry_valid')
             or plan.get('entering') or not plan.get('lateral_recovery_allowed')
@@ -3824,10 +3974,10 @@ def _tag5_group_centering(robot, settings, plan, side):
         stance = getattr(robot, 'last_action_completed_ros_ns', None)
         if type(stance) is not int or type(stamp) is not int or plan.get('stance_completed_ns') != stance or stamp <= stance:
             return side
-        fresh = VisualCamera_GetFreshnessCheck(robot.nav.io)
+        fresh = VisualCamera_GetFreshnessCheck(nav.io)
         if not fresh or not fresh(stamp):
             return side
-        drift = robot.nav.cfg['post_action_heading']['deadband_deg']
+        drift = nav.cfg['post_action_heading']['deadband_deg']
         headings = (headings[0] - drift, headings[1] + drift)
     window = settings.get('passage_depth_window_m', (.075, .45))
     near, far, floor = _side_step_depth_sweep(plan['depth_bounds_m'], headings,
@@ -3868,7 +4018,7 @@ def _tag5_small_strafe_feedback(before, after, operation, settings):
     scatter = max(before_outer - before_inner, after_outer - after_inner)
     # A small gait can move only a few millimetres. Use separated body positions
     # and an independently improving projected edge, taking the window spread into account.
-    repeat = (after_inner >= travel / 2 and inward_gap > 0
+    repeat = (after_inner >= travel / 2 and inward_gap >= .001
               and edge_gain >= max(.001, scatter)
               and sweep_near >= floor and sweep_far <= window[1])
     return {'inward_gap_m': inward_gap, 'outer_edge_gain_m': edge_gain, 'window_spread_m': scatter,
@@ -4203,10 +4353,13 @@ def _align_tag5_entry(robot, nav, profile, settings, checkpoint, alignment, *,
         stalled_small_step = False
         if operation is not None or wider is not None:
             error = abs(plan.get('alignment_error_m', plan['lateral_error_m']))
-            if last_side is not None and error >= last_side[1] - _TAG5_SIDE_PROGRESS_M:
-                feedback = _tag5_small_strafe_feedback(last_side[2], plan, last_side[0], settings)
-                if feedback is not None:
-                    plan['small_strafe_feedback'] = feedback
+            feedback = _tag5_small_strafe_feedback(last_side[2], plan, last_side[0], settings) if last_side else None
+            if feedback is not None:
+                plan['small_strafe_feedback'] = feedback
+            # A yaw change alone can improve the projected centre despite the
+            # body still touching the same jamb. Check actual lateral travel too.
+            if last_side is not None and (error >= last_side[1] - _TAG5_SIDE_PROGRESS_M
+                    or feedback is not None and feedback['inward_gap_m'] < .001):
                 if feedback and feedback['continue_small_strafe']:
                     ineffective.discard(last_side[0])
                     plan['reason_zh'] = '小跨后各帧横偏均向门中心收敛，预计直行最外沿也已改善，继续小跨后扫码。'
@@ -4241,7 +4394,7 @@ def _align_tag5_entry(robot, nav, profile, settings, checkpoint, alignment, *,
                 alignment['heading_clearance'] = {'operation': operation, 'reason_zh': reason,
                                                   'before_heading_deg': plan['heading_deg'],
                                                   'before_lateral_m': plan['lateral_error_m']}
-            dispatched = operation if clearance or ineffective else _tag5_group_centering(robot, settings, plan, operation)
+            dispatched = operation if clearance or ineffective else _tag5_group_centering(robot, nav, settings, plan, operation)
             if dispatched != operation:
                 plan['grouped_centering_action'] = dispatched
             robot.corridor_side_action(dispatched)
@@ -4253,7 +4406,9 @@ def _align_tag5_entry(robot, nav, profile, settings, checkpoint, alignment, *,
                 alignment['group_may_have_reached_center_ns'] = robot.last_action_completed_ros_ns
             pending_small = record_small(dispatched, plan)
             if recovery_from is not None:
-                plan.update(side_recovery_from=recovery_from, side_recovery_operation=operation)
+                plan.update(side_recovery_from=recovery_from, selected_side_operation=dispatched)
+                if recovery_from in ineffective and recovery_from in SMALL_SIDE_ACTIONS.values():
+                    plan['side_recovery_operation'] = operation
             last_side = operation, error, plan
             idle_windows = 0
         elif wall_retreat or (retreat_available
@@ -4707,13 +4862,21 @@ def CorridorTrial_Run(robot, next_segment, *, entry_alignment, extra_home_steps=
                     departure_heading=departure_residual, reserved_actions=required_macros[name]+after_leg)
                 if not ready:
                     conflict = leg.get('tag2_departure_conflict')
-                    if not conflict and next_segment.get('detected') and next_segment.get('camera_info'):
+                    if (not conflict and not heading_changed and next_segment.get('detected')
+                            and next_segment.get('camera_info')):
                         settings = robot.cfg['route_steps']['tag2_forward_trial']
                         earlier = RoutePose_PlanTag2ForwardTrial(next_segment, nav.cfg, settings)
-                        conflict = _tag2_departure_conflict(earlier, settings)
+                        live = VisualCamera_GetFreshnessCheck(nav.io)
+                        stamp = earlier.get('latest_stamp_ns')
+                        stance = robot.last_action_completed_ros_ns
+                        if (type(stamp) is int and type(stance) is int and stamp > stance
+                                and live and live(stamp)):
+                            conflict = _tag2_departure_conflict(earlier, settings)
                     if conflict:
                         return set_status(CorridorTrialResult.DEPARTURE_UNSAFE, conflict)
-                    if not resume_nominal(2, '右跨起点的前后距离仍未确认。'):
+                    estimating_blank = (entry_completed_unseen and
+                        leg['tag2_departure_recheck'].get('status') == 'unseen_continue_estimated')
+                    if not resume_nominal(2, '右跨起点的前后距离仍未确认，先单跨一步复查。') and not estimating_blank:
                         if entry_completed_unseen:
                             entry_miss['held_before_departure'] = True
                         return set_status(CorridorTrialResult.DEPARTURE_UNSAFE,

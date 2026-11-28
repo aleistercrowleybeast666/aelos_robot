@@ -64,7 +64,7 @@ threading.Thread(target=watch_stdin, daemon=True).start()
 try:
     import cv2
     import rospy
-    from cv_bridge import CvBridge
+    from cv_bridge import CvBridge, CvBridgeError
     from sensor_msgs.msg import Image
 
     cv2.setNumThreads(1)
@@ -80,14 +80,20 @@ try:
                 source = newest.popleft()
             except IndexError:
                 continue
-            image = bridge.imgmsg_to_cv2(source, desired_encoding='bgr8')
+            try:
+                image = bridge.imgmsg_to_cv2(source, desired_encoding='bgr8')
+                height, width = image.shape[:2]
+                if not height or not width:
+                    continue
+                ratio = min(1, max_width / width, max_height / height)
+                if ratio < 1:
+                    size = (max(1, int(width * ratio)), max(1, int(height * ratio)))
+                    image = cv2.resize(image, size, interpolation=cv2.INTER_AREA)
+                ok, encoded = cv2.imencode('.jpg', image, [cv2.IMWRITE_JPEG_QUALITY, 73])
+            except (CvBridgeError, cv2.error, ValueError, TypeError):
+                # Skip a malformed image; the PC watchdog still handles sustained gaps.
+                continue
             height, width = image.shape[:2]
-            ratio = min(1, max_width / width, max_height / height)
-            if ratio < 1:
-                size = (max(1, int(width * ratio)), max(1, int(height * ratio)))
-                image = cv2.resize(image, size, interpolation=cv2.INTER_AREA)
-            height, width = image.shape[:2]
-            ok, encoded = cv2.imencode('.jpg', image, [cv2.IMWRITE_JPEG_QUALITY, 73])
             if not ok:
                 continue
             jpeg = encoded.tobytes()
@@ -246,9 +252,11 @@ class ChestCamera:
         password = self._password or settings.password_for(self._values)
         if not password:
             raise ValueError('请输入或保存 SSH 密码，再打开胸部相机。')
+        connected = False
         try:
             with paramiko.SSHClient() as ssh:
                 _connect(ssh, self._values, password)
+                connected = True
                 if stop_event.is_set():
                     return
                 transport = ssh.get_transport()
@@ -270,6 +278,14 @@ class ChestCamera:
         except (OSError, EOFError) as exc:
             if not stop_event.is_set():
                 raise SshLinkError(str(exc).replace(password, '******')) from exc
-        except (paramiko.SSHException, RuntimeError) as exc:
+        except paramiko.SSHException as exc:
+            if not stop_event.is_set():
+                detail = str(exc).replace(password, '******')
+                # Authentication and host identity have been checked. A closed
+                # channel or transient refusal can use the existing retry budget.
+                if connected and (not isinstance(exc, paramiko.ChannelException) or exc.code in (2, 4)):
+                    raise SshLinkError(detail) from exc
+                raise RuntimeError(detail) from None
+        except RuntimeError as exc:
             if not stop_event.is_set():
                 raise RuntimeError(str(exc).replace(password, '******')) from None
