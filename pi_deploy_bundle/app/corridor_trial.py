@@ -4811,15 +4811,17 @@ def CorridorTrial_Run(robot, next_segment, *, entry_alignment, extra_home_steps=
         tag3_refresh = None
         tag2_trial_plan = _tag2_current_visual_plan(robot, nav, next_segment, continuous=continuous) if verify_tag2 else None
         if previous_id == 3 and departure_op in _SIDE_ACTIONS and leg['departure_tag_confirmed']:
-            refreshed_pose, tag3_refresh = _tag3_visual_departure(robot,nav,profile,result['legs'][-2],leg,
+            observation = result['legs'][-2]
+            adjustment = leg.get('departure_correction') or {}
+            if isinstance(adjustment, str) or adjustment.get('correction_executed'):
+                pose, tag3_refresh = _refresh_checkpoint_pose(robot, nav, profile, 3, boundary_first=True)
+                observation = tag3_refresh
+            refreshed_pose, after_turn = _tag3_visual_departure(robot, nav, profile, observation, leg,
                 reserved_actions=required_macros[name]+after_leg)
             if refreshed_pose is not None:
                 pose = refreshed_pose
-            if (leg.get('departure_heading') or {}).get('clearance_blocked'):
-                if not resume_nominal(3, 'Tag 3 大偏航尚未恢复，先右跨一步，在新站姿复查。'):
-                    return set_status(CorridorTrialResult.DEPARTURE_UNSAFE,
-                                      'Tag 3 大偏航恢复后未确认右跨余量，保留持物。')
-                leg['tag3_clearance_probe'] = {'first_group': 1}
+            if after_turn is not None:
+                tag3_refresh = after_turn
         if tag2_trial_plan is not None:
             leg['departure_heading'] = {'status': 'prefer_verified_tag2',
                                         'visual_error_deg': tag2_trial_plan['heading_deg'], 'correction_actions': 0}
@@ -4924,9 +4926,6 @@ def CorridorTrial_Run(robot, next_segment, *, entry_alignment, extra_home_steps=
                 if trim.get('protocol_completed') or trim.get('heading_recovery'):
                     departure_residual = CorridorTrial_HeadingSnapshot(
                         getattr(robot,'last_heading_report',None) or {}, after=True, load=robot.load_kind)
-        if (previous_id == 3 and steps and steps[0].get('left_bias_stride_m')
-                and tag3_refresh is None and (leg.get('departure_correction') or {}).get('correction_executed')):
-            pose, tag3_refresh = _refresh_checkpoint_pose(robot, nav, profile, 3)
         tag3_needs_new_view = False
         if previous_id == 3 and departure_op in _SIDE_ACTIONS and not leg['departure_tag_confirmed']:
             incoming = result['legs'][-2]
@@ -4951,6 +4950,21 @@ def CorridorTrial_Run(robot, next_segment, *, entry_alignment, extra_home_steps=
                 if miss:
                     miss['recovered_after_heading'] = True
                 tag3_needs_new_view = False
+                before_recheck = leg.get('departure_heading')
+                refreshed_pose, after_turn = _tag3_visual_departure(
+                    robot, nav, profile, tag3_refresh, leg, reserved_actions=required_macros[name] + after_leg)
+                if leg.get('departure_heading') is not before_recheck:
+                    leg['tag3_recheck_after_yaw']['prior_heading'] = before_recheck
+                    departure_residual = None
+                if refreshed_pose is not None:
+                    pose = refreshed_pose
+                if after_turn is not None:
+                    tag3_refresh = after_turn
+        if previous_id == 3 and (leg.get('departure_heading') or {}).get('clearance_blocked'):
+            if not resume_nominal(3, 'Tag 3 大偏航尚未恢复，先右跨一步，在新站姿复查。'):
+                return set_status(CorridorTrialResult.DEPARTURE_UNSAFE,
+                                  'Tag 3 大偏航恢复后未确认右跨余量，保留持物。')
+            leg['tag3_clearance_probe'] = {'first_group': 1}
         leg['start_pose'] = pose
         planned = []
         for index, step in enumerate(steps):
@@ -6062,42 +6076,40 @@ def CorridorTrial_Run(robot, next_segment, *, entry_alignment, extra_home_steps=
             check_entry_heading(len(base_actions), bool(outside and tag_target))
         delivery['entry_plan'] = {'steps': Cmd0Motion_ForwardStepCount(base_actions), 'actions': list(base_actions),
                                   'visual_aligned': aligned is not None and not expired_at_entry}
-        # A rejected lateral window can justify shorter gaits, but only a
-        # current, post-gait window can choose a physical side or authorize
-        # joining the rest. Past the marker there is no stationary scan wait.
+        # A fresh post-gait observation can resolve any outstanding entry error.
+        # Once the marker passes out of view, the boundary read returns without waiting.
         base_actions = list(base_actions)
         for index, action in enumerate(base_actions):
             robot.check()
             drive(action)
             delivery['completed_actions'].append(action)
             if disturbed and index + 1 < len(base_actions):
-                if unconfirmed_gate or blocked_lateral or expired_at_entry or unresolved_depth:
-                    current = _corridor_boundary_checkpoint(robot, nav, 5, action)
-                    if current is not None:
-                        remaining = Cmd0Motion_ForwardStepCount(base_actions[index+1:])
-                        joined = _tag5_native_groups(remaining, pair_ops)
-                        distance = Cmd0Motion_ForwardStepCount(joined[:1]) * _TAG5_STEP_UPPER_M
-                        now_pose = _tag5_passage_plan(robot, nav, tag5_alignment, current,
-                                                      approach_distance_m=distance)
-                        if (not now_pose['ready_for_forward'] and now_pose['geometry_valid']
-                                and not now_pose.get('entering')):
-                            correction = {'observations': [], 'visual_turns': [], 'completed_actions': [],
-                                          'entry_retreat_available': False}
-                            cautious.setdefault('lateral_rechecks', []).append(correction)
-                            now_pose = _align_tag5_entry(robot, nav, profile, tag5_alignment, current, correction,
-                                reserved_actions=len(base_actions)-index, approach_distance_m=distance)
-                        if now_pose and now_pose['ready_for_forward']:
-                            if joined:
-                                result.update(checkpoint=5, detected=True)
-                                if checkpoint.get('checkpoint_not_seen'):
-                                    checkpoint['checkpoint_not_seen']['recovered_before_delivery'] = True
-                                base_actions[index+1:] = joined
-                                delivery['entry_plan']['actions'] = list(base_actions)
-                                cautious['aligned_after_steps'] = delivery['entry_plan']['steps'] - remaining
-                                cautious['aligned_pose'] = {key:now_pose[key] for key in
-                                    ('distance_m','heading_deg','lateral_error_m','latest_stamp_ns') if key in now_pose}
-                                disturbed = False
-                                continue
+                current = _corridor_boundary_checkpoint(robot, nav, 5, action)
+                if current is not None:
+                    remaining = Cmd0Motion_ForwardStepCount(base_actions[index+1:])
+                    joined = _tag5_native_groups(remaining, pair_ops)
+                    distance = Cmd0Motion_ForwardStepCount(joined[:1]) * _TAG5_STEP_UPPER_M
+                    now_pose = _tag5_passage_plan(robot, nav, tag5_alignment, current,
+                                                  approach_distance_m=distance)
+                    if (not now_pose['ready_for_forward'] and now_pose['geometry_valid']
+                            and not now_pose.get('entering')):
+                        correction = {'observations': [], 'visual_turns': [], 'completed_actions': [],
+                                      'entry_retreat_available': False}
+                        cautious.setdefault('lateral_rechecks', []).append(correction)
+                        now_pose = _align_tag5_entry(robot, nav, profile, tag5_alignment, current, correction,
+                            reserved_actions=len(base_actions)-index, approach_distance_m=distance)
+                    if now_pose and now_pose['ready_for_forward']:
+                        if joined:
+                            result.update(checkpoint=5, detected=True)
+                            if checkpoint.get('checkpoint_not_seen'):
+                                checkpoint['checkpoint_not_seen']['recovered_before_delivery'] = True
+                            base_actions[index+1:] = joined
+                            delivery['entry_plan']['actions'] = list(base_actions)
+                            cautious['aligned_after_steps'] = delivery['entry_plan']['steps'] - remaining
+                            cautious['aligned_pose'] = {key:now_pose[key] for key in
+                                ('distance_m','heading_deg','lateral_error_m','latest_stamp_ns') if key in now_pose}
+                            disturbed = False
+                            continue
                 check_entry_heading(len(base_actions) - index - 1, True)
     else:
         for index, action in enumerate(base_actions):

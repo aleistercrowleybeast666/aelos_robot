@@ -1981,7 +1981,7 @@ class Robot:
         report=dict(result,scan=scan,status='partial',pose_accepted=False,heading_aligned=False,
             position_controlled=False,ready_for_obstacle=False,
             expected_id=target, tag_observation=evidence, camera_info=window.get('camera_info',{}),
-            fresh_target_detected=seen or result.get('fresh_target_detected',False),
+            fresh_target_detected=seen,
             reason=('expected Tag seen in final stationary window; no alignment motion'
                     if seen else 'expected Tag absent after final stationary observation'))
         if quick_entry and self._allows_missing_magnetic():
@@ -2008,7 +2008,9 @@ class Robot:
             checkpoint_after_ns=window_after_ns
             evidence['same_station_window_allowed']=True
         verified=controller.checkpoint(target,goal,after_ns=checkpoint_after_ns,deadline=deadline)
-        report=dict(verified,fresh_target_detected=True,search_actions=result.get('search_actions',0),
+        verified_scan=verified.get('scan') or {}
+        fresh=verified.get('fresh_target_detected',target in verified_scan.get('observed_ids',()))
+        report=dict(verified,fresh_target_detected=fresh,search_actions=result.get('search_actions',0),
                     tag_observation=evidence)
         if report['search_actions'] and 'search_scope' in result:
             report['search_scope']=result['search_scope']

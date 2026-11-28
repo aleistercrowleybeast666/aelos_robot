@@ -113,7 +113,8 @@ def Checkpoint_OptionalScanTime(io, check):
         try:
             return Checkpoint_ReadScanTime(io)
         except VisualCameraUnavailable:
-            check()
+            if check is not None:
+                check()
     return None
 
 
@@ -161,9 +162,9 @@ def Checkpoint_FromBoundary(robot, nav, expected_id, action=None, report=None):
             or not 0 < completed <= after < observed):
         return None
     scan = report.get('scan') or {}
-    now = nav.io.ros_now_ns()
+    now = Checkpoint_OptionalScanTime(nav.io, getattr(robot, 'check', None))
     restart = report.get('camera_restart_ns', 0)
-    if type(restart) is not int:
+    if now is None or now < observed or type(restart) is not int:
         return None
     after = max(after, restart)
     rows = [row for row in scan.get('observations',()) if isinstance(row, dict) and row.get('id') == expected_id
@@ -174,6 +175,13 @@ def Checkpoint_FromBoundary(robot, nav, expected_id, action=None, report=None):
     if (scan.get('ids') != [expected_id] or len(rows) < nav.cfg['min_frames']
             or ready is None or not ready(max(row['stamp_ns'] for row in rows))):
         return None
+    if len(rows) != len(scan['observations']):
+        # Dropping old votes can change the median and can invalidate a previously usable pose.
+        original_ids = scan.get('observed_ids', ())
+        scan = summarize(dict(observations=rows, now_ns=observed, contract_match=True), expected_id, nav.cfg, after)
+        if scan['ids'] != [expected_id]:
+            return None
+        scan['observed_ids'] = sorted(set(scan['observed_ids']).union(original_ids))
     return {'expected_id':expected_id,'detected':True,'observation_windows':0,'reused_boundary_frames':True,
             'camera_info':report.get('camera_info') or {},
             'scan':dict(scan,observations=rows,after_ns=after,now_ns=observed,contract_match=True,camera_healthy=True,
@@ -185,6 +193,8 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
                        advisory_windows=None, reuse_settled_cache=False):
     """Read the expected ID after acknowledged motion, with an optional ordinary-miss limit."""
     expected_id = result['expected_id']
+    result['detected'] = False
+    result.pop('camera_read_error', None)
     if (miss_policy is None and not single_window and advisory_windows is None
             and robot.cfg.get('route_steps', {}).get('continue_estimated_route') is True):
         miss_policy = 'continue_estimated'
@@ -203,9 +213,17 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
     advisory_reobserved = False
     view_windows = 0
     partial_rows = {}
+    conflicting_stamps = set()
     partial_scope = None
     expected_seen = False
     recovery_camera = None
+
+    def camera_unavailable(reason):
+        robot.check()
+        result.update(detected=False, scan=None, camera_info={}, camera_read_error=reason)
+        result.pop('partial_pose_rows', None)
+        result.pop('partial_pose_same_stance_ns', None)
+        return CheckpointScanResult.CAMERA_UNAVAILABLE, reason
 
     def remember_partial(scan, window):
         nonlocal partial_scope
@@ -216,6 +234,7 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
                    and camera.get('ready') is True and bool(camera.get('fingerprint')) and scope[0] == stance)
         if scope != partial_scope or not healthy:
             partial_rows.clear()
+            conflicting_stamps.clear()
         partial_scope = scope
         if not healthy:
             result.pop('partial_pose_rows', None)
@@ -226,7 +245,21 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
         publisher = nav.cfg['pose_contract']['publisher']
         rows = [row for row in scan['observations'] if cutoff < row['stamp_ns'] <= now
                 and row.get('source_publisher') == publisher]
-        partial_rows.update((row['stamp_ns'], row) for row in rows)
+        conflicting_stamps.intersection_update(stamp for stamp in tuple(conflicting_stamps)
+                                               if now-stamp <= _PARTIAL_POSE_HISTORY_NS)
+        conflicting_stamps.update(scan.get('conflicting_capture_stamps', ()))
+        merged_rows = Observation_DistinctTagRows((*partial_rows.values(), *rows), conflicts=conflicting_stamps)
+        partial_rows.clear()
+        partial_rows.update(merged_rows)
+        if any(row['stamp_ns'] in conflicting_stamps for row in scan['observations']):
+            # The cached and live windows overlap. Two poses for one acquisition
+            # cannot provide a deciding vote, even if the newer window alone was full.
+            valid = [row for row in scan['observations'] if row['stamp_ns'] not in conflicting_stamps]
+            original = scan
+            scan = summarize(dict(window, observations=valid), expected_id, nav.cfg, original.get('after_ns', cutoff))
+            scan.update(camera_healthy=True, contract_match=True, observed_ids=original['observed_ids'],
+                        now_ns=now, after_ns=original.get('after_ns', cutoff), camera_restart_ns=restart,
+                        conflicting_capture_stamps=sorted(conflicting_stamps))
         for stamp in sorted(partial_rows)[:-_PARTIAL_POSE_HISTORY_FRAMES]:
             del partial_rows[stamp]
         for stamp in tuple(partial_rows):
@@ -251,7 +284,7 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
             return scan
         merged = summarize(dict(window, observations=fresh, after_ns=cutoff), expected_id, nav.cfg, cutoff)
         if merged['ids'] == [expected_id]:
-            return dict(merged, camera_healthy=True, contract_match=True, after_ns=cutoff, now_ns=now,
+            return dict(merged, observed_ids=scan['observed_ids'], camera_healthy=True, contract_match=True, after_ns=cutoff, now_ns=now,
                         camera_restart_ns=restart,
                         combined_stationary_windows=True)
         return scan
@@ -265,9 +298,19 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
 
     while True:
         robot.check()
-        after = nav.io.ros_now_ns()
-        if type(after) is not int or after <= 0 or type(floor) is not int or after < floor:
-            return CheckpointScanResult.CAMERA_UNAVAILABLE, 'invalid ROS clock at Tag {} observation'.format(expected_id)
+        after = Checkpoint_OptionalScanTime(nav.io, robot.check)
+        if after is None:
+            after = Checkpoint_OptionalScanTime(nav.io, robot.check)
+        completed = getattr(robot, 'last_action_completed_monotonic', None)
+        if (floor is None and after is not None and
+                type(completed) in (int, float) and isfinite(completed) and completed >= 0):
+            # COMPLETE arrived while the camera clock was down. After settling, use this
+            # later time as a conservative lower bound for all frames at the same stance.
+            stance = floor = robot.last_action_completed_ros_ns = after
+            reuse_settled_cache = False
+            result['recovered_observation_floor_ns'] = after
+        if after is None or type(floor) is not int or after < floor:
+            return camera_unavailable('invalid ROS clock at Tag {} observation'.format(expected_id))
         window = None
         if reuse_settled_cache and view_windows == 0:
             snapshot = getattr(nav.io, 'boundary_visual_snapshot', None)
@@ -279,8 +322,10 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
                     robot.check()
                     result['camera_cache_error'] = str(exc)
                     cached = {}
-                if (cached.get('boundary_valid') is True and cached.get('camera_healthy') is True
-                        and cached.get('contract_match') is True):
+                if (isinstance(cached, dict) and cached.get('boundary_valid') is True and cached.get('camera_healthy') is True
+                        and cached.get('contract_match') is True and type(cached.get('now_ns')) is int
+                        and type(cached.get('after_ns')) is int and type(cached.get('camera_restart_ns',0)) is int
+                        and cached['now_ns'] >= max(settled_at, cached['after_ns'], cached.get('camera_restart_ns',0))):
                     cached_scan = summarize(cached, expected_id, nav.cfg, settled_at)
                     remember_partial(dict(cached_scan, camera_healthy=True, contract_match=True), cached)
                     if cached_scan['ids'] == [expected_id]:
@@ -295,9 +340,14 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
                 window = Checkpoint_ReadWindow(nav.io, expected_id, after, timeout,
                                                 robot.check, quick_id=quick_id)
             except VisualCameraUnavailable as exc:
-                robot.check()
-                result.update(detected=False, scan=None, camera_info={}, camera_read_error=str(exc))
-                return CheckpointScanResult.CAMERA_UNAVAILABLE, f'Tag {expected_id} 当前扫码窗口读取失败：{exc}'
+                return camera_unavailable(f'Tag {expected_id} 当前扫码窗口读取失败：{exc}')
+        if not isinstance(window, dict):
+            return camera_unavailable(f'Tag {expected_id} 当前扫码窗口无响应。')
+        floor = window.get('now_ns')
+        window_after, restart = window.get('after_ns'), window.get('camera_restart_ns',0)
+        if (any(type(stamp) is not int for stamp in (floor,window_after,restart))
+                or floor < max(after,window_after,restart)):
+            return camera_unavailable('invalid or backwards ROS clock during Tag {} observation'.format(expected_id))
         if recovery_camera:
             camera = window.get('camera_info') or {}
             resumed = (robot.last_action_completed_ros_ns == stance and camera.get('ready') is True
@@ -307,9 +357,6 @@ def Checkpoint_Observe(robot, nav, result, report_wait, *, quick_id=False,
             if not resumed:
                 window = dict(window, camera_healthy=False)
             recovery_camera = None
-        floor = window['now_ns']
-        if type(floor) is not int or floor < after:
-            return CheckpointScanResult.CAMERA_UNAVAILABLE, 'ROS clock moved backwards during Tag {} observation'.format(expected_id)
         scan = summarize(window, expected_id, nav.cfg, after)
         scan.update(now_ns=floor, after_ns=max(after, window['after_ns']),
                     camera_restart_ns=window.get('camera_restart_ns',0),

@@ -544,7 +544,7 @@ def _recover_tag7_depth(robot, nav, profile, leg, previous, boundary, reserved):
         search['actions'].append(action)
         robot.nav_count += 1
     outcome = None
-    for _ in range(2 if adjacent_only else 1):
+    for attempt in range(2 if adjacent_only else 1):
         robot.check()
         aligned = _tag7_align_course(robot,nav,leg,action)
         # A recovered nearby Tag 7 supersedes the search, even when magnetic
@@ -556,7 +556,16 @@ def _recover_tag7_depth(robot, nav, profile, leg, previous, boundary, reserved):
             leg.pop('checkpoint_not_seen',None)
             outcome = _observe_departure(robot,nav,profile,leg,previous,try_transfer_probe=True,early=fresh.get('view'))
             search['status'] = 'reobserved_at_recovery_stance'
-            if not aligned or near or outcome[0] is not CheckpointScanResult.CHECKPOINT_NOT_SEEN:
+            if outcome[0] is CheckpointScanResult.CHECKPOINT_DETECTED:
+                break
+            if not aligned and adjacent_only:
+                # A stationary scan gives the compass and camera another window.
+                # Do not let the caller replay the original path on a known wrong heading.
+                if attempt == 0:
+                    continue
+                search['status'] = 'return_course_unconfirmed'
+                break
+            if near or not aligned or outcome[0] is not CheckpointScanResult.CHECKPOINT_NOT_SEEN:
                 break
         if robot.count + reserved >= robot.cfg['max_body_macros_per_journey']:
             break
@@ -571,6 +580,8 @@ def _recover_tag7_depth(robot, nav, profile, leg, previous, boundary, reserved):
             robot.finite('empty_forward2',configured=True,checkpoint_follows=True,before_dispatch=verify_course)
         except _ReturnStanceExpired:
             search['status'] = 'heading_changed_before_forward'
+            if adjacent_only and attempt == 0:
+                continue
             break
         action = 'empty_forward2'
         leg['completed_actions'].append(action)
@@ -884,16 +895,17 @@ def _reach_handoff(robot, nav, actions, result, reference, initial=None):
                     # as the magnetic zero for the loaded return to the obstacle course.
                     ReturnTrial_AlignEmptyMarker(robot,nav,view,direction='outbound',
                                                  local_handoff=reference)
-                    station['heading_actions'] = view['empty_heading']['actions']
+                    station['heading_actions'].extend(view['empty_heading']['actions'])
                     fresh = _handoff_measure(robot,nav,view,reference)
                     if fresh and fresh['latest_stamp_ns'] != pose['latest_stamp_ns']:
                         station['observations'].append(fresh)
                     pose = fresh
-                station['status'] = ('taught_position' if pose and pose['within_position']
-                                     and abs(pose['heading_error_deg']) <= reference['heading_tolerance_deg']
-                                     else 'color_alignment_pending')
-                station['omitted_actions'].extend(pending)
-                break
+                if pose is None or pose['within_position']:
+                    station['status'] = ('taught_position' if pose
+                                         and abs(pose['heading_error_deg']) <= reference['heading_tolerance_deg']
+                                         else 'color_alignment_pending')
+                    station['omitted_actions'].extend(pending)
+                    break
             # A bounded nominal group only advances on axes still short of the
             # taught position. A fresh pose after each group supersedes it.
             while pending and ((pending[0]=='empty_strafe_right' and pose['side_reached'])
@@ -1169,6 +1181,12 @@ def ReturnTrial_Run(robot, *, drop_turn=None):
                     search_result = _recover_tag7_depth(robot,nav,profile,leg,previous,boundary,reserved)
                     if search_result is not None:
                         observed,reason = search_result
+                search = leg.get('tag7_depth_search') or {}
+                if (observed is not CheckpointScanResult.CHECKPOINT_DETECTED and search.get('reason') == 'only_tag3'
+                        and search.get('status') in ('return_course_unconfirmed', 'heading_changed_before_forward')):
+                    leg['departure_resolution'] = search['status']
+                    return set_status(ReturnTrialResult.CHECKPOINT_UNCONFIRMED,
+                                      '返程只看到 Tag 3，后退两步后已尝试对准 180° 并重扫，仍未确认返程航向或 Tag 7。')
                 if observed is CheckpointScanResult.CHECKPOINT_DETECTED or not midpoint or attempt:
                     break
                 moves = (leg.get('tag7_depth_search') or {}).get('actions',[])

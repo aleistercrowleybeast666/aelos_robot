@@ -467,7 +467,8 @@ def _tag1_boundary_remaining(robot, nav, goal, boundary, result, pending, *, con
     scan = dict(window, **summarize(window, 1, nav.cfg, window['after_ns']))
     review = {'after_steps': result['completed_steps'], 'previous_remaining_steps': Cmd0Motion_ForwardStepCount(pending)}
     result['tag1_boundary_recovery'] = review
-    if not VisualMicro_IsTrustedHeading(scan, nav.cfg, 1, nav.io.ros_now_ns()):
+    now = Checkpoint_OptionalScanTime(nav.io, robot.check)
+    if now is None or not VisualMicro_IsTrustedHeading(scan, nav.cfg, 1, now):
         review['reason'] = '短段后读到 Tag 1，当前帧的航向尚不可信。'
         return None
     error = wrap(scan['heading_deg'] - goal['tag_heading_deg'])

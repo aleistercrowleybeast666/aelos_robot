@@ -34,10 +34,11 @@ def ground_pose(row,contract):
             'body_right_in_tag_right':dot(br,right),
             'ground_up_dot':dot(up,bu),'stamp_ns':row['stamp_ns'],'id':row['id']}
 
-def Observation_DistinctTagRows(rows):
+def Observation_DistinctTagRows(rows, *, conflicts=None):
     """Rows for one expected marker, keyed by capture time. A conflicting capture has no vote."""
     captures = {}
-    conflicts = set()
+    if conflicts is None:
+        conflicts = set()
     for row in rows:
         stamp = row['stamp_ns']
         if stamp in conflicts:
@@ -77,10 +78,13 @@ def summarize(window,expected_id,cfg,after_ns=0):
             if row.get('headers_disagree') or row['frame_id'].lstrip('/')!=c['frame'].lstrip('/'):continue
             rows.append(row)
         except (ValueError,KeyError,TypeError,AttributeError):continue
-    rows=list(Observation_DistinctTagRows(rows).values())
+    conflicts=set()
+    rows=list(Observation_DistinctTagRows(rows, conflicts=conflicts).values())
     result={'status':'no_tag','expected_id':expected_id,'observed_ids':sorted(all_ids),'observations':rows,
             'ids':[],'samples':len(rows),'pose_usable':False,'position_usable':False,
             'confidence_semantics':'ALVAR per-observation confidence not established; fresh-frame and geometry checks only'}
+    if conflicts:
+        result['conflicting_capture_stamps']=sorted(conflicts)
     if len(rows)<cfg['min_frames']:return result
     result.update(status='id_seen_pose_untrusted',ids=[expected_id])
     if cfg.get('relative_heading_reference',{}).get('enabled'):

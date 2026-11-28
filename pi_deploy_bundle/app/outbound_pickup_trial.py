@@ -921,11 +921,11 @@ def OutboundPickup_Run(plan, backend, robot_factory=_OutboundPickupRobot):
             if not returned['station_reached']:
                 result.update(status='return_trial_unconfirmed', checkpoint=returned.get('checkpoint'), reason=returned['reason'])
                 break
-            result['completed_returns']+=1
             station = ReturnTrial_ReachPickupStation(robot, steps.get('return_chain') or ReturnTrial_DefaultChain(), returned)
             if not station['ready']:
                 result.update(status='return_trial_unconfirmed', checkpoint=1, reason=station['reason_zh'])
                 break
+            result['completed_returns'] += 1
             robot.pickup.reset_after_delivery()
             robot.pickup_active=True
 
