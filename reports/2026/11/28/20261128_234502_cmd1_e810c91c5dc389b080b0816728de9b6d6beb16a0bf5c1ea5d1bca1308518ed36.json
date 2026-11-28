@@ -1,0 +1,43 @@
+{
+  "after_update": false,
+  "command": 1,
+  "received_at": "2026-11-28T23:45:02.675+08:00",
+  "result": {
+    "accepted": true,
+    "exception_type": "RobotControlUncertainError",
+    "exit_code": null,
+    "last_observed_status": {
+      "mission_progress": {
+        "command": "1",
+        "delivery_planned": true,
+        "direction": "outbound",
+        "expected_load": "empty",
+        "journey": 1,
+        "outbound_only": true,
+        "phase": "pickup",
+        "route_evidence": "estimated_trial",
+        "shared_outbound": true
+      },
+      "owner": {
+        "epoch": 1,
+        "in_flight": true,
+        "mode": "auto",
+        "operation_seq": 120,
+        "session": "ea1ebe8633804ce09a4f45c69c98ec0c"
+      },
+      "task_active": true
+    },
+    "ok": false,
+    "reason": "树莓派已接收任务，但未收到结束回执。请重新连接查看状态，必要时单独发送停止。",
+    "request": "1",
+    "status": "start_unconfirmed"
+  },
+  "schema": "r3.console.task-report.v1",
+  "summary_zh": {
+    "diagnostics": [
+      "已收到树莓派接收回执，任务结果待确认。",
+      "失联前最近一次状态 · 去程 · 识别已摆放的方块数量"
+    ],
+    "reason": "树莓派已接收任务，但未收到结束回执。请重新连接查看状态，必要时单独发送停止。"
+  }
+}
