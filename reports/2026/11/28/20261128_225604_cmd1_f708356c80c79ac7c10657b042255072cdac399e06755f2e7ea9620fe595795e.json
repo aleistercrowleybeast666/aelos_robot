@@ -1,0 +1,2114 @@
+{
+  "after_update": false,
+  "command": 1,
+  "received_at": "2026-11-28T22:56:04.070+08:00",
+  "result": {
+    "accepted": true,
+    "client_startup_timing": {
+      "device_check_s": 0.7896266000170726,
+      "dispatch_to_accept_s": 0.6403852000075858,
+      "ssh_connect_s": 0.4243480000004638
+    },
+    "command": "1",
+    "completed_returns": 0,
+    "deliveries": 0,
+    "diagnostic": {
+      "current_operation": null,
+      "empty_stand_receipt": null,
+      "epoch": 4,
+      "expected_wire_abi": 42,
+      "in_flight": false,
+      "last_key": 0,
+      "last_rejection": null,
+      "last_result": {
+        "cancelled": false,
+        "complete": true,
+        "dispatched": true,
+        "drained": true,
+        "ignored_predispatch_complete": 0,
+        "ignored_predispatch_start": 0,
+        "native": "leju_c450b8f9cfe872c181211e18fa69859b",
+        "op": "double_single_micro_right",
+        "operation_seq": 157,
+        "protocol_completed": true,
+        "reason": "explicit automatic start",
+        "request_nonce": "caa94baab3824d0eb274245abf5f1f6d",
+        "started": true
+      },
+      "mcu_last_contact_age_s": 0.24852898199992524,
+      "mcu_last_contact_source": "request",
+      "mcu_ready": true,
+      "micro_trial": {
+        "angle_evidence": "source_nominal",
+        "boot_id": "db3ac842-8d08-4113-93f9-40d955d2b5bb",
+        "capability": null,
+        "capability_verified": false,
+        "cmd0_right5_capability_verified": false,
+        "cmd0_right5_deployment_readback_ready": false,
+        "cmd0_right5_ready": false,
+        "cmd0_route_capability_verified": false,
+        "cmd0_route_deployment_readback_ready": true,
+        "cmd0_route_ready": false,
+        "contract": "r3.single_micro_turn.v1",
+        "correction_profile_probe_supported": true,
+        "current_boot_file_readback_claimed": false,
+        "deployment_evidence_scope": "persistent_mcu_files_until_next_deployment",
+        "deployment_readback_ready": true,
+        "empty_forward4_ready": false,
+        "empty_recovery_deployment_readback_ready": false,
+        "empty_recovery_ready": false,
+        "empty_strafe_group_ready": false,
+        "guarded_trial_confirmed": false,
+        "initial_reload_boot_id": "9e2267bf-51af-4e2a-9879-867d224fe3f5",
+        "measured_degrees": null,
+        "medium_turn_capability_verified": false,
+        "medium_turn_deployment_readback_ready": true,
+        "medium_turn_ready": false,
+        "native_immediate_stop": false,
+        "nominal_degrees": 5,
+        "pair_deployment_readback_ready": false,
+        "pair_live_capability_verified": false,
+        "physical_health_verified": false,
+        "pickup_backward4_deployment_readback_ready": false,
+        "pickup_backward4_ready": false,
+        "pickup_backward6_deployment_readback_ready": false,
+        "pickup_backward6_ready": false,
+        "pickup_backward8_deployment_readback_ready": false,
+        "pickup_backward8_ready": false,
+        "pickup_level_backward8_ready": false,
+        "placement_profile_probe_supported": true,
+        "ready": false,
+        "small_strafe_capability_verified": false,
+        "small_strafe_deployment_readback_ready": true,
+        "small_strafe_profile": null,
+        "small_strafe_ready": false,
+        "standing_start_deployment_readback_ready": false
+      },
+      "mission_v5_pair_ops": [],
+      "mission_v5_pair_ready": false,
+      "mission_v5_ready": false,
+      "mode": "manual",
+      "native_immediate_cancel": false,
+      "operation_seq": 157,
+      "owner_version": "r3-visual-pickup-20261109-v5",
+      "published_at_s": 1794235555.8787236,
+      "reason": "local trigger/client cancelled",
+      "recovery_gate": {
+        "body_commands": 0,
+        "epoch": 4,
+        "mcu_guard_online_status_available": false,
+        "operator": null,
+        "physical_load_sensor_confirmation": false,
+        "ready": false,
+        "reason": "cancel/takeover invalidated recovery acknowledgment",
+        "remaining_s": 0.0,
+        "session": "17f90d9a11a64de4843d2a27076cc103",
+        "temperature_sensor_available": false
+      },
+      "restart_requires_empty_reset": true,
+      "robot_id": 3,
+      "schema": "r3.simple.v1",
+      "session": "17f90d9a11a64de4843d2a27076cc103",
+      "standing_start_supported": false
+    },
+    "elapsed_s": 45.764227565000056,
+    "event": "done",
+    "events": [
+      {
+        "body_commands": 0,
+        "parallel_read_only": true,
+        "sensor_preflight": "fresh magnetic and chest streams"
+      },
+      {
+        "segment_heading_reference": {
+          "claim": "straight-segment drift only; planned turn error and absolute route heading unknown",
+          "correction_actions": 0,
+          "reference": {
+            "absolute_route_heading_known": false,
+            "action_completed_monotonic": null,
+            "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+            "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+            "capture_verified": true,
+            "decision_after_monotonic": 1236.118594392,
+            "decision_capture_times": [
+              1236.1749077059999,
+              1236.2739368539999,
+              1236.379033354
+            ],
+            "decision_receipt_times": [
+              1236.474282262,
+              1236.578432243,
+              1236.674281725
+            ],
+            "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+            "load": "empty",
+            "load_epoch": 26,
+            "norm": 1605.0883537297427,
+            "norm_basis": "calibrated_horizontal",
+            "offset_deg": 76.0,
+            "owner_observation_scope": [
+              "17f90d9a11a64de4843d2a27076cc103",
+              3
+            ],
+            "planned_turn_error_measured": false,
+            "raw_heading_deg": 284.0,
+            "raw_norm": 1847.6376809320598,
+            "received_monotonic": 1236.693663521,
+            "route_heading_deg": 0.0,
+            "source": "relative_stationary_segment_start",
+            "stable_samples": 3,
+            "tag_id": null,
+            "usable_for_heading": true
+          },
+          "status": "relative_reference_established"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.7406728139999359,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "empty",
+          "journey": 1,
+          "outbound_only": true,
+          "phase": "pickup",
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true
+        }
+      },
+      {
+        "block_observation": {
+          "camera_healthy": true,
+          "candidates": [],
+          "confirmation_frames": 3,
+          "count": 3,
+          "grip_count": 2,
+          "height": 480,
+          "load": "empty",
+          "reason": "staged block group silhouette",
+          "received_monotonic": 1236.612429428,
+          "scope": [
+            "17f90d9a11a64de4843d2a27076cc103",
+            3
+          ],
+          "silhouette_bbox_px": [
+            210,
+            212,
+            270,
+            210
+          ],
+          "stacked_triple": true,
+          "stamp_ns": 1794235512872867432,
+          "status": "target",
+          "target": null,
+          "width": 640
+        }
+      },
+      {
+        "block_observation": {
+          "camera_healthy": true,
+          "candidates": [],
+          "confirmation_frames": 3,
+          "count": 3,
+          "grip_count": 2,
+          "height": 480,
+          "load": "empty",
+          "reason": "staged block group silhouette",
+          "received_monotonic": 1236.945428169,
+          "scope": [
+            "17f90d9a11a64de4843d2a27076cc103",
+            3
+          ],
+          "silhouette_bbox_px": [
+            210,
+            212,
+            270,
+            211
+          ],
+          "stacked_triple": true,
+          "stamp_ns": 1794235513209802339,
+          "status": "target",
+          "target": null,
+          "width": 640
+        }
+      },
+      {
+        "segment_heading_reference": {
+          "reference_source": "relative_stationary_segment_start",
+          "status": "reference_retained"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.00027364800007489976,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "grab_double",
+          "completed_monotonic": 1241.251854685,
+          "completed_ros_ns": 1794235517532684326,
+          "elapsed_s": 4.001218663999907,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1237.250636021
+        }
+      },
+      {
+        "expected_load": "double",
+        "physical_success": "unobserved",
+        "v5_action": "grab_double"
+      },
+      {
+        "stage_timing": {
+          "action": "grab_single",
+          "elapsed_s": 0.7163315180000609,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "grab_single",
+          "correction_actions": 0,
+          "field_norm_fraction_change": 0.04583457767461788,
+          "planned_turn_error_measured": false,
+          "reason": "new same-load reference established from post-pickup sample; no duplicate pre-straight sample",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1531.5198069060923,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 77.0,
+              "raw_heading_deg": 283.0,
+              "raw_norm": 1771.5512975920285,
+              "received_monotonic": 1241.968906351,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "pickup": {
+          "adjustments": 0,
+          "expected_load": "double",
+          "grip_count": 2,
+          "observed_count": 3,
+          "physical_grip_confirmed": false,
+          "planned_count": 3,
+          "stacked_triple": true,
+          "status": "double_pickup_protocol_completed"
+        }
+      },
+      {
+        "segment_heading_reference": {
+          "claim": "straight-segment drift only; planned turn error and absolute route heading unknown",
+          "correction_actions": 0,
+          "reference": {
+            "absolute_route_heading_known": false,
+            "action_completed_monotonic": 1241.251854685,
+            "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+            "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+            "capture_verified": true,
+            "decision_after_monotonic": 1241.401854685,
+            "decision_capture_times": [
+              1241.411016018,
+              1241.517601203,
+              1241.612193407
+            ],
+            "decision_receipt_times": [
+              1241.724207277,
+              1241.81741224,
+              1241.914675999
+            ],
+            "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+            "load": "double",
+            "load_epoch": 27,
+            "norm": 1531.5198069060923,
+            "norm_basis": "calibrated_horizontal",
+            "offset_deg": 77.0,
+            "owner_observation_scope": [
+              "17f90d9a11a64de4843d2a27076cc103",
+              3
+            ],
+            "pickup_approach_heading": {
+              "empty_reading_deg": 284.0,
+              "loaded_reading_deg": 283.0,
+              "loading_residual_deg": -1.0,
+              "route_heading_deg": 1.0
+            },
+            "planned_turn_error_measured": false,
+            "raw_heading_deg": 283.0,
+            "raw_norm": 1771.5512975920285,
+            "received_monotonic": 1241.999945999,
+            "route_heading_deg": 1.0,
+            "source": "relative_stationary_segment_start",
+            "stable_samples": 3,
+            "tag_id": null,
+            "usable_for_heading": true
+          },
+          "status": "relative_reference_established"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.02872274100013783,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "double",
+          "grip_count": 2,
+          "journey": 1,
+          "observed_count": 3,
+          "outbound_only": true,
+          "phase": "transfer_to_entry",
+          "planned_count": 3,
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true,
+          "stacked_triple": true
+        }
+      },
+      {
+        "pickup_exit": {
+          "completed_actions": [
+            "cmd1_carry_backward8",
+            "cmd0_strafe_left4",
+            "cmd0_strafe_left4",
+            "cmd0_strafe_left3",
+            "single_small_strafe_left"
+          ],
+          "lateral_heading_checks": [
+            {
+              "action": "cmd0_strafe_left4",
+              "compensation_status": "within_deadband",
+              "correction_actions": 0,
+              "drift_deg": -1.0,
+              "error_after_strafe_deg": 2.0,
+              "error_before_deg": 3.0,
+              "heading_actions": [],
+              "heading_check_pending": false,
+              "heading_feedback": "measured_only",
+              "large_drift": false,
+              "residual_deg": 2.0
+            },
+            {
+              "action": "cmd0_strafe_left4",
+              "compensation_status": "within_deadband",
+              "correction_actions": 1,
+              "drift_deg": -8.0,
+              "error_after_strafe_deg": -6.0,
+              "error_before_deg": 2.0,
+              "heading_actions": [
+                "single_micro_right"
+              ],
+              "heading_check_pending": false,
+              "heading_feedback": "turn_completed",
+              "heading_status": "corrected_once",
+              "large_drift": false,
+              "residual_deg": 3.999999999999943
+            },
+            {
+              "action": "cmd0_strafe_left3",
+              "compensation_status": "within_deadband",
+              "correction_actions": 1,
+              "drift_deg": 6.000000000000057,
+              "error_after_strafe_deg": 10.0,
+              "error_before_deg": 3.999999999999943,
+              "heading_actions": [
+                "single_micro_left"
+              ],
+              "heading_check_pending": false,
+              "heading_feedback": "turn_completed",
+              "heading_status": "route_heading_followup",
+              "large_drift": false,
+              "residual_deg": -19.999999999999943
+            },
+            {
+              "action": "single_small_strafe_left",
+              "compensation_status": "within_deadband",
+              "correction_actions": 2,
+              "drift_deg": 4.999999999999943,
+              "error_after_strafe_deg": -15.0,
+              "error_before_deg": -19.999999999999943,
+              "heading_actions": [
+                "single_micro_right",
+                "single_micro_right"
+              ],
+              "heading_check_pending": false,
+              "heading_feedback": "turn_completed",
+              "heading_status": "corrected_once",
+              "large_drift": false,
+              "residual_deg": -2.0
+            }
+          ],
+          "retreat": {
+            "completed_actions": [
+              "cmd1_carry_backward8"
+            ],
+            "continuous": true,
+            "correction_actions": 1,
+            "groups": [
+              8
+            ],
+            "heading_actions": [
+              "single_micro_right"
+            ],
+            "heading_before_correction_deg": -5.0,
+            "heading_source": "pickup_approach",
+            "heading_status": "corrected_once",
+            "planned_steps": 8,
+            "residual_deg": 3.0
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd1_carry_backward8",
+          "completed_monotonic": 1245.541515571,
+          "completed_ros_ns": 1794235521822118759,
+          "elapsed_s": 3.4603453499998977,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1242.081170221
+        }
+      },
+      {
+        "action": "cmd1_carry_backward8",
+        "physical_success": "unobserved"
+      },
+      {
+        "boundary_visual_observation": {
+          "action": "pickup_retreat_complete",
+          "after_ns": 1794235521972118759,
+          "boundary_valid": true,
+          "camera_healthy": true,
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "camera_info_ready": true,
+          "camera_restart_ns": 0,
+          "contract_match": true,
+          "correction_actions": 0,
+          "fault_diagnostic": false,
+          "now_ns": 1794235522559947490,
+          "recent_decoded_ids": [],
+          "recent_ids_are_diagnostic_only": true,
+          "row_counts": {
+            "buffered_rows": 128,
+            "current_rows": 0,
+            "pre_boundary_rows": 128,
+            "rejected": 0,
+            "stale_rows": 128
+          },
+          "scan": {
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 1,
+            "ids": [],
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "stance_completed_ns": 1794235521822118759,
+          "target_id": 1,
+          "waited_s": 0.0
+        }
+      },
+      {
+        "boundary_visual_observation": {
+          "action": "pickup_retreat_complete",
+          "after_ns": 1794235521972118759,
+          "boundary_valid": true,
+          "camera_healthy": true,
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "camera_info_ready": true,
+          "camera_restart_ns": 0,
+          "contract_match": true,
+          "correction_actions": 0,
+          "fault_diagnostic": false,
+          "now_ns": 1794235523354587316,
+          "recent_decoded_ids": [],
+          "recent_ids_are_diagnostic_only": true,
+          "row_counts": {
+            "buffered_rows": 128,
+            "current_rows": 0,
+            "pre_boundary_rows": 128,
+            "rejected": 0,
+            "stale_rows": 128
+          },
+          "scan": {
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 1,
+            "ids": [],
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "stance_completed_ns": 1794235521822118759,
+          "target_id": 1,
+          "waited_s": 0.0
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 1248.581229773,
+          "completed_ros_ns": 1794235524861845254,
+          "elapsed_s": 1.4154790179998145,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1247.165750755
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_retreat_complete",
+          "elapsed_s": 3.7472703309999815,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_retreat_complete",
+          "after_error_deg": 3.0,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 1,
+            "used_conservative_degrees": 20.0,
+            "used_nominal_degrees": 5.0
+          },
+          "commanded_delta_deg": 5,
+          "correction": "single_micro_right",
+          "correction_actions": 1,
+          "correction_diagnostic": {
+            "after_error_deg": 3.0,
+            "after_heading_deg": 287.0,
+            "before_error_deg": -5.0,
+            "before_heading_deg": 279.0,
+            "commanded_delta_deg": 5,
+            "failures": [],
+            "improvement_deg": 2.0,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.03621097649181781,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": 8.0,
+            "post_capture_verified": true,
+            "post_norm": 1476.0619791814624,
+            "reference_norm": 1531.5198069060923,
+            "response_bound_is_diagnostic": true
+          },
+          "error_deg": -5.0,
+          "micro_turn_observation": {
+            "accepted": true,
+            "delta_deg": 8.0,
+            "estimate": {
+              "degrees": 8.0,
+              "mad_deg": 0.0,
+              "physical_upper_bound_verified": false,
+              "sample_count": 1,
+              "source": "observed_provisional",
+              "used_for_control": false
+            },
+            "filter_update": {
+              "after_deg": 9.7,
+              "alpha": 0.15,
+              "before_deg": 10,
+              "raw_delta_deg": 8.0
+            },
+            "reason": "recorded_only",
+            "sample_count": 1
+          },
+          "motion_prediction": {
+            "action": "single_micro_right",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": 20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 1246.555111848,
+            "physical_upper_bound_verified": false,
+            "pickup_residual_confirmed": true,
+            "pickup_retreat_trial": true,
+            "predicted_delta_deg": 5,
+            "predicted_error_deg": 0.0,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_left": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 15.0
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": 3.0,
+            "observed_error_deg": 3.0,
+            "posterior_error_deg": 3.0,
+            "predicted_error_deg": 0.0,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "requested_correction": "single_micro_right",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1472.6576811017394,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 81.0,
+              "raw_heading_deg": 279.0,
+              "raw_norm": 1715.050145039497,
+              "received_monotonic": 1247.065142681,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "stationary_recheck": {
+            "first_error_deg": -5.0,
+            "reason": "prediction selection rejected: no_safe_candidate"
+          },
+          "status": "corrected_once",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1476.0619791814624,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 73.0,
+              "raw_heading_deg": 287.0,
+              "raw_norm": 1738.170877675725,
+              "received_monotonic": 1249.281011643,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left4",
+          "completed_monotonic": 1252.245549845,
+          "completed_ros_ns": 1794235528526091098,
+          "elapsed_s": 2.943996775999949,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1249.301553069
+        }
+      },
+      {
+        "action": "cmd0_strafe_left4",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.6607372399998894,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": 2.0,
+          "reason": "within deadband/hysteresis",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1590.601302751667,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 74.0,
+              "raw_heading_deg": 286.0,
+              "raw_norm": 1849.2033419827037,
+              "received_monotonic": 1252.905235326,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left4",
+          "completed_monotonic": 1255.928464176,
+          "completed_ros_ns": 1794235532209001302,
+          "elapsed_s": 3.0087518870000167,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1252.919712289
+        }
+      },
+      {
+        "action": "cmd0_strafe_left4",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.7032101670001794,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": -6.0,
+          "reason": "within deadband/hysteresis",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1608.1601038885156,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 82.0,
+              "raw_heading_deg": 278.0,
+              "raw_norm": 1850.0945921763027,
+              "received_monotonic": 1256.630844065,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 1258.611476915,
+          "completed_ros_ns": 1794235534892015695,
+          "elapsed_s": 1.2071115359999567,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1257.404365379
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_side_boundary",
+          "elapsed_s": 2.7341949060000843,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_side_boundary",
+          "after_error_deg": 3.999999999999943,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 9.999999999999943,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 2,
+            "used_conservative_degrees": 32.7,
+            "used_nominal_degrees": 10.0
+          },
+          "commanded_delta_deg": 5,
+          "correction": "single_micro_right",
+          "correction_actions": 1,
+          "correction_diagnostic": {
+            "after_error_deg": 3.999999999999943,
+            "after_heading_deg": 287.99999999999994,
+            "before_error_deg": -6.0,
+            "before_heading_deg": 278.0,
+            "commanded_delta_deg": 5,
+            "failures": [],
+            "improvement_deg": 2.000000000000057,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.04476033496392911,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": 9.999999999999943,
+            "post_capture_verified": true,
+            "post_norm": 1600.071146467101,
+            "reference_norm": 1531.5198069060923,
+            "response_bound_is_diagnostic": true
+          },
+          "error_deg": -6.0,
+          "micro_turn_observation": {
+            "accepted": true,
+            "delta_deg": 9.999999999999943,
+            "estimate": {
+              "degrees": 8.999999999999972,
+              "mad_deg": 0.9999999999999716,
+              "physical_upper_bound_verified": false,
+              "sample_count": 2,
+              "source": "observed_provisional",
+              "used_for_control": false
+            },
+            "filter_update": {
+              "after_deg": 9.74499999999999,
+              "alpha": 0.15,
+              "before_deg": 9.7,
+              "raw_delta_deg": 9.999999999999943
+            },
+            "reason": "recorded_only",
+            "sample_count": 2
+          },
+          "motion_prediction": {
+            "action": "single_micro_right",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": 12.7,
+            "evidence": "adaptive_micro_low_pass",
+            "lower_abs_deg": 6.699999999999999,
+            "observation_time_unchanged": 1256.821377972,
+            "physical_upper_bound_verified": false,
+            "pickup_residual_confirmed": true,
+            "pickup_retreat_trial": true,
+            "predicted_delta_deg": 9.7,
+            "predicted_error_deg": 3.6999999999999886,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_left": "wrong_direction"
+            },
+            "sample_count": 1,
+            "status": "selected",
+            "upper_abs_deg": 12.7,
+            "worst_predicted_residual_deg": 6.699999999999999
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": 0.2999999999999545,
+            "observed_error_deg": 3.999999999999943,
+            "posterior_error_deg": 3.999999999999943,
+            "predicted_error_deg": 3.6999999999999886,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "requested_correction": "single_micro_right",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1606.1669657287123,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 82.0,
+              "raw_heading_deg": 278.0,
+              "raw_norm": 1844.8154379232628,
+              "received_monotonic": 1257.339294009,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "stationary_recheck": {
+            "first_error_deg": -6.0,
+            "reason": "prediction selection rejected: no_safe_candidate"
+          },
+          "status": "corrected_once",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1600.071146467101,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 72.00000000000006,
+              "raw_heading_deg": 287.99999999999994,
+              "raw_norm": 1868.2486451219495,
+              "received_monotonic": 1259.357919674,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left3",
+          "completed_monotonic": 1261.781637413,
+          "completed_ros_ns": 1794235538062173604,
+          "elapsed_s": 2.399962831000039,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1259.381674582
+        }
+      },
+      {
+        "action": "cmd0_strafe_left3",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.6923540729999331,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": 10.0,
+          "reason": "execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1768.1111671420883,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 66.0,
+              "raw_heading_deg": 294.0,
+              "raw_norm": 2065.9014981358623,
+              "received_monotonic": 1262.47276908,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_left",
+          "completed_monotonic": 1263.843870042,
+          "completed_ros_ns": 1794235540124429464,
+          "elapsed_s": 1.3219377220000297,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1262.52193232
+        }
+      },
+      {
+        "magnetic_action": "single_micro_left",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_side_boundary",
+          "elapsed_s": 2.8392342019999433,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_side_boundary",
+          "after_error_deg": -19.999999999999943,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 9.999999999999943,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 29.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 29.999999999999943,
+                "op": "single_micro_left",
+                "signed_nominal_delta_deg": -5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 3,
+            "used_conservative_degrees": 62.699999999999946,
+            "used_nominal_degrees": 15.0
+          },
+          "commanded_delta_deg": -5,
+          "correction": "single_micro_left",
+          "correction_actions": 1,
+          "correction_diagnostic": {
+            "after_error_deg": -19.999999999999943,
+            "after_heading_deg": 264.00000000000006,
+            "before_error_deg": 10.0,
+            "before_heading_deg": 294.0,
+            "commanded_delta_deg": -5,
+            "failures": [],
+            "improvement_deg": -9.999999999999943,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.03908015013080863,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": -29.999999999999943,
+            "post_capture_verified": true,
+            "post_norm": 1591.3718308882894,
+            "reference_norm": 1531.5198069060923,
+            "response_bound_is_diagnostic": true
+          },
+          "error_deg": 10.0,
+          "excluded_turn": "single_micro_left",
+          "first_stationary_verification": {
+            "capture_times": [
+              1264.073291245,
+              1264.176505838,
+              1264.273817541
+            ],
+            "heading_deg": 264.00000000000006,
+            "observed_change_deg": -29.999999999999943,
+            "settled_capture_times": [
+              1264.778180912,
+              1264.878568486,
+              1264.982763208
+            ],
+            "settled_change_deg": -29.999999999999943,
+            "trigger": "oversized_response"
+          },
+          "medium_candidate": {
+            "action": "single_medium_left",
+            "status": "prefer_small_in_corridor"
+          },
+          "micro_turn_observation": {
+            "accepted": false,
+            "reason": "oversized_response_not_used_for_learning"
+          },
+          "motion_prediction": {
+            "action": "single_micro_left",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": -20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 1261.960287821,
+            "physical_upper_bound_verified": false,
+            "pickup_retreat_trial": true,
+            "predicted_delta_deg": -10,
+            "predicted_error_deg": 0.0,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_right": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 10.0
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": -19.999999999999943,
+            "observed_error_deg": -19.999999999999943,
+            "posterior_error_deg": -19.999999999999943,
+            "predicted_error_deg": 0.0,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "reason": "verified heading residual retained for the next configured route step",
+          "reason_zh": "已复测航向并记录余差，按预定路线进入下一段或扫码。",
+          "remaining_heading_error_deg": -19.999999999999943,
+          "requested_correction": "single_micro_left",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1768.1111671420883,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 66.0,
+              "raw_heading_deg": 294.0,
+              "raw_norm": 2065.9014981358623,
+              "received_monotonic": 1262.47276908,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "route_heading_followup",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1591.3718308882894,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 95.99999999999994,
+              "raw_heading_deg": 264.00000000000006,
+              "raw_norm": 1806.2912279031862,
+              "received_monotonic": 1265.29606806,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_small_strafe_left",
+          "completed_monotonic": 1266.460781818,
+          "completed_ros_ns": 1794235542741320610,
+          "elapsed_s": 1.1257288140000128,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1265.335053004
+        }
+      },
+      {
+        "action": "single_small_strafe_left",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.7452550370001063,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": -15.0,
+          "reason": "execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1603.2098235758733,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 91.0,
+              "raw_heading_deg": 269.0,
+              "raw_norm": 1825.2377927272928,
+              "received_monotonic": 1267.205088892,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 1268.513512669,
+          "completed_ros_ns": 1794235544794060945,
+          "elapsed_s": 1.2666646109998965,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1267.246848058
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 1270.600628297,
+          "completed_ros_ns": 1794235546881211280,
+          "elapsed_s": 1.302427998999974,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 1269.298200298
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_side_boundary",
+          "elapsed_s": 4.15604240499988,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_side_boundary",
+          "after_error_deg": -2.0,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 9.999999999999943,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 29.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 29.999999999999943,
+                "op": "single_micro_left",
+                "signed_nominal_delta_deg": -5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 5.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 5,
+            "used_conservative_degrees": 88.69999999999983,
+            "used_nominal_degrees": 25.0
+          },
+          "commanded_delta_deg": 5,
+          "correction": "single_micro_right",
+          "correction_actions": 2,
+          "correction_diagnostic": {
+            "after_error_deg": -2.0,
+            "after_heading_deg": 282.0,
+            "before_error_deg": -7.0,
+            "before_heading_deg": 277.0,
+            "commanded_delta_deg": 5,
+            "failures": [],
+            "improvement_deg": 5.0,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.07316763635255791,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": 5.0,
+            "post_capture_verified": true,
+            "post_norm": 1643.577491204537,
+            "reference_norm": 1531.5198069060923,
+            "response_bound_is_diagnostic": true
+          },
+          "correction_steps": [
+            {
+              "action": "pickup_side_boundary",
+              "after_error_deg": -7.0,
+              "angle_evidence": "source_nominal",
+              "budget": {
+                "history": [
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 20.0,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.7,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 9.999999999999943,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 29.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 29.999999999999943,
+                    "op": "single_micro_left",
+                    "signed_nominal_delta_deg": -5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  }
+                ],
+                "locked": false,
+                "max_actions": 16,
+                "max_nominal_degrees": 80,
+                "max_response_deg": 20.0,
+                "measured_degrees": null,
+                "reason": null,
+                "total_angle_limit_enabled": false,
+                "used_actions": 4,
+                "used_conservative_degrees": 75.69999999999989,
+                "used_nominal_degrees": 20.0
+              },
+              "commanded_delta_deg": 5,
+              "correction": "single_micro_right",
+              "correction_actions": 1,
+              "correction_diagnostic": {
+                "after_error_deg": -7.0,
+                "after_heading_deg": 277.0,
+                "before_error_deg": -15.0,
+                "before_heading_deg": 269.0,
+                "commanded_delta_deg": 5,
+                "failures": [],
+                "improvement_deg": 8.0,
+                "max_step_deg": 20,
+                "minimum_improvement_deg": 1.0,
+                "norm_fraction_change": 0.06598933930940604,
+                "norm_fraction_limit": 0.35,
+                "observed_change_deg": 8.0,
+                "post_capture_verified": true,
+                "post_norm": 1632.5837871030944,
+                "reference_norm": 1531.5198069060923,
+                "response_bound_is_diagnostic": true
+              },
+              "error_deg": -15.0,
+              "medium_candidate": {
+                "action": "single_medium_right",
+                "status": "prefer_small_in_corridor"
+              },
+              "micro_turn_observation": {
+                "accepted": true,
+                "delta_deg": 8.0,
+                "estimate": {
+                  "degrees": 8.0,
+                  "mad_deg": 0.0,
+                  "physical_upper_bound_verified": false,
+                  "sample_count": 3,
+                  "source": "observed_recent_three",
+                  "used_for_control": false
+                },
+                "filter_update": {
+                  "after_deg": 9.483249999999991,
+                  "alpha": 0.15,
+                  "before_deg": 9.74499999999999,
+                  "raw_delta_deg": 8.0
+                },
+                "reason": "recorded_only",
+                "sample_count": 3
+              },
+              "motion_prediction": {
+                "action": "single_micro_right",
+                "adaptive_interval_verified": true,
+                "budget_delta_deg": 12.999999999999943,
+                "evidence": "adaptive_micro_low_pass",
+                "lower_abs_deg": 6.74499999999999,
+                "observation_time_unchanged": 1266.692862466,
+                "physical_upper_bound_verified": false,
+                "predicted_delta_deg": 9.74499999999999,
+                "predicted_error_deg": -5.2549999999999955,
+                "predicted_only": true,
+                "rejected": {
+                  "single_micro_left": "wrong_direction"
+                },
+                "sample_count": 2,
+                "status": "selected",
+                "upper_abs_deg": 12.999999999999943,
+                "worst_predicted_residual_deg": 8.25500000000001
+              },
+              "physical_inflight_angle_limit_guaranteed": false,
+              "prediction_update": {
+                "innovation_deg": -1.7450000000000045,
+                "observed_error_deg": -7.0,
+                "posterior_error_deg": -7.0,
+                "predicted_error_deg": -5.2549999999999955,
+                "prediction_not_new_sample": true,
+                "source": "fresh_magnetic_observation"
+              },
+              "requested_correction": "single_micro_right",
+              "sample": {
+                "reference": {
+                  "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+                  "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+                  "capture_verified": true,
+                  "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+                  "load": "double",
+                  "load_epoch": 27,
+                  "norm": 1603.2098235758733,
+                  "norm_basis": "calibrated_horizontal",
+                  "offset_deg": 91.0,
+                  "raw_heading_deg": 269.0,
+                  "raw_norm": 1825.2377927272928,
+                  "received_monotonic": 1267.205088892,
+                  "route_heading_deg": 0.0,
+                  "source": "sampling_probe",
+                  "tag_id": null,
+                  "usable_for_heading": true
+                },
+                "status": "updated"
+              },
+              "status": "corrected_once",
+              "verification": {
+                "reference": {
+                  "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+                  "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+                  "capture_verified": true,
+                  "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+                  "load": "double",
+                  "load_epoch": 27,
+                  "norm": 1632.5837871030944,
+                  "norm_basis": "calibrated_horizontal",
+                  "offset_deg": 83.0,
+                  "raw_heading_deg": 277.0,
+                  "raw_norm": 1891.2620125196827,
+                  "received_monotonic": 1269.237850668,
+                  "route_heading_deg": 0.0,
+                  "source": "sampling_probe",
+                  "tag_id": null,
+                  "usable_for_heading": true
+                },
+                "status": "updated"
+              }
+            },
+            {
+              "action": "pickup_side_boundary",
+              "after_error_deg": -2.0,
+              "angle_evidence": "source_nominal",
+              "budget": {
+                "history": [
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 20.0,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.7,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 9.999999999999943,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 29.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 29.999999999999943,
+                    "op": "single_micro_left",
+                    "signed_nominal_delta_deg": -5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 5.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  }
+                ],
+                "locked": false,
+                "max_actions": 16,
+                "max_nominal_degrees": 80,
+                "max_response_deg": 20.0,
+                "measured_degrees": null,
+                "reason": null,
+                "total_angle_limit_enabled": false,
+                "used_actions": 5,
+                "used_conservative_degrees": 88.69999999999983,
+                "used_nominal_degrees": 25.0
+              },
+              "commanded_delta_deg": 5,
+              "correction": "single_micro_right",
+              "correction_actions": 1,
+              "correction_diagnostic": {
+                "after_error_deg": -2.0,
+                "after_heading_deg": 282.0,
+                "before_error_deg": -7.0,
+                "before_heading_deg": 277.0,
+                "commanded_delta_deg": 5,
+                "failures": [],
+                "improvement_deg": 5.0,
+                "max_step_deg": 20,
+                "minimum_improvement_deg": 1.0,
+                "norm_fraction_change": 0.07316763635255791,
+                "norm_fraction_limit": 0.35,
+                "observed_change_deg": 5.0,
+                "post_capture_verified": true,
+                "post_norm": 1643.577491204537,
+                "reference_norm": 1531.5198069060923,
+                "response_bound_is_diagnostic": true
+              },
+              "error_deg": -7.0,
+              "micro_turn_observation": {
+                "accepted": true,
+                "delta_deg": 5.0,
+                "estimate": {
+                  "degrees": 8.0,
+                  "mad_deg": 1.9999999999999432,
+                  "physical_upper_bound_verified": false,
+                  "sample_count": 3,
+                  "source": "observed_recent_three",
+                  "used_for_control": false
+                },
+                "filter_update": {
+                  "after_deg": 8.810762499999992,
+                  "alpha": 0.15,
+                  "before_deg": 9.483249999999991,
+                  "raw_delta_deg": 5.0
+                },
+                "reason": "recorded_only",
+                "sample_count": 3
+              },
+              "motion_prediction": {
+                "action": "single_micro_right",
+                "adaptive_interval_verified": true,
+                "budget_delta_deg": 12.999999999999943,
+                "evidence": "adaptive_micro_low_pass",
+                "lower_abs_deg": 6.483249999999991,
+                "observation_time_unchanged": 1268.71094902,
+                "physical_upper_bound_verified": false,
+                "predicted_delta_deg": 9.483249999999991,
+                "predicted_error_deg": 2.483249999999998,
+                "predicted_only": true,
+                "rejected": {
+                  "single_micro_left": "wrong_direction"
+                },
+                "sample_count": 3,
+                "status": "selected",
+                "upper_abs_deg": 12.999999999999943,
+                "worst_predicted_residual_deg": 5.999999999999943
+              },
+              "physical_inflight_angle_limit_guaranteed": false,
+              "prediction_update": {
+                "innovation_deg": -4.483249999999998,
+                "observed_error_deg": -2.0,
+                "posterior_error_deg": -2.0,
+                "predicted_error_deg": 2.483249999999998,
+                "prediction_not_new_sample": true,
+                "source": "fresh_magnetic_observation"
+              },
+              "requested_correction": "single_micro_right",
+              "sample": {
+                "reference": {
+                  "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+                  "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+                  "capture_verified": true,
+                  "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+                  "load": "double",
+                  "load_epoch": 27,
+                  "norm": 1632.5837871030944,
+                  "norm_basis": "calibrated_horizontal",
+                  "offset_deg": 83.0,
+                  "raw_heading_deg": 277.0,
+                  "raw_norm": 1891.2620125196827,
+                  "received_monotonic": 1269.237850668,
+                  "route_heading_deg": 0.0,
+                  "source": "sampling_probe",
+                  "tag_id": null,
+                  "usable_for_heading": true
+                },
+                "status": "updated"
+              },
+              "status": "corrected_once",
+              "verification": {
+                "reference": {
+                  "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+                  "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+                  "capture_verified": true,
+                  "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+                  "load": "double",
+                  "load_epoch": 27,
+                  "norm": 1643.577491204537,
+                  "norm_basis": "calibrated_horizontal",
+                  "offset_deg": 78.0,
+                  "raw_heading_deg": 282.0,
+                  "raw_norm": 1912.332084131833,
+                  "received_monotonic": 1271.345316445,
+                  "route_heading_deg": 0.0,
+                  "source": "sampling_probe",
+                  "tag_id": null,
+                  "usable_for_heading": true
+                },
+                "status": "updated"
+              }
+            }
+          ],
+          "error_deg": -7.0,
+          "micro_turn_observation": {
+            "accepted": true,
+            "delta_deg": 5.0,
+            "estimate": {
+              "degrees": 8.0,
+              "mad_deg": 1.9999999999999432,
+              "physical_upper_bound_verified": false,
+              "sample_count": 3,
+              "source": "observed_recent_three",
+              "used_for_control": false
+            },
+            "filter_update": {
+              "after_deg": 8.810762499999992,
+              "alpha": 0.15,
+              "before_deg": 9.483249999999991,
+              "raw_delta_deg": 5.0
+            },
+            "reason": "recorded_only",
+            "sample_count": 3
+          },
+          "motion_prediction": {
+            "action": "single_micro_right",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": 12.999999999999943,
+            "evidence": "adaptive_micro_low_pass",
+            "lower_abs_deg": 6.483249999999991,
+            "observation_time_unchanged": 1268.71094902,
+            "physical_upper_bound_verified": false,
+            "predicted_delta_deg": 9.483249999999991,
+            "predicted_error_deg": 2.483249999999998,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_left": "wrong_direction"
+            },
+            "sample_count": 3,
+            "status": "selected",
+            "upper_abs_deg": 12.999999999999943,
+            "worst_predicted_residual_deg": 5.999999999999943
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": -4.483249999999998,
+            "observed_error_deg": -2.0,
+            "posterior_error_deg": -2.0,
+            "predicted_error_deg": 2.483249999999998,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "requested_correction": "single_micro_right",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1632.5837871030944,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 83.0,
+              "raw_heading_deg": 277.0,
+              "raw_norm": 1891.2620125196827,
+              "received_monotonic": 1269.237850668,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "corrected_once",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "ff62e509bcec4a3eb8909bde59c47bc7",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 27,
+              "norm": 1643.577491204537,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 78.0,
+              "raw_heading_deg": 282.0,
+              "raw_norm": 1912.332084131833,
+              "received_monotonic": 1271.345316445,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "double",
+          "expected_tag": 1,
+          "journey": 1,
+          "outbound_only": true,
+          "phase": "outbound_entry_scan",
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true
+        }
+      },
+      {
+        "pickup_exit_entry": {
+          "confirmed_for_forward": false,
+          "status": "scanning",
+          "tag_id": 1
+        }
+      },
+      {
+        "terminal_stationary_reobserve": {
+          "body_commands": 0,
+          "reason_zh": "胸部相机或扫码话题暂未收到符合要求的新帧。",
+          "target_id": 1
+        }
+      },
+      {
+        "terminal_tag_forward_reacquisition": {
+          "completed_actions": [],
+          "decisions": [
+            {
+              "partial_geometry": null,
+              "status": "wait_camera"
+            },
+            {
+              "partial_geometry": null,
+              "status": "wait_camera"
+            },
+            {
+              "partial_geometry": null,
+              "status": "wait_camera"
+            },
+            {
+              "partial_geometry": null,
+              "status": "wait_camera"
+            }
+          ],
+          "observations": [],
+          "target_id": 1
+        }
+      },
+      {
+        "terminal_tag_reacquisition": {
+          "last_observation": {
+            "camera_healthy": false,
+            "camera_ready_for_motion": false,
+            "camera_window_status": {
+              "ar_after_barrier": false,
+              "ar_source_matches": true,
+              "ar_stamp_age_s": 31.66738893,
+              "image_after_barrier": false,
+              "image_receipt_age_s": 31.645370739999862,
+              "image_stamp_age_s": 31.66738893,
+              "parameters_match": true,
+              "restart_barrier_ns": 0
+            },
+            "contract_match": true,
+            "decoded_expected_frames": 0,
+            "receiver_rejections_total": 0
+          },
+          "last_scan": {
+            "status": "no_tag"
+          },
+          "reason_zh": "入口已完成找码与原地复核，仍未确认 Tag 1，请检查机器人位置和胸部相机。",
+          "status": "stalled",
+          "target_id": 1,
+          "windows": 3
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 8.207391402999974,
+          "stage": "visual_checkpoint",
+          "target_id": 1
+        }
+      }
+    ],
+    "exit_code": 1,
+    "expected_blocks_delivered": 0,
+    "native_immediate_stop": false,
+    "ok": false,
+    "reason": "'ids'",
+    "return_started": false,
+    "startup_timing": {
+      "first_body": {
+        "action": "grab_double",
+        "protocol_completed_s": 7.423172255000054,
+        "submitted_s": 3.4382630909999534
+      },
+      "first_route_action": {
+        "action": "grab_double",
+        "protocol_completed_s": 7.4231744030000755,
+        "submitted_s": 3.4382695350000176
+      },
+      "owner_prepare_s": 0.07581103699999403,
+      "preflight": {
+        "elapsed_s": 1.6437742209998305,
+        "overlap_s": 0.9571992210001099,
+        "probe_s": 1.5873575360001269,
+        "sensor_s": 0.9571992210001099
+      },
+      "preparation_calls": [
+        {
+          "action": "horizontal_pair_capability",
+          "returned_s": 0.5465486479999981,
+          "submitted_s": 0.18833116700011487
+        },
+        {
+          "action": "pickup_level_backward8_capability",
+          "returned_s": 1.0528009990000555,
+          "submitted_s": 0.6069487219999701
+        },
+        {
+          "action": "placement_strafe_capability",
+          "returned_s": 1.5695530180000787,
+          "submitted_s": 1.1260072400000354
+        },
+        {
+          "action": "begin",
+          "returned_s": 2.080697536000116,
+          "submitted_s": 1.7044426840000142
+        }
+      ]
+    },
+    "status": "stopped_no_further_auto_macros"
+  },
+  "schema": "r3.console.task-report.v1",
+  "summary_zh": {
+    "diagnostics": [
+      "上位机启动耗时 · SSH 连接 0.42 秒 · 启动前状态核对 0.79 秒 · 发令至树莓派接收 0.64 秒",
+      "连续后退 8 步 · 纠偏前 -5.00° · 已执行小右转 · 余差 +3.00°",
+      "中转区左跨第 1 组 · 跨后偏航 +2.00° · 未发转向",
+      "中转区左跨第 2 组 · 跨后偏航 -6.00° · 已执行小右转 · 余差 +4.00°",
+      "中转区左跨第 3 组 · 跨后偏航 +10.00° · 已执行小左转 · 余差 -20.00°",
+      "中转区左跨第 4 组 · 跨后偏航 -15.00° · 已执行小右转、小右转 · 余差 -2.00°",
+      "左跨后正在确认 Tag 1",
+      "胸部相机识别到 3 块 · 已执行双抱底排、预计带走三块",
+      "最近航向诊断 · pickup_side_boundary · 小右转 · 纠偏前 -7.00° · 剩余 -2.00° · 实测转角 +5.00°",
+      "纠偏第 1 步 · pickup_side_boundary · 小右转 · 纠偏前 -15.00° · 剩余 -7.00° · 实测转角 +8.00°",
+      "纠偏第 2 步 · pickup_side_boundary · 小右转 · 纠偏前 -7.00° · 剩余 -2.00° · 实测转角 +5.00°",
+      "转角候选被排除 · single_micro_left 方向相反",
+      "纠偏次数 · 已用 5 / 16"
+    ],
+    "reason": "'ids'"
+  }
+}
