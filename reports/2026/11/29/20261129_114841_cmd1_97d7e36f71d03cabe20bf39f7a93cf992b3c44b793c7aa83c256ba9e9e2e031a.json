@@ -1,0 +1,5137 @@
+{
+  "after_update": false,
+  "command": 1,
+  "received_at": "2026-11-29T11:48:41.592+08:00",
+  "result": {
+    "accepted": true,
+    "checkpoint": 2,
+    "client_startup_timing": {
+      "device_check_s": 0.6706925999606028,
+      "dispatch_to_accept_s": 0.3613867000094615,
+      "ssh_connect_s": 0.723546700028237
+    },
+    "command": "1",
+    "completed_returns": 0,
+    "corridor_trial": {
+      "checkpoint": 2,
+      "detected": false,
+      "entry_pose": {
+        "body_forward_in_tag_forward": null,
+        "body_right_in_tag_right": null,
+        "departure_axis": "forward",
+        "direction": "outbound",
+        "forward_m": null,
+        "forward_status": "unavailable",
+        "pose_template": {
+          "camera": {
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame": "chest_usb_cam",
+            "size_px": [
+              640,
+              480
+            ],
+            "topic": "/usb_cam_chest/image_raw"
+          },
+          "diagnostic_only": true,
+          "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+          "load": "single",
+          "reference_tag_id": 1,
+          "tag_center_px": [
+            325,
+            344
+          ],
+          "taught_for_tag": true
+        },
+        "position_usable": false,
+        "reason": "same-load metric checkpoint calibration unavailable",
+        "status": "pose_unavailable",
+        "tag_id": 1,
+        "x_error_m": null,
+        "x_m": null,
+        "yaw_deg": null
+      },
+      "estimated_checkpoint": 2,
+      "expected_id": 5,
+      "expected_load": "double",
+      "legs": [
+        {
+          "completed_actions": [
+            "strafe_right_once"
+          ],
+          "configured_steps": [
+            {
+              "op": "strafe_right_once",
+              "repeat": 5
+            }
+          ],
+          "departure_advice": {
+            "reason": "metric departure calibration is for single load",
+            "status": "nominal_unverified"
+          },
+          "departure_heading": {
+            "correction_actions": 0,
+            "status": "prefer_verified_tag2",
+            "visual_error_deg": 7.6390275995465515
+          },
+          "departure_tag_confirmed": true,
+          "detected": false,
+          "entry_completed_actions": [
+            "carry_forward"
+          ],
+          "entry_completed_steps": 8,
+          "entry_forward_plan": {
+            "count": 10,
+            "reason": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+            "status": "nominal"
+          },
+          "entry_planned_steps": 8,
+          "entry_target_steps": 10,
+          "expected_id": 3,
+          "from_tag": 2,
+          "last_confirmed_tag": 2,
+          "next_motion_axis": "lateral",
+          "observation_windows": 0,
+          "previous_tag_pose_raw": {
+            "diagnostic_only": true,
+            "distinct_frames": 3,
+            "frame_id": "/map",
+            "id": 2,
+            "position_raw_m": {
+              "x": 0.26180602955533633,
+              "y": -0.19653473000831898,
+              "z": -0.0799683122037187
+            }
+          },
+          "scan": null,
+          "side_plan": null,
+          "start_pose": {
+            "body_forward_in_tag_forward": null,
+            "body_right_in_tag_right": null,
+            "departure_axis": "lateral",
+            "direction": "outbound",
+            "forward_m": null,
+            "forward_status": "unavailable",
+            "pose_template": {
+              "camera": {
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame": "chest_usb_cam",
+                "size_px": [
+                  640,
+                  480
+                ],
+                "topic": "/usb_cam_chest/image_raw"
+              },
+              "diagnostic_only": true,
+              "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+              "load": "single",
+              "reference_tag_id": 1,
+              "tag_center_px": [
+                325,
+                344
+              ],
+              "taught_for_tag": false
+            },
+            "position_usable": false,
+            "reason": "same-load metric checkpoint calibration unavailable",
+            "status": "pose_unavailable",
+            "tag_id": 2,
+            "x_error_m": null,
+            "x_m": null,
+            "yaw_deg": null
+          },
+          "tag2_backward_clearance_allowed": false,
+          "tag2_departure_conflict": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。",
+          "tag2_forward_trim": {
+            "approach_distance_m": 0.24294274027408871,
+            "completed_steps": 0,
+            "confirmed_far": false,
+            "confirmed_near": false,
+            "distance_bounds_m": [
+              0.24270049550237074,
+              0.2430696521932047
+            ],
+            "distance_m": 0.24294274027408871,
+            "forward_would_cross_minimum": true,
+            "heading_deg": 7.6390275995465515,
+            "in_departure_window": true,
+            "last_approach_reason": "Tag 2 measured lateral position is outside the corridor departure range",
+            "lateral_bounds_m": [
+              -0.2385838649671193,
+              -0.22122506943730694
+            ],
+            "lateral_clearance_blocked": true,
+            "latest_stamp_ns": 1794234873788170387,
+            "max_abs_lateral_m": 0.2385838649671193,
+            "max_abs_yaw_deg": 8.135173104035829,
+            "max_heading_deviation_deg": 1.9082741809588128,
+            "planned_steps": 0,
+            "projection_bounds": [
+              0.9710122315071906,
+              0.9766726364564088
+            ],
+            "ready_to_strafe": false,
+            "reason": "no Tag 2 forward count predicts a landing within the strafe window",
+            "source": "tag2_forward_trial",
+            "status": "nominal",
+            "tag_id": 2
+          },
+          "tag2_lateral_recovery": {
+            "after_lateral_bounds_m": [
+              -0.1663002450762357,
+              -0.1656593268231792
+            ],
+            "before_lateral_bounds_m": [
+              -0.2385838649671193,
+              -0.22122506943730694
+            ],
+            "confirmed": false,
+            "nominal_strides_used": 1,
+            "observations": [
+              {
+                "lateral_bounds_m": [
+                  -0.1663002450762357,
+                  -0.1656593268231792
+                ],
+                "latest_stamp_ns": 1794234875936681015
+              }
+            ],
+            "operation": "strafe_right_once"
+          },
+          "tag2_side_hint": {
+            "camera_fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "camera_restart_ns": 0,
+            "distance_m": 0.24294274027408871,
+            "heading_deg": 7.6390275995465515,
+            "lateral_bounds_m": [
+              -0.2385838649671193,
+              -0.22122506943730694
+            ],
+            "latest_stamp_ns": 1794234873788170387,
+            "tag_id": 2
+          }
+        }
+      ],
+      "missing_checkpoints": [],
+      "physical_release_confirmed": false,
+      "position_confirmed": false,
+      "reason": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。",
+      "release_protocol_completed": false,
+      "route_evidence": "estimated_trial",
+      "status": "departure_unsafe"
+    },
+    "deliveries": 0,
+    "elapsed_s": 49.95772347000002,
+    "entry_alignment": {
+      "after_error_deg": -7.098141224146218,
+      "before_error_deg": 19.901858775853725,
+      "budget": {
+        "history": [
+          {
+            "attempt_reserved_before_dispatch": true,
+            "conservative_accounting_deg": 20.0,
+            "evidence": "source_nominal",
+            "feedback_only_response": true,
+            "observed_response_bound_deg": 8.0,
+            "op": "single_micro_right",
+            "signed_nominal_delta_deg": 5,
+            "source": "magnetic"
+          },
+          {
+            "attempt_reserved_before_dispatch": true,
+            "conservative_accounting_deg": 12.7,
+            "evidence": "source_nominal",
+            "feedback_only_response": true,
+            "observed_response_bound_deg": 8.0,
+            "op": "single_micro_right",
+            "signed_nominal_delta_deg": 5,
+            "source": "magnetic"
+          },
+          {
+            "attempt_reserved_before_dispatch": true,
+            "conservative_accounting_deg": 26.999999999999943,
+            "evidence": "source_nominal",
+            "feedback_only_response": true,
+            "observed_response_bound_deg": 26.999999999999943,
+            "op": "single_micro_left",
+            "signed_nominal_delta_deg": -5,
+            "source": "visual"
+          }
+        ],
+        "locked": false,
+        "max_actions": 16,
+        "max_nominal_degrees": 80,
+        "max_response_deg": 20.0,
+        "measured_degrees": null,
+        "reason": null,
+        "total_angle_limit_enabled": false,
+        "used_actions": 3,
+        "used_conservative_degrees": 59.699999999999946,
+        "used_nominal_degrees": 15.0
+      },
+      "camera_info": {
+        "can_reobserve": false,
+        "detector_corners_available": false,
+        "exposure_time_verified": false,
+        "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+        "frame_id": "chest_usb_cam",
+        "height": 480,
+        "publisher": "/usb_cam_chest",
+        "ready": true,
+        "reason": "actual CameraInfo matches verified source, frame and calibration",
+        "reprojection_residual_available": false,
+        "use_raw_chest_distortion": false,
+        "width": 640
+      },
+      "correction_actions": 1,
+      "correction_executed": true,
+      "correction_steps": [
+        {
+          "after_error_deg": -7.098141224146218,
+          "before_error_deg": 19.901858775853725,
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 26.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 26.999999999999943,
+                "op": "single_micro_left",
+                "signed_nominal_delta_deg": -5,
+                "source": "visual"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 3,
+            "used_conservative_degrees": 59.699999999999946,
+            "used_nominal_degrees": 15.0
+          },
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "correction_actions": 1,
+          "correction_executed": true,
+          "decision_fusion": {},
+          "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+          "error_deg": null,
+          "events": [],
+          "expected_id": 1,
+          "forward_m": null,
+          "fresh_target_detected": true,
+          "heading_aligned": false,
+          "heading_unknown_after_turn": true,
+          "magnetic": {
+            "reason": "no reliable visual alignment",
+            "status": "not_updated"
+          },
+          "motion_prediction": {
+            "action": "single_micro_left",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": -20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 582.5099907199999,
+            "physical_upper_bound_verified": false,
+            "predicted_delta_deg": -10,
+            "predicted_error_deg": 9.901858775853725,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_right": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 14.901858775853725
+          },
+          "observation_windows": 1,
+          "observed_turn_deviation": {
+            "action": "single_micro_left",
+            "learning_used": false,
+            "magnetic_delta_deg": -26.999999999999943
+          },
+          "physical_pose_confirmed": false,
+          "pose_accepted": false,
+          "position_controlled": false,
+          "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+          "prediction_update": {
+            "observed_error_deg": -7.098141224146218,
+            "predicted_error_deg": 9.901858775853725,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_relative_to_last_verified_visual"
+          },
+          "ready_for_obstacle": false,
+          "reason": "ordinary target loss/untrusted pose after completed micro; fresh magnetic feedback verified; continue original route without visual reanchor",
+          "scan": {
+            "after_ns": 1794234860739660263,
+            "camera_healthy": true,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "contract_match": true,
+            "expected_id": 1,
+            "ids": [],
+            "now_ns": 1794234861675476312,
+            "observations": [
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 13938154,
+                    "secs": 1794234861,
+                    "seq": 4438,
+                    "stamp_ns": 1794234861013938154,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 13938154,
+                    "secs": 1794234861,
+                    "seq": 0,
+                    "stamp_ns": 1794234861013938154,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 1,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.06756368198544083,
+                  "y": -0.34004447939920635,
+                  "z": -0.18317604463550213
+                },
+                "quaternion_raw": {
+                  "w": 0.7192969601142698,
+                  "x": 0.09639652067120366,
+                  "y": -0.2611432682359216,
+                  "z": -0.6364933522260214
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234861013938154,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -86.83826211668831
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 572033690,
+                    "secs": 1794234861,
+                    "seq": 4442,
+                    "stamp_ns": 1794234861572033690,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 572033690,
+                    "secs": 1794234861,
+                    "seq": 0,
+                    "stamp_ns": 1794234861572033690,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 1,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.06340693417277338,
+                  "y": -0.3388037060116228,
+                  "z": -0.18659751604728897
+                },
+                "quaternion_raw": {
+                  "w": 0.7180151717856045,
+                  "x": 0.06982137097526997,
+                  "y": -0.26714065352690697,
+                  "z": -0.6389170998447604
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234861572033690,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -87.5506850900131
+              }
+            ],
+            "observed_ids": [
+              1
+            ],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 2,
+            "status": "no_tag"
+          },
+          "scan_attempted": true,
+          "search_actions": 0,
+          "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+          "status": "partial",
+          "tag_observation": {
+            "accepted_expected_frames": 3,
+            "camera_healthy": true,
+            "camera_window_status": {
+              "ar_after_barrier": true,
+              "ar_source_matches": true,
+              "ar_stamp_age_s": 0.181334735,
+              "image_after_barrier": true,
+              "image_callback_age_s": 0.023705018999976346,
+              "image_receipt_age_s": 0.023705018999976346,
+              "image_stamp_age_s": 0.070361031,
+              "last_image_result": "accepted",
+              "parameters_match": true,
+              "restart_barrier_ns": 0
+            },
+            "contract_match": true,
+            "decoded_expected_frames": 3,
+            "receiver_rejections_total": 0,
+            "same_station_window_allowed": true
+          },
+          "x_m": null
+        },
+        {
+          "after_error_deg": -7.098141224146218,
+          "before_error_deg": 19.901858775853725,
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 26.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 26.999999999999943,
+                "op": "single_micro_left",
+                "signed_nominal_delta_deg": -5,
+                "source": "visual"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 3,
+            "used_conservative_degrees": 59.699999999999946,
+            "used_nominal_degrees": 15.0
+          },
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "correction_actions": 0,
+          "correction_executed": false,
+          "decision_fusion": {},
+          "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+          "error_deg": null,
+          "events": [],
+          "expected_id": 1,
+          "forward_m": null,
+          "fresh_target_detected": false,
+          "heading_aligned": false,
+          "heading_unknown_after_turn": true,
+          "magnetic": {
+            "reason": "no reliable visual alignment",
+            "status": "not_updated"
+          },
+          "motion_prediction": {
+            "action": "single_micro_left",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": -20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 582.5099907199999,
+            "physical_upper_bound_verified": false,
+            "predicted_delta_deg": -10,
+            "predicted_error_deg": 9.901858775853725,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_right": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 14.901858775853725
+          },
+          "observation_windows": 1,
+          "observed_turn_deviation": {
+            "action": "single_micro_left",
+            "learning_used": false,
+            "magnetic_delta_deg": -26.999999999999943
+          },
+          "physical_pose_confirmed": false,
+          "pose_accepted": false,
+          "position_controlled": false,
+          "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+          "post_turn_recheck": {
+            "camera_info": {
+              "can_reobserve": false,
+              "detector_corners_available": false,
+              "exposure_time_verified": false,
+              "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+              "frame_id": "chest_usb_cam",
+              "height": 480,
+              "publisher": "/usb_cam_chest",
+              "ready": true,
+              "reason": "actual CameraInfo matches verified source, frame and calibration",
+              "reprojection_residual_available": false,
+              "use_raw_chest_distortion": false,
+              "width": 640
+            },
+            "correction_actions": 0,
+            "correction_executed": false,
+            "events": [],
+            "expected_id": 1,
+            "fresh_target_detected": false,
+            "heading_aligned": false,
+            "magnetic": {
+              "reason": "passive Tag heading after magnetic data loss",
+              "status": "not_updated"
+            },
+            "observation_windows": 2,
+            "physical_pose_confirmed": false,
+            "pose_accepted": false,
+            "position_controlled": false,
+            "ready_for_obstacle": false,
+            "reason": "no fresh verified Tag heading",
+            "scan": {
+              "after_ns": 1794234868941847085,
+              "camera_healthy": true,
+              "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+              "contract_match": true,
+              "decoded_expected_frames": null,
+              "expected_id": 1,
+              "ids": [],
+              "now_ns": 1794234869632403612,
+              "observations": [],
+              "observed_ids": [],
+              "pose_usable": false,
+              "position_usable": false,
+              "samples": 0,
+              "status": "no_tag"
+            },
+            "scan_attempted": true,
+            "search_actions": 0,
+            "status": "partial",
+            "visual_only": true
+          },
+          "prediction_update": {
+            "observed_error_deg": -7.098141224146218,
+            "predicted_error_deg": 9.901858775853725,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_relative_to_last_verified_visual"
+          },
+          "ready_for_obstacle": false,
+          "reason": "no fresh verified Tag heading",
+          "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+          "scan": {
+            "after_ns": 1794234868941847085,
+            "camera_healthy": true,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "contract_match": true,
+            "decoded_expected_frames": null,
+            "expected_id": 1,
+            "ids": [],
+            "now_ns": 1794234869632403612,
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "scan_attempted": true,
+          "search_actions": 0,
+          "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+          "status": "partial",
+          "tag_observation": {
+            "accepted_expected_frames": 0,
+            "camera_healthy": true,
+            "camera_window_status": {
+              "ar_after_barrier": true,
+              "ar_source_matches": true,
+              "ar_stamp_age_s": 0.220668468,
+              "image_after_barrier": true,
+              "image_callback_age_s": 0.09092637100002321,
+              "image_receipt_age_s": 0.09092637100002321,
+              "image_stamp_age_s": 0.114188579,
+              "last_image_result": "accepted",
+              "parameters_match": true,
+              "restart_barrier_ns": 0
+            },
+            "contract_match": true,
+            "decoded_expected_frames": 0,
+            "receiver_rejections_total": 0
+          },
+          "x_m": null
+        }
+      ],
+      "decision_fusion": {},
+      "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+      "error_deg": null,
+      "events": [],
+      "expected_id": 1,
+      "forward_m": null,
+      "fresh_target_detected": false,
+      "heading_aligned": false,
+      "heading_unknown_after_turn": true,
+      "magnetic": {
+        "reason": "no reliable visual alignment",
+        "status": "not_updated"
+      },
+      "motion_prediction": {
+        "action": "single_micro_left",
+        "adaptive_interval_verified": true,
+        "budget_delta_deg": -20.0,
+        "evidence": "adaptive_micro_prior",
+        "lower_abs_deg": 5.0,
+        "observation_time_unchanged": 582.5099907199999,
+        "physical_upper_bound_verified": false,
+        "predicted_delta_deg": -10,
+        "predicted_error_deg": 9.901858775853725,
+        "predicted_only": true,
+        "rejected": {
+          "single_micro_right": "wrong_direction"
+        },
+        "sample_count": 0,
+        "status": "selected",
+        "upper_abs_deg": 20.0,
+        "worst_predicted_residual_deg": 14.901858775853725
+      },
+      "observation_windows": 1,
+      "observed_turn_deviation": {
+        "action": "single_micro_left",
+        "learning_used": false,
+        "magnetic_delta_deg": -26.999999999999943
+      },
+      "physical_pose_confirmed": false,
+      "pose_accepted": false,
+      "position_controlled": false,
+      "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+      "post_turn_recheck": {
+        "camera_info": {
+          "can_reobserve": false,
+          "detector_corners_available": false,
+          "exposure_time_verified": false,
+          "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+          "frame_id": "chest_usb_cam",
+          "height": 480,
+          "publisher": "/usb_cam_chest",
+          "ready": true,
+          "reason": "actual CameraInfo matches verified source, frame and calibration",
+          "reprojection_residual_available": false,
+          "use_raw_chest_distortion": false,
+          "width": 640
+        },
+        "correction_actions": 0,
+        "correction_executed": false,
+        "events": [],
+        "expected_id": 1,
+        "fresh_target_detected": false,
+        "heading_aligned": false,
+        "magnetic": {
+          "reason": "passive Tag heading after magnetic data loss",
+          "status": "not_updated"
+        },
+        "observation_windows": 2,
+        "physical_pose_confirmed": false,
+        "pose_accepted": false,
+        "position_controlled": false,
+        "ready_for_obstacle": false,
+        "reason": "no fresh verified Tag heading",
+        "scan": {
+          "after_ns": 1794234868941847085,
+          "camera_healthy": true,
+          "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+          "contract_match": true,
+          "decoded_expected_frames": null,
+          "expected_id": 1,
+          "ids": [],
+          "now_ns": 1794234869632403612,
+          "observations": [],
+          "observed_ids": [],
+          "pose_usable": false,
+          "position_usable": false,
+          "samples": 0,
+          "status": "no_tag"
+        },
+        "scan_attempted": true,
+        "search_actions": 0,
+        "status": "partial",
+        "visual_only": true
+      },
+      "prediction_update": {
+        "observed_error_deg": -7.098141224146218,
+        "predicted_error_deg": 9.901858775853725,
+        "prediction_not_new_sample": true,
+        "source": "fresh_magnetic_relative_to_last_verified_visual"
+      },
+      "ready_for_obstacle": false,
+      "reason": "no fresh verified Tag heading",
+      "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+      "route_pose": {
+        "body_forward_in_tag_forward": null,
+        "body_right_in_tag_right": null,
+        "departure_axis": "forward",
+        "direction": "outbound",
+        "forward_m": null,
+        "forward_status": "unavailable",
+        "pose_template": {
+          "camera": {
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame": "chest_usb_cam",
+            "size_px": [
+              640,
+              480
+            ],
+            "topic": "/usb_cam_chest/image_raw"
+          },
+          "diagnostic_only": true,
+          "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+          "load": "single",
+          "reference_tag_id": 1,
+          "tag_center_px": [
+            325,
+            344
+          ],
+          "taught_for_tag": true
+        },
+        "position_usable": false,
+        "reason": "same-load metric checkpoint calibration unavailable",
+        "status": "pose_unavailable",
+        "tag_id": 1,
+        "x_error_m": null,
+        "x_m": null,
+        "yaw_deg": null
+      },
+      "scan": {
+        "after_ns": 1794234868941847085,
+        "camera_healthy": true,
+        "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+        "contract_match": true,
+        "decoded_expected_frames": null,
+        "expected_id": 1,
+        "ids": [],
+        "now_ns": 1794234869632403612,
+        "observations": [],
+        "observed_ids": [],
+        "pose_usable": false,
+        "position_usable": false,
+        "samples": 0,
+        "status": "no_tag"
+      },
+      "scan_attempted": true,
+      "search_actions": 0,
+      "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+      "status": "partial",
+      "tag_observation": {
+        "accepted_expected_frames": 0,
+        "camera_healthy": true,
+        "camera_window_status": {
+          "ar_after_barrier": true,
+          "ar_source_matches": true,
+          "ar_stamp_age_s": 0.220668468,
+          "image_after_barrier": true,
+          "image_callback_age_s": 0.09092637100002321,
+          "image_receipt_age_s": 0.09092637100002321,
+          "image_stamp_age_s": 0.114188579,
+          "last_image_result": "accepted",
+          "parameters_match": true,
+          "restart_barrier_ns": 0
+        },
+        "contract_match": true,
+        "decoded_expected_frames": 0,
+        "receiver_rejections_total": 0
+      },
+      "visual_micro": true,
+      "x_m": null
+    },
+    "event": "done",
+    "events": [
+      {
+        "body_commands": 0,
+        "parallel_read_only": true,
+        "sensor_preflight": "fresh magnetic and chest streams"
+      },
+      {
+        "segment_heading_reference": {
+          "claim": "straight-segment drift only; planned turn error and absolute route heading unknown",
+          "correction_actions": 0,
+          "reference": {
+            "absolute_route_heading_known": false,
+            "action_completed_monotonic": null,
+            "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+            "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+            "capture_verified": true,
+            "decision_after_monotonic": 552.526245706,
+            "decision_capture_times": [
+              552.620849262,
+              552.7233912429999,
+              552.822519447
+            ],
+            "decision_receipt_times": [
+              552.929473484,
+              553.047377502,
+              553.138013669
+            ],
+            "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+            "load": "empty",
+            "load_epoch": 8,
+            "norm": 1697.0299638241356,
+            "norm_basis": "calibrated_horizontal",
+            "offset_deg": 70.0,
+            "owner_observation_scope": [
+              "d7a7a53724fb49c4809f704c3ea08620",
+              0
+            ],
+            "planned_turn_error_measured": false,
+            "raw_heading_deg": 290.0,
+            "raw_norm": 1958.4812993745945,
+            "received_monotonic": 553.151619558,
+            "route_heading_deg": 0.0,
+            "source": "relative_stationary_segment_start",
+            "stable_samples": 3,
+            "tag_id": null,
+            "usable_for_heading": true
+          },
+          "status": "relative_reference_established"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.7984926660000156,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "empty",
+          "journey": 1,
+          "outbound_only": true,
+          "phase": "pickup",
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true
+        }
+      },
+      {
+        "block_observation": {
+          "camera_healthy": true,
+          "candidates": [],
+          "count": null,
+          "height": 480,
+          "load": "empty",
+          "reason": "candidate clipped at ROI edge",
+          "received_monotonic": 556.083880556,
+          "scope": [
+            "d7a7a53724fb49c4809f704c3ea08620",
+            0
+          ],
+          "staged_count_unresolved": true,
+          "stamp_ns": 1794234832411141560,
+          "status": "unknown",
+          "target": null,
+          "width": 640
+        }
+      },
+      {
+        "segment_heading_reference": {
+          "reference_source": "relative_stationary_segment_start",
+          "status": "reference_retained"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.0002860179999970569,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "grab_double",
+          "completed_monotonic": 560.09781022,
+          "completed_ros_ns": 1794234836449611425,
+          "elapsed_s": 3.65417246100003,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 556.443637759
+        }
+      },
+      {
+        "expected_load": "double",
+        "physical_success": "unobserved",
+        "v5_action": "grab_double"
+      },
+      {
+        "stage_timing": {
+          "action": "grab_single",
+          "elapsed_s": 0.7328290550000247,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "grab_single",
+          "correction_actions": 0,
+          "field_norm_fraction_change": 0.00975398628436019,
+          "planned_turn_error_measured": false,
+          "reason": "new same-load reference established from post-pickup sample; no duplicate pre-straight sample",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1680.4771568328467,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 67.0,
+              "raw_heading_deg": 293.0,
+              "raw_norm": 1947.3207234556921,
+              "received_monotonic": 560.822591257,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "pickup": {
+          "adjustments": 0,
+          "expected_load": "double",
+          "grip_count": 2,
+          "observed_count": null,
+          "physical_grip_confirmed": false,
+          "planned_count": 2,
+          "reason_zh": "人工摆放区未确认方块数量，已执行默认双抱。",
+          "stacked_triple": false,
+          "staged_default_pair": true,
+          "status": "double_pickup_protocol_completed"
+        }
+      },
+      {
+        "segment_heading_reference": {
+          "claim": "straight-segment drift only; planned turn error and absolute route heading unknown",
+          "correction_actions": 0,
+          "reference": {
+            "absolute_route_heading_known": false,
+            "action_completed_monotonic": 560.09781022,
+            "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+            "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+            "capture_verified": true,
+            "decision_after_monotonic": 560.24781022,
+            "decision_capture_times": [
+              560.281393776,
+              560.385526275,
+              560.4821919789999
+            ],
+            "decision_receipt_times": [
+              560.587730072,
+              560.688700294,
+              560.792622109
+            ],
+            "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+            "load": "double",
+            "load_epoch": 9,
+            "norm": 1680.4771568328467,
+            "norm_basis": "calibrated_horizontal",
+            "offset_deg": 67.0,
+            "owner_observation_scope": [
+              "d7a7a53724fb49c4809f704c3ea08620",
+              0
+            ],
+            "pickup_approach_heading": {
+              "empty_reading_deg": 290.0,
+              "loaded_reading_deg": 293.0,
+              "loading_residual_deg": 3.0,
+              "route_heading_deg": -3.0
+            },
+            "planned_turn_error_measured": false,
+            "raw_heading_deg": 293.0,
+            "raw_norm": 1947.3207234556921,
+            "received_monotonic": 560.891997405,
+            "route_heading_deg": -3.0,
+            "source": "relative_stationary_segment_start",
+            "stable_samples": 3,
+            "tag_id": null,
+            "usable_for_heading": true
+          },
+          "status": "relative_reference_established"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.06312387100001615,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "double",
+          "grip_count": 2,
+          "journey": 1,
+          "observed_count": null,
+          "outbound_only": true,
+          "phase": "transfer_to_entry",
+          "planned_count": 2,
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true,
+          "stacked_triple": false
+        }
+      },
+      {
+        "pickup_exit": {
+          "completed_actions": [
+            "cmd1_carry_backward8",
+            "cmd0_strafe_left4",
+            "cmd0_strafe_left4",
+            "cmd0_strafe_left3",
+            "single_small_strafe_left"
+          ],
+          "lateral_heading_checks": [
+            {
+              "action": "cmd0_strafe_left4",
+              "compensation_status": "within_deadband",
+              "correction_actions": 1,
+              "drift_deg": -8.0,
+              "error_after_strafe_deg": -9.0,
+              "error_before_deg": -1.0,
+              "heading_actions": [
+                "single_micro_right"
+              ],
+              "heading_check_pending": false,
+              "heading_feedback": "turn_completed",
+              "heading_status": "corrected_once",
+              "large_drift": false,
+              "residual_deg": -1.0
+            },
+            {
+              "action": "cmd0_strafe_left4",
+              "compensation_status": "within_deadband",
+              "correction_actions": 0,
+              "drift_deg": -3.0,
+              "error_after_strafe_deg": -4.0,
+              "error_before_deg": -1.0,
+              "heading_actions": [],
+              "heading_check_pending": false,
+              "heading_feedback": "measured_only",
+              "large_drift": false,
+              "residual_deg": -4.0
+            },
+            {
+              "action": "cmd0_strafe_left3",
+              "compensation_status": "within_deadband",
+              "correction_actions": 1,
+              "drift_deg": -5.0,
+              "error_after_strafe_deg": -9.0,
+              "error_before_deg": -4.0,
+              "heading_actions": [
+                "single_micro_right"
+              ],
+              "heading_check_pending": false,
+              "heading_feedback": "turn_completed",
+              "heading_status": "corrected_once",
+              "large_drift": false,
+              "residual_deg": -1.0
+            },
+            {
+              "action": "single_small_strafe_left",
+              "compensation_status": "within_deadband",
+              "correction_actions": 0,
+              "drift_deg": 3.0,
+              "error_after_strafe_deg": 2.0,
+              "error_before_deg": -1.0,
+              "heading_actions": [],
+              "heading_check_pending": false,
+              "heading_feedback": "measured_only",
+              "large_drift": false,
+              "residual_deg": 2.0
+            }
+          ],
+          "retreat": {
+            "completed_actions": [
+              "cmd1_carry_backward8"
+            ],
+            "continuous": true,
+            "correction_actions": 0,
+            "groups": [
+              8
+            ],
+            "heading_actions": [],
+            "heading_before_correction_deg": -1.0,
+            "heading_source": "pickup_approach",
+            "heading_status": "monitor_only",
+            "planned_steps": 8,
+            "residual_deg": -1.0
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd1_carry_backward8",
+          "completed_monotonic": 564.820586143,
+          "completed_ros_ns": 1794234841172390937,
+          "elapsed_s": 3.8343796830000656,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 560.98620646
+        }
+      },
+      {
+        "action": "cmd1_carry_backward8",
+        "physical_success": "unobserved"
+      },
+      {
+        "boundary_visual_observation": {
+          "action": "pickup_retreat_complete",
+          "after_ns": 1794234841322390937,
+          "boundary_valid": true,
+          "camera_healthy": true,
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "camera_info_ready": true,
+          "camera_restart_ns": 0,
+          "contract_match": true,
+          "correction_actions": 0,
+          "fault_diagnostic": false,
+          "now_ns": 1794234841898001194,
+          "recent_decoded_ids": [],
+          "recent_ids_are_diagnostic_only": true,
+          "row_counts": {
+            "buffered_rows": 128,
+            "current_rows": 0,
+            "pre_boundary_rows": 128,
+            "rejected": 0,
+            "stale_rows": 128
+          },
+          "scan": {
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 1,
+            "ids": [],
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "stance_completed_ns": 1794234841172390937,
+          "target_id": 1,
+          "waited_s": 0.0
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_retreat_complete",
+          "elapsed_s": 0.7549587770000699,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_retreat_complete",
+          "correction_actions": 0,
+          "error_deg": -1.0,
+          "reason": "within deadband/hysteresis",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1620.3285996874229,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 71.0,
+              "raw_heading_deg": 289.0,
+              "raw_norm": 1897.4311581714894,
+              "received_monotonic": 565.536819884,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left4",
+          "completed_monotonic": 568.436198289,
+          "completed_ros_ns": 1794234844788003921,
+          "elapsed_s": 2.8455684609999707,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 565.590629828
+        }
+      },
+      {
+        "action": "cmd0_strafe_left4",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.7285641299999952,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": -9.0,
+          "reason": "execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1751.92337151027,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 79.0,
+              "raw_heading_deg": 281.0,
+              "raw_norm": 2004.1017938218608,
+              "received_monotonic": 569.161068326,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 571.07339714,
+          "completed_ros_ns": 1794234847425202369,
+          "elapsed_s": 0.9185806110000385,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 570.154816529
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_side_boundary",
+          "elapsed_s": 2.638045164999994,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_side_boundary",
+          "after_error_deg": -1.0,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 1,
+            "used_conservative_degrees": 20.0,
+            "used_nominal_degrees": 5.0
+          },
+          "commanded_delta_deg": 5,
+          "correction": "single_micro_right",
+          "correction_actions": 1,
+          "correction_diagnostic": {
+            "after_error_deg": -1.0,
+            "after_heading_deg": 289.0,
+            "before_error_deg": -9.0,
+            "before_heading_deg": 281.0,
+            "commanded_delta_deg": 5,
+            "failures": [],
+            "improvement_deg": 8.0,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.05514236004716601,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": 8.0,
+            "post_capture_verified": true,
+            "post_norm": 1773.1426332659614,
+            "reference_norm": 1680.4771568328467,
+            "response_bound_is_diagnostic": true
+          },
+          "error_deg": -9.0,
+          "medium_candidate": {
+            "action": "single_medium_right",
+            "status": "prefer_small_in_corridor"
+          },
+          "micro_turn_observation": {
+            "accepted": true,
+            "delta_deg": 8.0,
+            "estimate": {
+              "degrees": 8.0,
+              "mad_deg": 0.0,
+              "physical_upper_bound_verified": false,
+              "sample_count": 1,
+              "source": "observed_provisional",
+              "used_for_control": false
+            },
+            "filter_update": {
+              "after_deg": 9.7,
+              "alpha": 0.15,
+              "before_deg": 10,
+              "raw_delta_deg": 8.0
+            },
+            "reason": "recorded_only",
+            "sample_count": 1
+          },
+          "motion_prediction": {
+            "action": "single_micro_right",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": 20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 569.447753992,
+            "physical_upper_bound_verified": false,
+            "pickup_residual_confirmed": true,
+            "pickup_retreat_trial": true,
+            "predicted_delta_deg": 5,
+            "predicted_error_deg": -4.0,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_left": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 11.0
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": 3.0,
+            "observed_error_deg": -1.0,
+            "posterior_error_deg": -1.0,
+            "predicted_error_deg": -4.0,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "requested_correction": "single_micro_right",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1734.2665475229505,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 79.0,
+              "raw_heading_deg": 281.0,
+              "raw_norm": 1987.4013183048862,
+              "received_monotonic": 569.999980918,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "stationary_recheck": {
+            "first_error_deg": -9.0,
+            "reason": "prediction selection rejected: no_safe_candidate"
+          },
+          "status": "corrected_once",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1773.1426332659614,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 71.0,
+              "raw_heading_deg": 289.0,
+              "raw_norm": 2048.5726738390317,
+              "received_monotonic": 571.794687028,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left4",
+          "completed_monotonic": 574.655780304,
+          "completed_ros_ns": 1794234851007604837,
+          "elapsed_s": 2.8396460909999632,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 571.816134213
+        }
+      },
+      {
+        "action": "cmd0_strafe_left4",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.7879983139999922,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": -4.0,
+          "reason": "within deadband/hysteresis",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1817.4748353430475,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 74.0,
+              "raw_heading_deg": 286.0,
+              "raw_norm": 2096.3570783623672,
+              "received_monotonic": 575.442260044,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_cmd0_strafe_left3",
+          "completed_monotonic": 577.698264636,
+          "completed_ros_ns": 1794234854050089120,
+          "elapsed_s": 2.235791942999981,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 575.462472693
+        }
+      },
+      {
+        "action": "cmd0_strafe_left3",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.8040174070000603,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": -9.0,
+          "reason": "execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1847.6457765848925,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 79.0,
+              "raw_heading_deg": 281.0,
+              "raw_norm": 2127.530023289918,
+              "received_monotonic": 578.499841561,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_right",
+          "completed_monotonic": 579.509885968,
+          "completed_ros_ns": 1794234855861699819,
+          "elapsed_s": 0.8983739440000136,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 578.611512024
+        }
+      },
+      {
+        "magnetic_action": "single_micro_right",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "pickup_side_boundary",
+          "elapsed_s": 1.7466462209999918,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "pickup_side_boundary",
+          "after_error_deg": -1.0,
+          "angle_evidence": "source_nominal",
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 2,
+            "used_conservative_degrees": 32.7,
+            "used_nominal_degrees": 10.0
+          },
+          "commanded_delta_deg": 5,
+          "correction": "single_micro_right",
+          "correction_actions": 1,
+          "correction_diagnostic": {
+            "after_error_deg": -1.0,
+            "after_heading_deg": 289.0,
+            "before_error_deg": -9.0,
+            "before_heading_deg": 281.0,
+            "commanded_delta_deg": 5,
+            "failures": [],
+            "improvement_deg": 8.0,
+            "max_step_deg": 20,
+            "minimum_improvement_deg": 1.0,
+            "norm_fraction_change": 0.11548595114372512,
+            "norm_fraction_limit": 0.35,
+            "observed_change_deg": 8.0,
+            "post_capture_verified": true,
+            "post_norm": 1874.548659664991,
+            "reference_norm": 1680.4771568328467,
+            "response_bound_is_diagnostic": true
+          },
+          "error_deg": -9.0,
+          "medium_candidate": {
+            "action": "single_medium_right",
+            "status": "prefer_small_in_corridor"
+          },
+          "micro_turn_observation": {
+            "accepted": true,
+            "delta_deg": 8.0,
+            "estimate": {
+              "degrees": 8.0,
+              "mad_deg": 0.0,
+              "physical_upper_bound_verified": false,
+              "sample_count": 2,
+              "source": "observed_provisional",
+              "used_for_control": false
+            },
+            "filter_update": {
+              "after_deg": 9.444999999999999,
+              "alpha": 0.15,
+              "before_deg": 9.7,
+              "raw_delta_deg": 8.0
+            },
+            "reason": "recorded_only",
+            "sample_count": 2
+          },
+          "motion_prediction": {
+            "action": "single_micro_right",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": 12.7,
+            "evidence": "adaptive_micro_low_pass",
+            "lower_abs_deg": 6.699999999999999,
+            "observation_time_unchanged": 577.9197707459999,
+            "physical_upper_bound_verified": false,
+            "predicted_delta_deg": 9.7,
+            "predicted_error_deg": 0.6999999999999886,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_left": "wrong_direction"
+            },
+            "sample_count": 1,
+            "status": "selected",
+            "upper_abs_deg": 12.7,
+            "worst_predicted_residual_deg": 3.6999999999999993
+          },
+          "physical_inflight_angle_limit_guaranteed": false,
+          "prediction_update": {
+            "innovation_deg": -1.6999999999999886,
+            "observed_error_deg": -1.0,
+            "posterior_error_deg": -1.0,
+            "predicted_error_deg": 0.6999999999999886,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_observation"
+          },
+          "requested_correction": "single_micro_right",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1847.6457765848925,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 79.0,
+              "raw_heading_deg": 281.0,
+              "raw_norm": 2127.530023289918,
+              "received_monotonic": 578.499841561,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "corrected_once",
+          "verification": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1874.548659664991,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 71.0,
+              "raw_heading_deg": 289.0,
+              "raw_norm": 2173.4012514949927,
+              "received_monotonic": 580.240664264,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          }
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_small_strafe_left",
+          "completed_monotonic": 581.0904348,
+          "completed_ros_ns": 1794234857442242383,
+          "elapsed_s": 0.7865251100000705,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 580.30390969
+        }
+      },
+      {
+        "action": "single_small_strafe_left",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.780858369999919,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": 2.0,
+          "reason": "within deadband/hysteresis",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1907.2387747945602,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 68.00000000000006,
+              "raw_heading_deg": 291.99999999999994,
+              "raw_norm": 2220.9297602580773,
+              "received_monotonic": 581.869872874,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "mission_progress": {
+          "command": "1",
+          "delivery_planned": true,
+          "direction": "outbound",
+          "expected_load": "double",
+          "expected_tag": 1,
+          "journey": 1,
+          "outbound_only": true,
+          "phase": "outbound_entry_scan",
+          "route_evidence": "estimated_trial",
+          "shared_outbound": true
+        }
+      },
+      {
+        "pickup_exit_entry": {
+          "confirmed_for_forward": false,
+          "heading_error_deg": null,
+          "seen_ids": [],
+          "status": "checked",
+          "tag_id": 1
+        }
+      },
+      {
+        "terminal_stationary_reobserve": {
+          "accepted_expected_frames": 3,
+          "body_commands": 0,
+          "camera_healthy": true,
+          "camera_window_status": {
+            "ar_after_barrier": true,
+            "ar_source_matches": true,
+            "ar_stamp_age_s": 0.149179735,
+            "image_after_barrier": true,
+            "image_callback_age_s": 0.012949315000014394,
+            "image_receipt_age_s": 0.012949315000014394,
+            "image_stamp_age_s": 0.033908716,
+            "last_image_result": "accepted",
+            "parameters_match": true,
+            "restart_barrier_ns": 0
+          },
+          "contract_match": true,
+          "decoded_expected_frames": 3,
+          "max_wait_s": 2.0,
+          "observed_ids": [
+            1
+          ],
+          "prior_ids": [],
+          "receiver_rejections_total": 0,
+          "scan_status": "id_seen_pose_untrusted",
+          "target_id": 1
+        }
+      },
+      {
+        "terminal_tag_forward_reacquisition": {
+          "completed_actions": [],
+          "decisions": [
+            {
+              "partial_geometry": {
+                "body_forward_bounds_m": [
+                  0.14931771522056914,
+                  0.15846736315022458
+                ],
+                "distance_bounds_m": [
+                  0.09647186305585535,
+                  0.10276021929117786
+                ],
+                "heading_deg": 17.124345193884665,
+                "lateral_bounds_m": [
+                  -0.2092255743167657,
+                  -0.20600554678397326
+                ],
+                "latest_stamp_ns": 1794234858184367618,
+                "max_abs_heading_deg": 17.595076552410518,
+                "max_heading_deviation_deg": 0.47073135852585324,
+                "projection_bounds": [
+                  0.949831512164028,
+                  0.956511222170769
+                ],
+                "samples": 3
+              },
+              "status": "wait_ambiguous"
+            },
+            {
+              "partial_geometry": {
+                "body_forward_bounds_m": [
+                  0.06325640736958277,
+                  0.06325640736958277
+                ],
+                "distance_bounds_m": [
+                  -0.09338527859677184,
+                  -0.09338527859677184
+                ],
+                "heading_deg": 2.4202639813622397,
+                "lateral_bounds_m": [
+                  -0.26515905747201185,
+                  -0.26515905747201185
+                ],
+                "latest_stamp_ns": 1794234863608711300,
+                "max_abs_heading_deg": 2.4202639813622397,
+                "max_heading_deviation_deg": 0.0,
+                "projection_bounds": [
+                  0.8763156122010335,
+                  0.8763156122010335
+                ],
+                "samples": 1
+              },
+              "status": "wait_ambiguous"
+            },
+            {
+              "partial_geometry": null,
+              "status": "wait_ambiguous"
+            },
+            {
+              "partial_geometry": null,
+              "status": "wait_ambiguous"
+            }
+          ],
+          "observations": [],
+          "target_id": 1
+        }
+      },
+      {
+        "terminal_tag_reacquisition": {
+          "last_observation": {
+            "accepted_expected_frames": 0,
+            "camera_healthy": true,
+            "camera_window_status": {
+              "ar_after_barrier": true,
+              "ar_source_matches": true,
+              "ar_stamp_age_s": 0.220668468,
+              "image_after_barrier": true,
+              "image_callback_age_s": 0.09092637100002321,
+              "image_receipt_age_s": 0.09092637100002321,
+              "image_stamp_age_s": 0.114188579,
+              "last_image_result": "accepted",
+              "parameters_match": true,
+              "restart_barrier_ns": 0
+            },
+            "contract_match": true,
+            "decoded_expected_frames": 0,
+            "receiver_rejections_total": 0
+          },
+          "last_scan": {
+            "after_ns": 1794234865872124433,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 1,
+            "ids": [],
+            "now_ns": 1794234867907696247,
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "reason_zh": "入口已完成找码与原地复核，仍未确认 Tag 1，请检查机器人位置和胸部相机。",
+          "status": "stalled",
+          "target_id": 1,
+          "windows": 4
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_single_micro_left",
+          "completed_monotonic": 584.387738761,
+          "completed_ros_ns": 1794234860739550828,
+          "elapsed_s": 1.1477767580000773,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 583.239962003
+        }
+      },
+      {
+        "angle_evidence": "source_nominal",
+        "physical_success": "unobserved",
+        "visual_micro_action": "single_micro_left"
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 11.380231475000073,
+          "stage": "visual_checkpoint",
+          "target_id": 1
+        }
+      },
+      {
+        "AR_checkpoint": {
+          "after_error_deg": -7.098141224146218,
+          "before_error_deg": 19.901858775853725,
+          "budget": {
+            "history": [
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 20.0,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 12.7,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 8.0,
+                "op": "single_micro_right",
+                "signed_nominal_delta_deg": 5,
+                "source": "magnetic"
+              },
+              {
+                "attempt_reserved_before_dispatch": true,
+                "conservative_accounting_deg": 26.999999999999943,
+                "evidence": "source_nominal",
+                "feedback_only_response": true,
+                "observed_response_bound_deg": 26.999999999999943,
+                "op": "single_micro_left",
+                "signed_nominal_delta_deg": -5,
+                "source": "visual"
+              }
+            ],
+            "locked": false,
+            "max_actions": 16,
+            "max_nominal_degrees": 80,
+            "max_response_deg": 20.0,
+            "measured_degrees": null,
+            "reason": null,
+            "total_angle_limit_enabled": false,
+            "used_actions": 3,
+            "used_conservative_degrees": 59.699999999999946,
+            "used_nominal_degrees": 15.0
+          },
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "correction_actions": 1,
+          "correction_executed": true,
+          "correction_steps": [
+            {
+              "after_error_deg": -7.098141224146218,
+              "before_error_deg": 19.901858775853725,
+              "budget": {
+                "history": [
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 20.0,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.7,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 26.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 26.999999999999943,
+                    "op": "single_micro_left",
+                    "signed_nominal_delta_deg": -5,
+                    "source": "visual"
+                  }
+                ],
+                "locked": false,
+                "max_actions": 16,
+                "max_nominal_degrees": 80,
+                "max_response_deg": 20.0,
+                "measured_degrees": null,
+                "reason": null,
+                "total_angle_limit_enabled": false,
+                "used_actions": 3,
+                "used_conservative_degrees": 59.699999999999946,
+                "used_nominal_degrees": 15.0
+              },
+              "camera_info": {
+                "can_reobserve": false,
+                "detector_corners_available": false,
+                "exposure_time_verified": false,
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame_id": "chest_usb_cam",
+                "height": 480,
+                "publisher": "/usb_cam_chest",
+                "ready": true,
+                "reason": "actual CameraInfo matches verified source, frame and calibration",
+                "reprojection_residual_available": false,
+                "use_raw_chest_distortion": false,
+                "width": 640
+              },
+              "correction_actions": 1,
+              "correction_executed": true,
+              "decision_fusion": {},
+              "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+              "error_deg": null,
+              "events": [],
+              "expected_id": 1,
+              "forward_m": null,
+              "fresh_target_detected": true,
+              "heading_aligned": false,
+              "heading_unknown_after_turn": true,
+              "magnetic": {
+                "reason": "no reliable visual alignment",
+                "status": "not_updated"
+              },
+              "motion_prediction": {
+                "action": "single_micro_left",
+                "adaptive_interval_verified": true,
+                "budget_delta_deg": -20.0,
+                "evidence": "adaptive_micro_prior",
+                "lower_abs_deg": 5.0,
+                "observation_time_unchanged": 582.5099907199999,
+                "physical_upper_bound_verified": false,
+                "predicted_delta_deg": -10,
+                "predicted_error_deg": 9.901858775853725,
+                "predicted_only": true,
+                "rejected": {
+                  "single_micro_right": "wrong_direction"
+                },
+                "sample_count": 0,
+                "status": "selected",
+                "upper_abs_deg": 20.0,
+                "worst_predicted_residual_deg": 14.901858775853725
+              },
+              "observation_windows": 1,
+              "observed_turn_deviation": {
+                "action": "single_micro_left",
+                "learning_used": false,
+                "magnetic_delta_deg": -26.999999999999943
+              },
+              "physical_pose_confirmed": false,
+              "pose_accepted": false,
+              "position_controlled": false,
+              "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+              "prediction_update": {
+                "observed_error_deg": -7.098141224146218,
+                "predicted_error_deg": 9.901858775853725,
+                "prediction_not_new_sample": true,
+                "source": "fresh_magnetic_relative_to_last_verified_visual"
+              },
+              "ready_for_obstacle": false,
+              "reason": "ordinary target loss/untrusted pose after completed micro; fresh magnetic feedback verified; continue original route without visual reanchor",
+              "scan": {
+                "after_ns": 1794234860739660263,
+                "camera_healthy": true,
+                "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+                "contract_match": true,
+                "expected_id": 1,
+                "ids": [],
+                "now_ns": 1794234861675476312,
+                "observations": [
+                  {
+                    "confidence_raw": 0,
+                    "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                    "frame_id": "/map",
+                    "headers": {
+                      "array": {
+                        "frame_id": "/map",
+                        "nsecs": 13938154,
+                        "secs": 1794234861,
+                        "seq": 4438,
+                        "stamp_ns": 1794234861013938154,
+                        "stamp_valid": true
+                      },
+                      "marker": {
+                        "frame_id": "/map",
+                        "nsecs": 13938154,
+                        "secs": 1794234861,
+                        "seq": 0,
+                        "stamp_ns": 1794234861013938154,
+                        "stamp_valid": true
+                      },
+                      "pose": {
+                        "frame_id": "",
+                        "nsecs": 0,
+                        "secs": 0,
+                        "seq": 0,
+                        "stamp_ns": 0,
+                        "stamp_valid": true
+                      }
+                    },
+                    "headers_disagree": false,
+                    "id": 1,
+                    "pose_for_control_verified": false,
+                    "position_raw_m": {
+                      "x": 0.06756368198544083,
+                      "y": -0.34004447939920635,
+                      "z": -0.18317604463550213
+                    },
+                    "quaternion_raw": {
+                      "w": 0.7192969601142698,
+                      "x": 0.09639652067120366,
+                      "y": -0.2611432682359216,
+                      "z": -0.6364933522260214
+                    },
+                    "source_publisher": "/chest/ar_track_alvar",
+                    "source_seq": 0,
+                    "source_topic": "/chest/ar_pose_marker",
+                    "stamp_ns": 1794234861013938154,
+                    "stamp_source": "marker.header",
+                    "timestamp_capture_semantics_field_verified": false,
+                    "yaw_raw_deg": -86.83826211668831
+                  },
+                  {
+                    "confidence_raw": 0,
+                    "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                    "frame_id": "/map",
+                    "headers": {
+                      "array": {
+                        "frame_id": "/map",
+                        "nsecs": 572033690,
+                        "secs": 1794234861,
+                        "seq": 4442,
+                        "stamp_ns": 1794234861572033690,
+                        "stamp_valid": true
+                      },
+                      "marker": {
+                        "frame_id": "/map",
+                        "nsecs": 572033690,
+                        "secs": 1794234861,
+                        "seq": 0,
+                        "stamp_ns": 1794234861572033690,
+                        "stamp_valid": true
+                      },
+                      "pose": {
+                        "frame_id": "",
+                        "nsecs": 0,
+                        "secs": 0,
+                        "seq": 0,
+                        "stamp_ns": 0,
+                        "stamp_valid": true
+                      }
+                    },
+                    "headers_disagree": false,
+                    "id": 1,
+                    "pose_for_control_verified": false,
+                    "position_raw_m": {
+                      "x": 0.06340693417277338,
+                      "y": -0.3388037060116228,
+                      "z": -0.18659751604728897
+                    },
+                    "quaternion_raw": {
+                      "w": 0.7180151717856045,
+                      "x": 0.06982137097526997,
+                      "y": -0.26714065352690697,
+                      "z": -0.6389170998447604
+                    },
+                    "source_publisher": "/chest/ar_track_alvar",
+                    "source_seq": 0,
+                    "source_topic": "/chest/ar_pose_marker",
+                    "stamp_ns": 1794234861572033690,
+                    "stamp_source": "marker.header",
+                    "timestamp_capture_semantics_field_verified": false,
+                    "yaw_raw_deg": -87.5506850900131
+                  }
+                ],
+                "observed_ids": [
+                  1
+                ],
+                "pose_usable": false,
+                "position_usable": false,
+                "samples": 2,
+                "status": "no_tag"
+              },
+              "scan_attempted": true,
+              "search_actions": 0,
+              "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+              "status": "partial",
+              "tag_observation": {
+                "accepted_expected_frames": 3,
+                "camera_healthy": true,
+                "camera_window_status": {
+                  "ar_after_barrier": true,
+                  "ar_source_matches": true,
+                  "ar_stamp_age_s": 0.181334735,
+                  "image_after_barrier": true,
+                  "image_callback_age_s": 0.023705018999976346,
+                  "image_receipt_age_s": 0.023705018999976346,
+                  "image_stamp_age_s": 0.070361031,
+                  "last_image_result": "accepted",
+                  "parameters_match": true,
+                  "restart_barrier_ns": 0
+                },
+                "contract_match": true,
+                "decoded_expected_frames": 3,
+                "receiver_rejections_total": 0,
+                "same_station_window_allowed": true
+              },
+              "x_m": null
+            },
+            {
+              "after_error_deg": -7.098141224146218,
+              "before_error_deg": 19.901858775853725,
+              "budget": {
+                "history": [
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 20.0,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 12.7,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 8.0,
+                    "op": "single_micro_right",
+                    "signed_nominal_delta_deg": 5,
+                    "source": "magnetic"
+                  },
+                  {
+                    "attempt_reserved_before_dispatch": true,
+                    "conservative_accounting_deg": 26.999999999999943,
+                    "evidence": "source_nominal",
+                    "feedback_only_response": true,
+                    "observed_response_bound_deg": 26.999999999999943,
+                    "op": "single_micro_left",
+                    "signed_nominal_delta_deg": -5,
+                    "source": "visual"
+                  }
+                ],
+                "locked": false,
+                "max_actions": 16,
+                "max_nominal_degrees": 80,
+                "max_response_deg": 20.0,
+                "measured_degrees": null,
+                "reason": null,
+                "total_angle_limit_enabled": false,
+                "used_actions": 3,
+                "used_conservative_degrees": 59.699999999999946,
+                "used_nominal_degrees": 15.0
+              },
+              "camera_info": {
+                "can_reobserve": false,
+                "detector_corners_available": false,
+                "exposure_time_verified": false,
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame_id": "chest_usb_cam",
+                "height": 480,
+                "publisher": "/usb_cam_chest",
+                "ready": true,
+                "reason": "actual CameraInfo matches verified source, frame and calibration",
+                "reprojection_residual_available": false,
+                "use_raw_chest_distortion": false,
+                "width": 640
+              },
+              "correction_actions": 0,
+              "correction_executed": false,
+              "decision_fusion": {},
+              "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+              "error_deg": null,
+              "events": [],
+              "expected_id": 1,
+              "forward_m": null,
+              "fresh_target_detected": false,
+              "heading_aligned": false,
+              "heading_unknown_after_turn": true,
+              "magnetic": {
+                "reason": "no reliable visual alignment",
+                "status": "not_updated"
+              },
+              "motion_prediction": {
+                "action": "single_micro_left",
+                "adaptive_interval_verified": true,
+                "budget_delta_deg": -20.0,
+                "evidence": "adaptive_micro_prior",
+                "lower_abs_deg": 5.0,
+                "observation_time_unchanged": 582.5099907199999,
+                "physical_upper_bound_verified": false,
+                "predicted_delta_deg": -10,
+                "predicted_error_deg": 9.901858775853725,
+                "predicted_only": true,
+                "rejected": {
+                  "single_micro_right": "wrong_direction"
+                },
+                "sample_count": 0,
+                "status": "selected",
+                "upper_abs_deg": 20.0,
+                "worst_predicted_residual_deg": 14.901858775853725
+              },
+              "observation_windows": 1,
+              "observed_turn_deviation": {
+                "action": "single_micro_left",
+                "learning_used": false,
+                "magnetic_delta_deg": -26.999999999999943
+              },
+              "physical_pose_confirmed": false,
+              "pose_accepted": false,
+              "position_controlled": false,
+              "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+              "post_turn_recheck": {
+                "camera_info": {
+                  "can_reobserve": false,
+                  "detector_corners_available": false,
+                  "exposure_time_verified": false,
+                  "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                  "frame_id": "chest_usb_cam",
+                  "height": 480,
+                  "publisher": "/usb_cam_chest",
+                  "ready": true,
+                  "reason": "actual CameraInfo matches verified source, frame and calibration",
+                  "reprojection_residual_available": false,
+                  "use_raw_chest_distortion": false,
+                  "width": 640
+                },
+                "correction_actions": 0,
+                "correction_executed": false,
+                "events": [],
+                "expected_id": 1,
+                "fresh_target_detected": false,
+                "heading_aligned": false,
+                "magnetic": {
+                  "reason": "passive Tag heading after magnetic data loss",
+                  "status": "not_updated"
+                },
+                "observation_windows": 2,
+                "physical_pose_confirmed": false,
+                "pose_accepted": false,
+                "position_controlled": false,
+                "ready_for_obstacle": false,
+                "reason": "no fresh verified Tag heading",
+                "scan": {
+                  "after_ns": 1794234868941847085,
+                  "camera_healthy": true,
+                  "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+                  "contract_match": true,
+                  "decoded_expected_frames": null,
+                  "expected_id": 1,
+                  "ids": [],
+                  "now_ns": 1794234869632403612,
+                  "observations": [],
+                  "observed_ids": [],
+                  "pose_usable": false,
+                  "position_usable": false,
+                  "samples": 0,
+                  "status": "no_tag"
+                },
+                "scan_attempted": true,
+                "search_actions": 0,
+                "status": "partial",
+                "visual_only": true
+              },
+              "prediction_update": {
+                "observed_error_deg": -7.098141224146218,
+                "predicted_error_deg": 9.901858775853725,
+                "prediction_not_new_sample": true,
+                "source": "fresh_magnetic_relative_to_last_verified_visual"
+              },
+              "ready_for_obstacle": false,
+              "reason": "no fresh verified Tag heading",
+              "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+              "scan": {
+                "after_ns": 1794234868941847085,
+                "camera_healthy": true,
+                "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+                "contract_match": true,
+                "decoded_expected_frames": null,
+                "expected_id": 1,
+                "ids": [],
+                "now_ns": 1794234869632403612,
+                "observations": [],
+                "observed_ids": [],
+                "pose_usable": false,
+                "position_usable": false,
+                "samples": 0,
+                "status": "no_tag"
+              },
+              "scan_attempted": true,
+              "search_actions": 0,
+              "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+              "status": "partial",
+              "tag_observation": {
+                "accepted_expected_frames": 0,
+                "camera_healthy": true,
+                "camera_window_status": {
+                  "ar_after_barrier": true,
+                  "ar_source_matches": true,
+                  "ar_stamp_age_s": 0.220668468,
+                  "image_after_barrier": true,
+                  "image_callback_age_s": 0.09092637100002321,
+                  "image_receipt_age_s": 0.09092637100002321,
+                  "image_stamp_age_s": 0.114188579,
+                  "last_image_result": "accepted",
+                  "parameters_match": true,
+                  "restart_barrier_ns": 0
+                },
+                "contract_match": true,
+                "decoded_expected_frames": 0,
+                "receiver_rejections_total": 0
+              },
+              "x_m": null
+            }
+          ],
+          "decision_fusion": {},
+          "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+          "error_deg": null,
+          "events": [],
+          "expected_id": 1,
+          "forward_m": null,
+          "fresh_target_detected": false,
+          "heading_aligned": false,
+          "heading_unknown_after_turn": true,
+          "magnetic": {
+            "reason": "no reliable visual alignment",
+            "status": "not_updated"
+          },
+          "motion_prediction": {
+            "action": "single_micro_left",
+            "adaptive_interval_verified": true,
+            "budget_delta_deg": -20.0,
+            "evidence": "adaptive_micro_prior",
+            "lower_abs_deg": 5.0,
+            "observation_time_unchanged": 582.5099907199999,
+            "physical_upper_bound_verified": false,
+            "predicted_delta_deg": -10,
+            "predicted_error_deg": 9.901858775853725,
+            "predicted_only": true,
+            "rejected": {
+              "single_micro_right": "wrong_direction"
+            },
+            "sample_count": 0,
+            "status": "selected",
+            "upper_abs_deg": 20.0,
+            "worst_predicted_residual_deg": 14.901858775853725
+          },
+          "observation_windows": 1,
+          "observed_turn_deviation": {
+            "action": "single_micro_left",
+            "learning_used": false,
+            "magnetic_delta_deg": -26.999999999999943
+          },
+          "physical_pose_confirmed": false,
+          "pose_accepted": false,
+          "position_controlled": false,
+          "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+          "post_turn_recheck": {
+            "camera_info": {
+              "can_reobserve": false,
+              "detector_corners_available": false,
+              "exposure_time_verified": false,
+              "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+              "frame_id": "chest_usb_cam",
+              "height": 480,
+              "publisher": "/usb_cam_chest",
+              "ready": true,
+              "reason": "actual CameraInfo matches verified source, frame and calibration",
+              "reprojection_residual_available": false,
+              "use_raw_chest_distortion": false,
+              "width": 640
+            },
+            "correction_actions": 0,
+            "correction_executed": false,
+            "events": [],
+            "expected_id": 1,
+            "fresh_target_detected": false,
+            "heading_aligned": false,
+            "magnetic": {
+              "reason": "passive Tag heading after magnetic data loss",
+              "status": "not_updated"
+            },
+            "observation_windows": 2,
+            "physical_pose_confirmed": false,
+            "pose_accepted": false,
+            "position_controlled": false,
+            "ready_for_obstacle": false,
+            "reason": "no fresh verified Tag heading",
+            "scan": {
+              "after_ns": 1794234868941847085,
+              "camera_healthy": true,
+              "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+              "contract_match": true,
+              "decoded_expected_frames": null,
+              "expected_id": 1,
+              "ids": [],
+              "now_ns": 1794234869632403612,
+              "observations": [],
+              "observed_ids": [],
+              "pose_usable": false,
+              "position_usable": false,
+              "samples": 0,
+              "status": "no_tag"
+            },
+            "scan_attempted": true,
+            "search_actions": 0,
+            "status": "partial",
+            "visual_only": true
+          },
+          "prediction_update": {
+            "observed_error_deg": -7.098141224146218,
+            "predicted_error_deg": 9.901858775853725,
+            "prediction_not_new_sample": true,
+            "source": "fresh_magnetic_relative_to_last_verified_visual"
+          },
+          "ready_for_obstacle": false,
+          "reason": "no fresh verified Tag heading",
+          "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+          "route_pose": {
+            "body_forward_in_tag_forward": null,
+            "body_right_in_tag_right": null,
+            "departure_axis": "forward",
+            "direction": "outbound",
+            "forward_m": null,
+            "forward_status": "unavailable",
+            "pose_template": {
+              "camera": {
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame": "chest_usb_cam",
+                "size_px": [
+                  640,
+                  480
+                ],
+                "topic": "/usb_cam_chest/image_raw"
+              },
+              "diagnostic_only": true,
+              "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+              "load": "single",
+              "reference_tag_id": 1,
+              "tag_center_px": [
+                325,
+                344
+              ],
+              "taught_for_tag": true
+            },
+            "position_usable": false,
+            "reason": "same-load metric checkpoint calibration unavailable",
+            "status": "pose_unavailable",
+            "tag_id": 1,
+            "x_error_m": null,
+            "x_m": null,
+            "yaw_deg": null
+          },
+          "scan": {
+            "after_ns": 1794234868941847085,
+            "camera_healthy": true,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "contract_match": true,
+            "decoded_expected_frames": null,
+            "expected_id": 1,
+            "ids": [],
+            "now_ns": 1794234869632403612,
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "scan_attempted": true,
+          "search_actions": 0,
+          "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+          "status": "partial",
+          "tag_observation": {
+            "accepted_expected_frames": 0,
+            "camera_healthy": true,
+            "camera_window_status": {
+              "ar_after_barrier": true,
+              "ar_source_matches": true,
+              "ar_stamp_age_s": 0.220668468,
+              "image_after_barrier": true,
+              "image_callback_age_s": 0.09092637100002321,
+              "image_receipt_age_s": 0.09092637100002321,
+              "image_stamp_age_s": 0.114188579,
+              "last_image_result": "accepted",
+              "parameters_match": true,
+              "restart_barrier_ns": 0
+            },
+            "contract_match": true,
+            "decoded_expected_frames": 0,
+            "receiver_rejections_total": 0
+          },
+          "visual_micro": true,
+          "x_m": null
+        }
+      },
+      {
+        "entrance_trial": {
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "completed_actions": [
+            "carry_forward"
+          ],
+          "completed_steps": 8,
+          "detected": true,
+          "entry_boundary_observations": [
+            {
+              "after_steps": 8,
+              "distance_m": 0.24294274027408871,
+              "heading_deg": 7.6390275995465515,
+              "lateral_bounds_m": [
+                -0.2385838649671193,
+                -0.22122506943730694
+              ],
+              "previous_remaining_steps": 2,
+              "reason_zh": "已提前读到 Tag 2，横偏较大，先按当前位置核对侧跨起点。",
+              "remaining_steps": 0
+            }
+          ],
+          "entry_fallback": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+          "entry_forward_grouping": [
+            "carry_forward",
+            "carry_forward2"
+          ],
+          "entry_heading_source": "retained_magnetic_reference",
+          "expected_id": 2,
+          "expected_load": "double",
+          "forward_plan": {
+            "count": 10,
+            "reason": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+            "status": "nominal"
+          },
+          "forward_protocol_complete": true,
+          "from_tag": 1,
+          "initial_estimated_steps": 10,
+          "next_stage_started": true,
+          "nominal_target_steps": 10,
+          "observation_windows": 0,
+          "planned_steps": 8,
+          "position_confirmed": false,
+          "reason": "Tag 2 已在动作边界确认，直接复用当前位姿。",
+          "reused_boundary_frames": true,
+          "route_evidence": "estimated_trial",
+          "scan": {
+            "after_ns": 1794234873320623779,
+            "camera_healthy": true,
+            "camera_restart_ns": 0,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "contract_match": true,
+            "expected_id": 2,
+            "ids": [
+              2
+            ],
+            "now_ns": 1794234873966754674,
+            "observations": [
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 569690294,
+                    "secs": 1794234873,
+                    "seq": 4538,
+                    "stamp_ns": 1794234873569690294,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 569690294,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873569690294,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.26222958774012683,
+                  "y": -0.19653473000831898,
+                  "z": -0.07727317533059996
+                },
+                "quaternion_raw": {
+                  "w": 0.7497668967218902,
+                  "x": -0.05715844305254578,
+                  "y": 0.06798380596296796,
+                  "z": -0.6557138972864802
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873569690294,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -82.47940056567585
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 673990739,
+                    "secs": 1794234873,
+                    "seq": 4539,
+                    "stamp_ns": 1794234873673990739,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 673990739,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873673990739,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.2542539282724272,
+                  "y": -0.19326408262299338,
+                  "z": -0.0799683122037187
+                },
+                "quaternion_raw": {
+                  "w": 0.7391402602359022,
+                  "x": -0.051757700213993535,
+                  "y": 0.0825758438669656,
+                  "z": -0.6664638371109267
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873673990739,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -84.36719292979802
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 788170387,
+                    "secs": 1794234873,
+                    "seq": 4540,
+                    "stamp_ns": 1794234873788170387,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 788170387,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873788170387,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.26180602955533633,
+                  "y": -0.20023372613095347,
+                  "z": -0.09316916052075569
+                },
+                "quaternion_raw": {
+                  "w": 0.7523859885819393,
+                  "x": -0.05759501788868836,
+                  "y": 0.0794589055035714,
+                  "z": -0.6513711848371512
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873788170387,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -82.01339504049794
+              }
+            ],
+            "observed_ids": [
+              2
+            ],
+            "pose_usable": false,
+            "position_usable": false,
+            "reason": "relative reference unconfirmed",
+            "samples": 3,
+            "status": "id_seen_pose_untrusted"
+          },
+          "status": "checkpoint_detected",
+          "tag2_seen_earlier_boundary": true,
+          "target_steps": 10
+        }
+      },
+      {
+        "segment_heading_reference": {
+          "claim": "straight-segment drift only; planned turn error and absolute route heading unknown",
+          "correction_actions": 0,
+          "reference": {
+            "absolute_route_heading_known": false,
+            "action_completed_monotonic": 584.387738761,
+            "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+            "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+            "capture_verified": true,
+            "decision_after_monotonic": 592.168237349,
+            "decision_capture_times": [
+              592.218619182,
+              592.320177793,
+              592.4198596819999,
+              592.5196181079999,
+              592.624543775,
+              592.728267052,
+              592.823363497,
+              592.922908312,
+              593.022666793
+            ],
+            "decision_receipt_times": [
+              592.521106386,
+              592.62078283,
+              592.718160016,
+              592.821742867,
+              592.931653182,
+              593.02166696,
+              593.120999904,
+              593.220926386,
+              593.338544663
+            ],
+            "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+            "load": "double",
+            "load_epoch": 9,
+            "norm": 1797.8587466781617,
+            "norm_basis": "calibrated_horizontal",
+            "offset_deg": 95.0,
+            "owner_observation_scope": [
+              "d7a7a53724fb49c4809f704c3ea08620",
+              0
+            ],
+            "planned_turn_error_measured": false,
+            "raw_heading_deg": 265.0,
+            "raw_norm": 2079.0521878971676,
+            "received_monotonic": 593.346439978,
+            "route_heading_deg": 0.0,
+            "source": "relative_stationary_segment_start",
+            "stable_samples": 9,
+            "tag_id": null,
+            "usable_for_heading": true
+          },
+          "status": "relative_reference_established"
+        }
+      },
+      {
+        "stage_timing": {
+          "elapsed_s": 0.036482426000020496,
+          "stage": "heading_reference"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_carry_forward",
+          "completed_monotonic": 596.818784735,
+          "completed_ros_ns": 1794234873170623779,
+          "elapsed_s": 3.42658497900004,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 593.392199756
+        }
+      },
+      {
+        "action": "carry_forward",
+        "physical_success": "unobserved"
+      },
+      {
+        "boundary_visual_observation": {
+          "action": "carry_forward",
+          "after_ns": 1794234873320623779,
+          "boundary_valid": true,
+          "camera_healthy": true,
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "camera_info_ready": true,
+          "camera_restart_ns": 0,
+          "contract_match": true,
+          "correction_actions": 0,
+          "fault_diagnostic": false,
+          "now_ns": 1794234873966754674,
+          "recent_decoded_ids": [
+            2
+          ],
+          "recent_ids_are_diagnostic_only": true,
+          "row_counts": {
+            "buffered_rows": 128,
+            "current_rows": 3,
+            "pre_boundary_rows": 125,
+            "rejected": 0,
+            "stale_rows": 124
+          },
+          "scan": {
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 2,
+            "ids": [
+              2
+            ],
+            "observations": [
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 569690294,
+                    "secs": 1794234873,
+                    "seq": 4538,
+                    "stamp_ns": 1794234873569690294,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 569690294,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873569690294,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.26222958774012683,
+                  "y": -0.19653473000831898,
+                  "z": -0.07727317533059996
+                },
+                "quaternion_raw": {
+                  "w": 0.7497668967218902,
+                  "x": -0.05715844305254578,
+                  "y": 0.06798380596296796,
+                  "z": -0.6557138972864802
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873569690294,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -82.47940056567585
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 673990739,
+                    "secs": 1794234873,
+                    "seq": 4539,
+                    "stamp_ns": 1794234873673990739,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 673990739,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873673990739,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.2542539282724272,
+                  "y": -0.19326408262299338,
+                  "z": -0.0799683122037187
+                },
+                "quaternion_raw": {
+                  "w": 0.7391402602359022,
+                  "x": -0.051757700213993535,
+                  "y": 0.0825758438669656,
+                  "z": -0.6664638371109267
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873673990739,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -84.36719292979802
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 788170387,
+                    "secs": 1794234873,
+                    "seq": 4540,
+                    "stamp_ns": 1794234873788170387,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 788170387,
+                    "secs": 1794234873,
+                    "seq": 0,
+                    "stamp_ns": 1794234873788170387,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.26180602955533633,
+                  "y": -0.20023372613095347,
+                  "z": -0.09316916052075569
+                },
+                "quaternion_raw": {
+                  "w": 0.7523859885819393,
+                  "x": -0.05759501788868836,
+                  "y": 0.0794589055035714,
+                  "z": -0.6513711848371512
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234873788170387,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -82.01339504049794
+              }
+            ],
+            "observed_ids": [
+              2
+            ],
+            "pose_usable": false,
+            "position_usable": false,
+            "reason": "relative reference unconfirmed",
+            "samples": 3,
+            "status": "id_seen_pose_untrusted"
+          },
+          "stance_completed_ns": 1794234873170623779,
+          "target_id": 2,
+          "waited_s": 0.0
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "carry_forward",
+          "elapsed_s": 0.8125293890000194,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "carry_forward",
+          "correction_actions": 0,
+          "entry_followup": {
+            "fresh_tag": 2,
+            "next_action": "carry_forward2",
+            "position_confirmed": false,
+            "visual_heading_deg": 7.6390275995465515
+          },
+          "error_deg": 14.0,
+          "reason_zh": "当前动作结束后已读到有效 Tag 2 位姿，先用视觉更新路线。",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1941.3542924207397,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 81.00000000000006,
+              "raw_heading_deg": 278.99999999999994,
+              "raw_norm": 2242.6132078448127,
+              "received_monotonic": 597.603778439,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "entry_heading_followup"
+        }
+      },
+      {
+        "corridor_trial": {
+          "checkpoint": 2,
+          "detected": false,
+          "entry_pose": {
+            "body_forward_in_tag_forward": null,
+            "body_right_in_tag_right": null,
+            "departure_axis": "forward",
+            "direction": "outbound",
+            "forward_m": null,
+            "forward_status": "unavailable",
+            "pose_template": {
+              "camera": {
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame": "chest_usb_cam",
+                "size_px": [
+                  640,
+                  480
+                ],
+                "topic": "/usb_cam_chest/image_raw"
+              },
+              "diagnostic_only": true,
+              "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+              "load": "single",
+              "reference_tag_id": 1,
+              "tag_center_px": [
+                325,
+                344
+              ],
+              "taught_for_tag": true
+            },
+            "position_usable": false,
+            "reason": "same-load metric checkpoint calibration unavailable",
+            "status": "pose_unavailable",
+            "tag_id": 1,
+            "x_error_m": null,
+            "x_m": null,
+            "yaw_deg": null
+          },
+          "estimated_checkpoint": 2,
+          "expected_id": 5,
+          "expected_load": "double",
+          "legs": [
+            {
+              "completed_actions": [
+                "strafe_right_once"
+              ],
+              "configured_steps": [
+                {
+                  "op": "strafe_right_once",
+                  "repeat": 5
+                }
+              ],
+              "departure_advice": {
+                "reason": "metric departure calibration is for single load",
+                "status": "nominal_unverified"
+              },
+              "departure_heading": {
+                "correction_actions": 0,
+                "status": "prefer_verified_tag2",
+                "visual_error_deg": 7.6390275995465515
+              },
+              "departure_tag_confirmed": true,
+              "detected": false,
+              "entry_completed_actions": [
+                "carry_forward"
+              ],
+              "entry_completed_steps": 8,
+              "entry_forward_plan": {
+                "count": 10,
+                "reason": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+                "status": "nominal"
+              },
+              "entry_planned_steps": 8,
+              "entry_target_steps": 10,
+              "expected_id": 3,
+              "from_tag": 2,
+              "last_confirmed_tag": 2,
+              "next_motion_axis": "lateral",
+              "observation_windows": 0,
+              "previous_tag_pose_raw": {
+                "diagnostic_only": true,
+                "distinct_frames": 3,
+                "frame_id": "/map",
+                "id": 2,
+                "position_raw_m": {
+                  "x": 0.26180602955533633,
+                  "y": -0.19653473000831898,
+                  "z": -0.0799683122037187
+                }
+              },
+              "scan": null,
+              "side_plan": null,
+              "start_pose": {
+                "body_forward_in_tag_forward": null,
+                "body_right_in_tag_right": null,
+                "departure_axis": "lateral",
+                "direction": "outbound",
+                "forward_m": null,
+                "forward_status": "unavailable",
+                "pose_template": {
+                  "camera": {
+                    "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                    "frame": "chest_usb_cam",
+                    "size_px": [
+                      640,
+                      480
+                    ],
+                    "topic": "/usb_cam_chest/image_raw"
+                  },
+                  "diagnostic_only": true,
+                  "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+                  "load": "single",
+                  "reference_tag_id": 1,
+                  "tag_center_px": [
+                    325,
+                    344
+                  ],
+                  "taught_for_tag": false
+                },
+                "position_usable": false,
+                "reason": "same-load metric checkpoint calibration unavailable",
+                "status": "pose_unavailable",
+                "tag_id": 2,
+                "x_error_m": null,
+                "x_m": null,
+                "yaw_deg": null
+              },
+              "tag2_backward_clearance_allowed": false,
+              "tag2_departure_conflict": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。",
+              "tag2_forward_trim": {
+                "approach_distance_m": 0.24294274027408871,
+                "completed_steps": 0,
+                "confirmed_far": false,
+                "confirmed_near": false,
+                "distance_bounds_m": [
+                  0.24270049550237074,
+                  0.2430696521932047
+                ],
+                "distance_m": 0.24294274027408871,
+                "forward_would_cross_minimum": true,
+                "heading_deg": 7.6390275995465515,
+                "in_departure_window": true,
+                "last_approach_reason": "Tag 2 measured lateral position is outside the corridor departure range",
+                "lateral_bounds_m": [
+                  -0.2385838649671193,
+                  -0.22122506943730694
+                ],
+                "lateral_clearance_blocked": true,
+                "latest_stamp_ns": 1794234873788170387,
+                "max_abs_lateral_m": 0.2385838649671193,
+                "max_abs_yaw_deg": 8.135173104035829,
+                "max_heading_deviation_deg": 1.9082741809588128,
+                "planned_steps": 0,
+                "projection_bounds": [
+                  0.9710122315071906,
+                  0.9766726364564088
+                ],
+                "ready_to_strafe": false,
+                "reason": "no Tag 2 forward count predicts a landing within the strafe window",
+                "source": "tag2_forward_trial",
+                "status": "nominal",
+                "tag_id": 2
+              },
+              "tag2_lateral_recovery": {
+                "after_lateral_bounds_m": [
+                  -0.1663002450762357,
+                  -0.1656593268231792
+                ],
+                "before_lateral_bounds_m": [
+                  -0.2385838649671193,
+                  -0.22122506943730694
+                ],
+                "confirmed": false,
+                "nominal_strides_used": 1,
+                "observations": [
+                  {
+                    "lateral_bounds_m": [
+                      -0.1663002450762357,
+                      -0.1656593268231792
+                    ],
+                    "latest_stamp_ns": 1794234875936681015
+                  }
+                ],
+                "operation": "strafe_right_once"
+              },
+              "tag2_side_hint": {
+                "camera_fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "camera_restart_ns": 0,
+                "distance_m": 0.24294274027408871,
+                "heading_deg": 7.6390275995465515,
+                "lateral_bounds_m": [
+                  -0.2385838649671193,
+                  -0.22122506943730694
+                ],
+                "latest_stamp_ns": 1794234873788170387,
+                "tag_id": 2
+              }
+            }
+          ],
+          "missing_checkpoints": [],
+          "physical_release_confirmed": false,
+          "position_confirmed": false,
+          "reason": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。",
+          "release_protocol_completed": false,
+          "route_evidence": "estimated_trial",
+          "status": "departure_unsafe"
+        }
+      },
+      {
+        "stage_timing": {
+          "action": "double_strafe_right_once",
+          "completed_monotonic": 598.979739179,
+          "completed_ros_ns": 1794234875331544876,
+          "elapsed_s": 1.2476291479999873,
+          "physical_success": "unobserved",
+          "protocol_completed": true,
+          "stage": "protocol_action",
+          "started_monotonic": 597.732110031
+        }
+      },
+      {
+        "action": "strafe_right_once",
+        "physical_success": "unobserved"
+      },
+      {
+        "stage_timing": {
+          "action": "corridor_side_boundary",
+          "elapsed_s": 0.7471799249999549,
+          "stage": "post_action_heading"
+        }
+      },
+      {
+        "post_action_heading": {
+          "action": "corridor_side_boundary",
+          "correction_actions": 0,
+          "error_deg": 18.0,
+          "reason": "execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable",
+          "sample": {
+            "reference": {
+              "calibration_id": "91d9254924d1c94d1c6650f6acacec9b03e91b31aaf53b02f16ead495935c9b9",
+              "capture_session": "209c87ef8d8e4f3db7dea17da9f96538",
+              "capture_verified": true,
+              "freshness": "DRDY-verified atomic acquisition; conservative software time lower bound, not a hardware timestamp",
+              "load": "double",
+              "load_epoch": 9,
+              "norm": 1951.5402973788446,
+              "norm_basis": "calibrated_horizontal",
+              "offset_deg": 77.0,
+              "raw_heading_deg": 283.0,
+              "raw_norm": 2251.975577132221,
+              "received_monotonic": 599.722168863,
+              "route_heading_deg": 0.0,
+              "source": "sampling_probe",
+              "tag_id": null,
+              "usable_for_heading": true
+            },
+            "status": "updated"
+          },
+          "status": "monitor_only"
+        }
+      },
+      {
+        "boundary_visual_observation": {
+          "action": "corridor_checkpoint",
+          "after_ns": 1794234875481544876,
+          "boundary_valid": true,
+          "camera_healthy": true,
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "camera_info_ready": true,
+          "camera_restart_ns": 0,
+          "contract_match": true,
+          "correction_actions": 0,
+          "fault_diagnostic": false,
+          "now_ns": 1794234876087238311,
+          "recent_decoded_ids": [
+            2
+          ],
+          "recent_ids_are_diagnostic_only": true,
+          "row_counts": {
+            "buffered_rows": 128,
+            "current_rows": 4,
+            "pre_boundary_rows": 124,
+            "rejected": 0,
+            "stale_rows": 123
+          },
+          "scan": {
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "expected_id": 2,
+            "ids": [
+              2
+            ],
+            "observations": [
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 597328052,
+                    "secs": 1794234875,
+                    "seq": 4554,
+                    "stamp_ns": 1794234875597328052,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 597328052,
+                    "secs": 1794234875,
+                    "seq": 0,
+                    "stamp_ns": 1794234875597328052,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.29210699187205813,
+                  "y": -0.12583070871408375,
+                  "z": -0.07821855965827693
+                },
+                "quaternion_raw": {
+                  "w": 0.7539750360002826,
+                  "x": -0.050527675982335395,
+                  "y": 0.04495299873487369,
+                  "z": -0.6534124478099105
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234875597328052,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -81.8327579889821
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 709201423,
+                    "secs": 1794234875,
+                    "seq": 4555,
+                    "stamp_ns": 1794234875709201423,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 709201423,
+                    "secs": 1794234875,
+                    "seq": 0,
+                    "stamp_ns": 1794234875709201423,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.29354087811453206,
+                  "y": -0.12599920735975698,
+                  "z": -0.07614063255713988
+                },
+                "quaternion_raw": {
+                  "w": 0.753611120061231,
+                  "x": -0.052860818979421645,
+                  "y": 0.04072745629155289,
+                  "z": -0.653924527633657
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234875709201423,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -81.86811135460528
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 826981997,
+                    "secs": 1794234875,
+                    "seq": 4556,
+                    "stamp_ns": 1794234875826981997,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 826981997,
+                    "secs": 1794234875,
+                    "seq": 0,
+                    "stamp_ns": 1794234875826981997,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.2972681892429017,
+                  "y": -0.12765949073793786,
+                  "z": -0.07588510399825998
+                },
+                "quaternion_raw": {
+                  "w": 0.7524131901811443,
+                  "x": -0.04856048955103511,
+                  "y": 0.032016429912078474,
+                  "z": -0.6561182959738904
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234875826981997,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -82.12663880102822
+              },
+              {
+                "confidence_raw": 0,
+                "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                "frame_id": "/map",
+                "headers": {
+                  "array": {
+                    "frame_id": "/map",
+                    "nsecs": 936681015,
+                    "secs": 1794234875,
+                    "seq": 4557,
+                    "stamp_ns": 1794234875936681015,
+                    "stamp_valid": true
+                  },
+                  "marker": {
+                    "frame_id": "/map",
+                    "nsecs": 936681015,
+                    "secs": 1794234875,
+                    "seq": 0,
+                    "stamp_ns": 1794234875936681015,
+                    "stamp_valid": true
+                  },
+                  "pose": {
+                    "frame_id": "",
+                    "nsecs": 0,
+                    "secs": 0,
+                    "seq": 0,
+                    "stamp_ns": 0,
+                    "stamp_valid": true
+                  }
+                },
+                "headers_disagree": false,
+                "id": 2,
+                "pose_for_control_verified": false,
+                "position_raw_m": {
+                  "x": 0.2938105385172004,
+                  "y": -0.12610706475686764,
+                  "z": -0.07415862963181491
+                },
+                "quaternion_raw": {
+                  "w": 0.753966620042704,
+                  "x": -0.04625921799428507,
+                  "y": 0.03983966462159889,
+                  "z": -0.6540697376692922
+                },
+                "source_publisher": "/chest/ar_track_alvar",
+                "source_seq": 0,
+                "source_topic": "/chest/ar_pose_marker",
+                "stamp_ns": 1794234875936681015,
+                "stamp_source": "marker.header",
+                "timestamp_capture_semantics_field_verified": false,
+                "yaw_raw_deg": -81.88206237647384
+              }
+            ],
+            "observed_ids": [
+              2
+            ],
+            "pose_usable": false,
+            "position_usable": false,
+            "reason": "relative reference unconfirmed",
+            "samples": 4,
+            "status": "id_seen_pose_untrusted"
+          },
+          "stance_completed_ns": 1794234875331544876,
+          "target_id": 2,
+          "waited_s": 0.0
+        }
+      }
+    ],
+    "exit_code": 1,
+    "expected_blocks_delivered": 0,
+    "expected_load": "double",
+    "next_segment": {
+      "camera_info": {
+        "can_reobserve": false,
+        "detector_corners_available": false,
+        "exposure_time_verified": false,
+        "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+        "frame_id": "chest_usb_cam",
+        "height": 480,
+        "publisher": "/usb_cam_chest",
+        "ready": true,
+        "reason": "actual CameraInfo matches verified source, frame and calibration",
+        "reprojection_residual_available": false,
+        "use_raw_chest_distortion": false,
+        "width": 640
+      },
+      "completed_actions": [
+        "carry_forward"
+      ],
+      "completed_steps": 8,
+      "detected": true,
+      "entry_boundary_observations": [
+        {
+          "after_steps": 8,
+          "distance_m": 0.24294274027408871,
+          "heading_deg": 7.6390275995465515,
+          "lateral_bounds_m": [
+            -0.2385838649671193,
+            -0.22122506943730694
+          ],
+          "previous_remaining_steps": 2,
+          "reason_zh": "已提前读到 Tag 2，横偏较大，先按当前位置核对侧跨起点。",
+          "remaining_steps": 0
+        }
+      ],
+      "entry_fallback": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+      "entry_forward_grouping": [
+        "carry_forward",
+        "carry_forward2"
+      ],
+      "entry_heading_source": "retained_magnetic_reference",
+      "expected_id": 2,
+      "expected_load": "double",
+      "forward_plan": {
+        "count": 10,
+        "reason": "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+        "status": "nominal"
+      },
+      "forward_protocol_complete": true,
+      "from_tag": 1,
+      "initial_estimated_steps": 10,
+      "next_stage_started": true,
+      "nominal_target_steps": 10,
+      "observation_windows": 0,
+      "planned_steps": 8,
+      "position_confirmed": false,
+      "reason": "Tag 2 已在动作边界确认，直接复用当前位姿。",
+      "reused_boundary_frames": true,
+      "route_evidence": "estimated_trial",
+      "scan": {
+        "after_ns": 1794234873320623779,
+        "camera_healthy": true,
+        "camera_restart_ns": 0,
+        "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+        "contract_match": true,
+        "expected_id": 2,
+        "ids": [
+          2
+        ],
+        "now_ns": 1794234873966754674,
+        "observations": [
+          {
+            "confidence_raw": 0,
+            "confidence_semantics": "publisher specific/unknown; not used as a probability",
+            "frame_id": "/map",
+            "headers": {
+              "array": {
+                "frame_id": "/map",
+                "nsecs": 569690294,
+                "secs": 1794234873,
+                "seq": 4538,
+                "stamp_ns": 1794234873569690294,
+                "stamp_valid": true
+              },
+              "marker": {
+                "frame_id": "/map",
+                "nsecs": 569690294,
+                "secs": 1794234873,
+                "seq": 0,
+                "stamp_ns": 1794234873569690294,
+                "stamp_valid": true
+              },
+              "pose": {
+                "frame_id": "",
+                "nsecs": 0,
+                "secs": 0,
+                "seq": 0,
+                "stamp_ns": 0,
+                "stamp_valid": true
+              }
+            },
+            "headers_disagree": false,
+            "id": 2,
+            "pose_for_control_verified": false,
+            "position_raw_m": {
+              "x": 0.26222958774012683,
+              "y": -0.19653473000831898,
+              "z": -0.07727317533059996
+            },
+            "quaternion_raw": {
+              "w": 0.7497668967218902,
+              "x": -0.05715844305254578,
+              "y": 0.06798380596296796,
+              "z": -0.6557138972864802
+            },
+            "source_publisher": "/chest/ar_track_alvar",
+            "source_seq": 0,
+            "source_topic": "/chest/ar_pose_marker",
+            "stamp_ns": 1794234873569690294,
+            "stamp_source": "marker.header",
+            "timestamp_capture_semantics_field_verified": false,
+            "yaw_raw_deg": -82.47940056567585
+          },
+          {
+            "confidence_raw": 0,
+            "confidence_semantics": "publisher specific/unknown; not used as a probability",
+            "frame_id": "/map",
+            "headers": {
+              "array": {
+                "frame_id": "/map",
+                "nsecs": 673990739,
+                "secs": 1794234873,
+                "seq": 4539,
+                "stamp_ns": 1794234873673990739,
+                "stamp_valid": true
+              },
+              "marker": {
+                "frame_id": "/map",
+                "nsecs": 673990739,
+                "secs": 1794234873,
+                "seq": 0,
+                "stamp_ns": 1794234873673990739,
+                "stamp_valid": true
+              },
+              "pose": {
+                "frame_id": "",
+                "nsecs": 0,
+                "secs": 0,
+                "seq": 0,
+                "stamp_ns": 0,
+                "stamp_valid": true
+              }
+            },
+            "headers_disagree": false,
+            "id": 2,
+            "pose_for_control_verified": false,
+            "position_raw_m": {
+              "x": 0.2542539282724272,
+              "y": -0.19326408262299338,
+              "z": -0.0799683122037187
+            },
+            "quaternion_raw": {
+              "w": 0.7391402602359022,
+              "x": -0.051757700213993535,
+              "y": 0.0825758438669656,
+              "z": -0.6664638371109267
+            },
+            "source_publisher": "/chest/ar_track_alvar",
+            "source_seq": 0,
+            "source_topic": "/chest/ar_pose_marker",
+            "stamp_ns": 1794234873673990739,
+            "stamp_source": "marker.header",
+            "timestamp_capture_semantics_field_verified": false,
+            "yaw_raw_deg": -84.36719292979802
+          },
+          {
+            "confidence_raw": 0,
+            "confidence_semantics": "publisher specific/unknown; not used as a probability",
+            "frame_id": "/map",
+            "headers": {
+              "array": {
+                "frame_id": "/map",
+                "nsecs": 788170387,
+                "secs": 1794234873,
+                "seq": 4540,
+                "stamp_ns": 1794234873788170387,
+                "stamp_valid": true
+              },
+              "marker": {
+                "frame_id": "/map",
+                "nsecs": 788170387,
+                "secs": 1794234873,
+                "seq": 0,
+                "stamp_ns": 1794234873788170387,
+                "stamp_valid": true
+              },
+              "pose": {
+                "frame_id": "",
+                "nsecs": 0,
+                "secs": 0,
+                "seq": 0,
+                "stamp_ns": 0,
+                "stamp_valid": true
+              }
+            },
+            "headers_disagree": false,
+            "id": 2,
+            "pose_for_control_verified": false,
+            "position_raw_m": {
+              "x": 0.26180602955533633,
+              "y": -0.20023372613095347,
+              "z": -0.09316916052075569
+            },
+            "quaternion_raw": {
+              "w": 0.7523859885819393,
+              "x": -0.05759501788868836,
+              "y": 0.0794589055035714,
+              "z": -0.6513711848371512
+            },
+            "source_publisher": "/chest/ar_track_alvar",
+            "source_seq": 0,
+            "source_topic": "/chest/ar_pose_marker",
+            "stamp_ns": 1794234873788170387,
+            "stamp_source": "marker.header",
+            "timestamp_capture_semantics_field_verified": false,
+            "yaw_raw_deg": -82.01339504049794
+          }
+        ],
+        "observed_ids": [
+          2
+        ],
+        "pose_usable": false,
+        "position_usable": false,
+        "reason": "relative reference unconfirmed",
+        "samples": 3,
+        "status": "id_seen_pose_untrusted"
+      },
+      "status": "checkpoint_detected",
+      "tag2_seen_earlier_boundary": true,
+      "target_steps": 10
+    },
+    "next_stage_started": true,
+    "ok": false,
+    "outbound_only": true,
+    "physical_grip_confirmed": false,
+    "physical_load_sensor_confirmation": false,
+    "physical_release_confirmed": false,
+    "pickup": {
+      "adjustments": 0,
+      "expected_load": "double",
+      "grip_count": 2,
+      "observed_count": null,
+      "physical_grip_confirmed": false,
+      "planned_count": 2,
+      "reason_zh": "人工摆放区未确认方块数量，已执行默认双抱。",
+      "stacked_triple": false,
+      "staged_default_pair": true,
+      "status": "double_pickup_protocol_completed"
+    },
+    "pickup_exit": {
+      "completed_actions": [
+        "cmd1_carry_backward8",
+        "cmd0_strafe_left4",
+        "cmd0_strafe_left4",
+        "cmd0_strafe_left3",
+        "single_small_strafe_left"
+      ],
+      "lateral_heading_checks": [
+        {
+          "action": "cmd0_strafe_left4",
+          "compensation_status": "within_deadband",
+          "correction_actions": 1,
+          "drift_deg": -8.0,
+          "error_after_strafe_deg": -9.0,
+          "error_before_deg": -1.0,
+          "heading_actions": [
+            "single_micro_right"
+          ],
+          "heading_check_pending": false,
+          "heading_feedback": "turn_completed",
+          "heading_status": "corrected_once",
+          "large_drift": false,
+          "residual_deg": -1.0
+        },
+        {
+          "action": "cmd0_strafe_left4",
+          "compensation_status": "within_deadband",
+          "correction_actions": 0,
+          "drift_deg": -3.0,
+          "error_after_strafe_deg": -4.0,
+          "error_before_deg": -1.0,
+          "heading_actions": [],
+          "heading_check_pending": false,
+          "heading_feedback": "measured_only",
+          "large_drift": false,
+          "residual_deg": -4.0
+        },
+        {
+          "action": "cmd0_strafe_left3",
+          "compensation_status": "within_deadband",
+          "correction_actions": 1,
+          "drift_deg": -5.0,
+          "error_after_strafe_deg": -9.0,
+          "error_before_deg": -4.0,
+          "heading_actions": [
+            "single_micro_right"
+          ],
+          "heading_check_pending": false,
+          "heading_feedback": "turn_completed",
+          "heading_status": "corrected_once",
+          "large_drift": false,
+          "residual_deg": -1.0
+        },
+        {
+          "action": "single_small_strafe_left",
+          "compensation_status": "within_deadband",
+          "correction_actions": 0,
+          "drift_deg": 3.0,
+          "error_after_strafe_deg": 2.0,
+          "error_before_deg": -1.0,
+          "heading_actions": [],
+          "heading_check_pending": false,
+          "heading_feedback": "measured_only",
+          "large_drift": false,
+          "residual_deg": 2.0
+        }
+      ],
+      "retreat": {
+        "completed_actions": [
+          "cmd1_carry_backward8"
+        ],
+        "continuous": true,
+        "correction_actions": 0,
+        "groups": [
+          8
+        ],
+        "heading_actions": [],
+        "heading_before_correction_deg": -1.0,
+        "heading_source": "pickup_approach",
+        "heading_status": "monitor_only",
+        "planned_steps": 8,
+        "residual_deg": -1.0
+      }
+    },
+    "reason": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。",
+    "release_protocol_completed": false,
+    "return_started": false,
+    "scan_result": {
+      "ids": [],
+      "minimum_report_frames": 3,
+      "navigation_checkpoint": {
+        "after_error_deg": -7.098141224146218,
+        "before_error_deg": 19.901858775853725,
+        "budget": {
+          "history": [
+            {
+              "attempt_reserved_before_dispatch": true,
+              "conservative_accounting_deg": 20.0,
+              "evidence": "source_nominal",
+              "feedback_only_response": true,
+              "observed_response_bound_deg": 8.0,
+              "op": "single_micro_right",
+              "signed_nominal_delta_deg": 5,
+              "source": "magnetic"
+            },
+            {
+              "attempt_reserved_before_dispatch": true,
+              "conservative_accounting_deg": 12.7,
+              "evidence": "source_nominal",
+              "feedback_only_response": true,
+              "observed_response_bound_deg": 8.0,
+              "op": "single_micro_right",
+              "signed_nominal_delta_deg": 5,
+              "source": "magnetic"
+            },
+            {
+              "attempt_reserved_before_dispatch": true,
+              "conservative_accounting_deg": 26.999999999999943,
+              "evidence": "source_nominal",
+              "feedback_only_response": true,
+              "observed_response_bound_deg": 26.999999999999943,
+              "op": "single_micro_left",
+              "signed_nominal_delta_deg": -5,
+              "source": "visual"
+            }
+          ],
+          "locked": false,
+          "max_actions": 16,
+          "max_nominal_degrees": 80,
+          "max_response_deg": 20.0,
+          "measured_degrees": null,
+          "reason": null,
+          "total_angle_limit_enabled": false,
+          "used_actions": 3,
+          "used_conservative_degrees": 59.699999999999946,
+          "used_nominal_degrees": 15.0
+        },
+        "camera_info": {
+          "can_reobserve": false,
+          "detector_corners_available": false,
+          "exposure_time_verified": false,
+          "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+          "frame_id": "chest_usb_cam",
+          "height": 480,
+          "publisher": "/usb_cam_chest",
+          "ready": true,
+          "reason": "actual CameraInfo matches verified source, frame and calibration",
+          "reprojection_residual_available": false,
+          "use_raw_chest_distortion": false,
+          "width": 640
+        },
+        "correction_actions": 1,
+        "correction_executed": true,
+        "correction_steps": [
+          {
+            "after_error_deg": -7.098141224146218,
+            "before_error_deg": 19.901858775853725,
+            "budget": {
+              "history": [
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 20.0,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 8.0,
+                  "op": "single_micro_right",
+                  "signed_nominal_delta_deg": 5,
+                  "source": "magnetic"
+                },
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 12.7,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 8.0,
+                  "op": "single_micro_right",
+                  "signed_nominal_delta_deg": 5,
+                  "source": "magnetic"
+                },
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 26.999999999999943,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 26.999999999999943,
+                  "op": "single_micro_left",
+                  "signed_nominal_delta_deg": -5,
+                  "source": "visual"
+                }
+              ],
+              "locked": false,
+              "max_actions": 16,
+              "max_nominal_degrees": 80,
+              "max_response_deg": 20.0,
+              "measured_degrees": null,
+              "reason": null,
+              "total_angle_limit_enabled": false,
+              "used_actions": 3,
+              "used_conservative_degrees": 59.699999999999946,
+              "used_nominal_degrees": 15.0
+            },
+            "camera_info": {
+              "can_reobserve": false,
+              "detector_corners_available": false,
+              "exposure_time_verified": false,
+              "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+              "frame_id": "chest_usb_cam",
+              "height": 480,
+              "publisher": "/usb_cam_chest",
+              "ready": true,
+              "reason": "actual CameraInfo matches verified source, frame and calibration",
+              "reprojection_residual_available": false,
+              "use_raw_chest_distortion": false,
+              "width": 640
+            },
+            "correction_actions": 1,
+            "correction_executed": true,
+            "decision_fusion": {},
+            "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+            "error_deg": null,
+            "events": [],
+            "expected_id": 1,
+            "forward_m": null,
+            "fresh_target_detected": true,
+            "heading_aligned": false,
+            "heading_unknown_after_turn": true,
+            "magnetic": {
+              "reason": "no reliable visual alignment",
+              "status": "not_updated"
+            },
+            "motion_prediction": {
+              "action": "single_micro_left",
+              "adaptive_interval_verified": true,
+              "budget_delta_deg": -20.0,
+              "evidence": "adaptive_micro_prior",
+              "lower_abs_deg": 5.0,
+              "observation_time_unchanged": 582.5099907199999,
+              "physical_upper_bound_verified": false,
+              "predicted_delta_deg": -10,
+              "predicted_error_deg": 9.901858775853725,
+              "predicted_only": true,
+              "rejected": {
+                "single_micro_right": "wrong_direction"
+              },
+              "sample_count": 0,
+              "status": "selected",
+              "upper_abs_deg": 20.0,
+              "worst_predicted_residual_deg": 14.901858775853725
+            },
+            "observation_windows": 1,
+            "observed_turn_deviation": {
+              "action": "single_micro_left",
+              "learning_used": false,
+              "magnetic_delta_deg": -26.999999999999943
+            },
+            "physical_pose_confirmed": false,
+            "pose_accepted": false,
+            "position_controlled": false,
+            "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+            "prediction_update": {
+              "observed_error_deg": -7.098141224146218,
+              "predicted_error_deg": 9.901858775853725,
+              "prediction_not_new_sample": true,
+              "source": "fresh_magnetic_relative_to_last_verified_visual"
+            },
+            "ready_for_obstacle": false,
+            "reason": "ordinary target loss/untrusted pose after completed micro; fresh magnetic feedback verified; continue original route without visual reanchor",
+            "scan": {
+              "after_ns": 1794234860739660263,
+              "camera_healthy": true,
+              "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+              "contract_match": true,
+              "expected_id": 1,
+              "ids": [],
+              "now_ns": 1794234861675476312,
+              "observations": [
+                {
+                  "confidence_raw": 0,
+                  "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                  "frame_id": "/map",
+                  "headers": {
+                    "array": {
+                      "frame_id": "/map",
+                      "nsecs": 13938154,
+                      "secs": 1794234861,
+                      "seq": 4438,
+                      "stamp_ns": 1794234861013938154,
+                      "stamp_valid": true
+                    },
+                    "marker": {
+                      "frame_id": "/map",
+                      "nsecs": 13938154,
+                      "secs": 1794234861,
+                      "seq": 0,
+                      "stamp_ns": 1794234861013938154,
+                      "stamp_valid": true
+                    },
+                    "pose": {
+                      "frame_id": "",
+                      "nsecs": 0,
+                      "secs": 0,
+                      "seq": 0,
+                      "stamp_ns": 0,
+                      "stamp_valid": true
+                    }
+                  },
+                  "headers_disagree": false,
+                  "id": 1,
+                  "pose_for_control_verified": false,
+                  "position_raw_m": {
+                    "x": 0.06756368198544083,
+                    "y": -0.34004447939920635,
+                    "z": -0.18317604463550213
+                  },
+                  "quaternion_raw": {
+                    "w": 0.7192969601142698,
+                    "x": 0.09639652067120366,
+                    "y": -0.2611432682359216,
+                    "z": -0.6364933522260214
+                  },
+                  "source_publisher": "/chest/ar_track_alvar",
+                  "source_seq": 0,
+                  "source_topic": "/chest/ar_pose_marker",
+                  "stamp_ns": 1794234861013938154,
+                  "stamp_source": "marker.header",
+                  "timestamp_capture_semantics_field_verified": false,
+                  "yaw_raw_deg": -86.83826211668831
+                },
+                {
+                  "confidence_raw": 0,
+                  "confidence_semantics": "publisher specific/unknown; not used as a probability",
+                  "frame_id": "/map",
+                  "headers": {
+                    "array": {
+                      "frame_id": "/map",
+                      "nsecs": 572033690,
+                      "secs": 1794234861,
+                      "seq": 4442,
+                      "stamp_ns": 1794234861572033690,
+                      "stamp_valid": true
+                    },
+                    "marker": {
+                      "frame_id": "/map",
+                      "nsecs": 572033690,
+                      "secs": 1794234861,
+                      "seq": 0,
+                      "stamp_ns": 1794234861572033690,
+                      "stamp_valid": true
+                    },
+                    "pose": {
+                      "frame_id": "",
+                      "nsecs": 0,
+                      "secs": 0,
+                      "seq": 0,
+                      "stamp_ns": 0,
+                      "stamp_valid": true
+                    }
+                  },
+                  "headers_disagree": false,
+                  "id": 1,
+                  "pose_for_control_verified": false,
+                  "position_raw_m": {
+                    "x": 0.06340693417277338,
+                    "y": -0.3388037060116228,
+                    "z": -0.18659751604728897
+                  },
+                  "quaternion_raw": {
+                    "w": 0.7180151717856045,
+                    "x": 0.06982137097526997,
+                    "y": -0.26714065352690697,
+                    "z": -0.6389170998447604
+                  },
+                  "source_publisher": "/chest/ar_track_alvar",
+                  "source_seq": 0,
+                  "source_topic": "/chest/ar_pose_marker",
+                  "stamp_ns": 1794234861572033690,
+                  "stamp_source": "marker.header",
+                  "timestamp_capture_semantics_field_verified": false,
+                  "yaw_raw_deg": -87.5506850900131
+                }
+              ],
+              "observed_ids": [
+                1
+              ],
+              "pose_usable": false,
+              "position_usable": false,
+              "samples": 2,
+              "status": "no_tag"
+            },
+            "scan_attempted": true,
+            "search_actions": 0,
+            "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+            "status": "partial",
+            "tag_observation": {
+              "accepted_expected_frames": 3,
+              "camera_healthy": true,
+              "camera_window_status": {
+                "ar_after_barrier": true,
+                "ar_source_matches": true,
+                "ar_stamp_age_s": 0.181334735,
+                "image_after_barrier": true,
+                "image_callback_age_s": 0.023705018999976346,
+                "image_receipt_age_s": 0.023705018999976346,
+                "image_stamp_age_s": 0.070361031,
+                "last_image_result": "accepted",
+                "parameters_match": true,
+                "restart_barrier_ns": 0
+              },
+              "contract_match": true,
+              "decoded_expected_frames": 3,
+              "receiver_rejections_total": 0,
+              "same_station_window_allowed": true
+            },
+            "x_m": null
+          },
+          {
+            "after_error_deg": -7.098141224146218,
+            "before_error_deg": 19.901858775853725,
+            "budget": {
+              "history": [
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 20.0,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 8.0,
+                  "op": "single_micro_right",
+                  "signed_nominal_delta_deg": 5,
+                  "source": "magnetic"
+                },
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 12.7,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 8.0,
+                  "op": "single_micro_right",
+                  "signed_nominal_delta_deg": 5,
+                  "source": "magnetic"
+                },
+                {
+                  "attempt_reserved_before_dispatch": true,
+                  "conservative_accounting_deg": 26.999999999999943,
+                  "evidence": "source_nominal",
+                  "feedback_only_response": true,
+                  "observed_response_bound_deg": 26.999999999999943,
+                  "op": "single_micro_left",
+                  "signed_nominal_delta_deg": -5,
+                  "source": "visual"
+                }
+              ],
+              "locked": false,
+              "max_actions": 16,
+              "max_nominal_degrees": 80,
+              "max_response_deg": 20.0,
+              "measured_degrees": null,
+              "reason": null,
+              "total_angle_limit_enabled": false,
+              "used_actions": 3,
+              "used_conservative_degrees": 59.699999999999946,
+              "used_nominal_degrees": 15.0
+            },
+            "camera_info": {
+              "can_reobserve": false,
+              "detector_corners_available": false,
+              "exposure_time_verified": false,
+              "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+              "frame_id": "chest_usb_cam",
+              "height": 480,
+              "publisher": "/usb_cam_chest",
+              "ready": true,
+              "reason": "actual CameraInfo matches verified source, frame and calibration",
+              "reprojection_residual_available": false,
+              "use_raw_chest_distortion": false,
+              "width": 640
+            },
+            "correction_actions": 0,
+            "correction_executed": false,
+            "decision_fusion": {},
+            "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+            "error_deg": null,
+            "events": [],
+            "expected_id": 1,
+            "forward_m": null,
+            "fresh_target_detected": false,
+            "heading_aligned": false,
+            "heading_unknown_after_turn": true,
+            "magnetic": {
+              "reason": "no reliable visual alignment",
+              "status": "not_updated"
+            },
+            "motion_prediction": {
+              "action": "single_micro_left",
+              "adaptive_interval_verified": true,
+              "budget_delta_deg": -20.0,
+              "evidence": "adaptive_micro_prior",
+              "lower_abs_deg": 5.0,
+              "observation_time_unchanged": 582.5099907199999,
+              "physical_upper_bound_verified": false,
+              "predicted_delta_deg": -10,
+              "predicted_error_deg": 9.901858775853725,
+              "predicted_only": true,
+              "rejected": {
+                "single_micro_right": "wrong_direction"
+              },
+              "sample_count": 0,
+              "status": "selected",
+              "upper_abs_deg": 20.0,
+              "worst_predicted_residual_deg": 14.901858775853725
+            },
+            "observation_windows": 1,
+            "observed_turn_deviation": {
+              "action": "single_micro_left",
+              "learning_used": false,
+              "magnetic_delta_deg": -26.999999999999943
+            },
+            "physical_pose_confirmed": false,
+            "pose_accepted": false,
+            "position_controlled": false,
+            "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+            "post_turn_recheck": {
+              "camera_info": {
+                "can_reobserve": false,
+                "detector_corners_available": false,
+                "exposure_time_verified": false,
+                "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+                "frame_id": "chest_usb_cam",
+                "height": 480,
+                "publisher": "/usb_cam_chest",
+                "ready": true,
+                "reason": "actual CameraInfo matches verified source, frame and calibration",
+                "reprojection_residual_available": false,
+                "use_raw_chest_distortion": false,
+                "width": 640
+              },
+              "correction_actions": 0,
+              "correction_executed": false,
+              "events": [],
+              "expected_id": 1,
+              "fresh_target_detected": false,
+              "heading_aligned": false,
+              "magnetic": {
+                "reason": "passive Tag heading after magnetic data loss",
+                "status": "not_updated"
+              },
+              "observation_windows": 2,
+              "physical_pose_confirmed": false,
+              "pose_accepted": false,
+              "position_controlled": false,
+              "ready_for_obstacle": false,
+              "reason": "no fresh verified Tag heading",
+              "scan": {
+                "after_ns": 1794234868941847085,
+                "camera_healthy": true,
+                "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+                "contract_match": true,
+                "decoded_expected_frames": null,
+                "expected_id": 1,
+                "ids": [],
+                "now_ns": 1794234869632403612,
+                "observations": [],
+                "observed_ids": [],
+                "pose_usable": false,
+                "position_usable": false,
+                "samples": 0,
+                "status": "no_tag"
+              },
+              "scan_attempted": true,
+              "search_actions": 0,
+              "status": "partial",
+              "visual_only": true
+            },
+            "prediction_update": {
+              "observed_error_deg": -7.098141224146218,
+              "predicted_error_deg": 9.901858775853725,
+              "prediction_not_new_sample": true,
+              "source": "fresh_magnetic_relative_to_last_verified_visual"
+            },
+            "ready_for_obstacle": false,
+            "reason": "no fresh verified Tag heading",
+            "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+            "scan": {
+              "after_ns": 1794234868941847085,
+              "camera_healthy": true,
+              "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+              "contract_match": true,
+              "decoded_expected_frames": null,
+              "expected_id": 1,
+              "ids": [],
+              "now_ns": 1794234869632403612,
+              "observations": [],
+              "observed_ids": [],
+              "pose_usable": false,
+              "position_usable": false,
+              "samples": 0,
+              "status": "no_tag"
+            },
+            "scan_attempted": true,
+            "search_actions": 0,
+            "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+            "status": "partial",
+            "tag_observation": {
+              "accepted_expected_frames": 0,
+              "camera_healthy": true,
+              "camera_window_status": {
+                "ar_after_barrier": true,
+                "ar_source_matches": true,
+                "ar_stamp_age_s": 0.220668468,
+                "image_after_barrier": true,
+                "image_callback_age_s": 0.09092637100002321,
+                "image_receipt_age_s": 0.09092637100002321,
+                "image_stamp_age_s": 0.114188579,
+                "last_image_result": "accepted",
+                "parameters_match": true,
+                "restart_barrier_ns": 0
+              },
+              "contract_match": true,
+              "decoded_expected_frames": 0,
+              "receiver_rejections_total": 0
+            },
+            "x_m": null
+          }
+        ],
+        "decision_fusion": {},
+        "detector_quality": "actual fresh ALVAR pose and CameraInfo only; corners/reprojection/exposure not available",
+        "error_deg": null,
+        "events": [],
+        "expected_id": 1,
+        "forward_m": null,
+        "fresh_target_detected": false,
+        "heading_aligned": false,
+        "heading_unknown_after_turn": true,
+        "magnetic": {
+          "reason": "no reliable visual alignment",
+          "status": "not_updated"
+        },
+        "motion_prediction": {
+          "action": "single_micro_left",
+          "adaptive_interval_verified": true,
+          "budget_delta_deg": -20.0,
+          "evidence": "adaptive_micro_prior",
+          "lower_abs_deg": 5.0,
+          "observation_time_unchanged": 582.5099907199999,
+          "physical_upper_bound_verified": false,
+          "predicted_delta_deg": -10,
+          "predicted_error_deg": 9.901858775853725,
+          "predicted_only": true,
+          "rejected": {
+            "single_micro_right": "wrong_direction"
+          },
+          "sample_count": 0,
+          "status": "selected",
+          "upper_abs_deg": 20.0,
+          "worst_predicted_residual_deg": 14.901858775853725
+        },
+        "observation_windows": 1,
+        "observed_turn_deviation": {
+          "action": "single_micro_left",
+          "learning_used": false,
+          "magnetic_delta_deg": -26.999999999999943
+        },
+        "physical_pose_confirmed": false,
+        "pose_accepted": false,
+        "position_controlled": false,
+        "position_note": "x/y diagnostics only; no R3 lateral gain, no center/y=.60H target assumed",
+        "post_turn_recheck": {
+          "camera_info": {
+            "can_reobserve": false,
+            "detector_corners_available": false,
+            "exposure_time_verified": false,
+            "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+            "frame_id": "chest_usb_cam",
+            "height": 480,
+            "publisher": "/usb_cam_chest",
+            "ready": true,
+            "reason": "actual CameraInfo matches verified source, frame and calibration",
+            "reprojection_residual_available": false,
+            "use_raw_chest_distortion": false,
+            "width": 640
+          },
+          "correction_actions": 0,
+          "correction_executed": false,
+          "events": [],
+          "expected_id": 1,
+          "fresh_target_detected": false,
+          "heading_aligned": false,
+          "magnetic": {
+            "reason": "passive Tag heading after magnetic data loss",
+            "status": "not_updated"
+          },
+          "observation_windows": 2,
+          "physical_pose_confirmed": false,
+          "pose_accepted": false,
+          "position_controlled": false,
+          "ready_for_obstacle": false,
+          "reason": "no fresh verified Tag heading",
+          "scan": {
+            "after_ns": 1794234868941847085,
+            "camera_healthy": true,
+            "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+            "contract_match": true,
+            "decoded_expected_frames": null,
+            "expected_id": 1,
+            "ids": [],
+            "now_ns": 1794234869632403612,
+            "observations": [],
+            "observed_ids": [],
+            "pose_usable": false,
+            "position_usable": false,
+            "samples": 0,
+            "status": "no_tag"
+          },
+          "scan_attempted": true,
+          "search_actions": 0,
+          "status": "partial",
+          "visual_only": true
+        },
+        "prediction_update": {
+          "observed_error_deg": -7.098141224146218,
+          "predicted_error_deg": 9.901858775853725,
+          "prediction_not_new_sample": true,
+          "source": "fresh_magnetic_relative_to_last_verified_visual"
+        },
+        "ready_for_obstacle": false,
+        "reason": "no fresh verified Tag heading",
+        "reason_zh": "入口转向后仍未取得可信的新位姿，已记录复测结果。",
+        "route_pose": {
+          "body_forward_in_tag_forward": null,
+          "body_right_in_tag_right": null,
+          "departure_axis": "forward",
+          "direction": "outbound",
+          "forward_m": null,
+          "forward_status": "unavailable",
+          "pose_template": {
+            "camera": {
+              "fingerprint": "f83ce7488208d024553500ffc0c5abf0a231eca37b70f874ccaf9228e43b9252",
+              "frame": "chest_usb_cam",
+              "size_px": [
+                640,
+                480
+              ],
+              "topic": "/usb_cam_chest/image_raw"
+            },
+            "diagnostic_only": true,
+            "image": "20261123_000428_811977_r3_entrance_reference.jpg",
+            "load": "single",
+            "reference_tag_id": 1,
+            "tag_center_px": [
+              325,
+              344
+            ],
+            "taught_for_tag": true
+          },
+          "position_usable": false,
+          "reason": "same-load metric checkpoint calibration unavailable",
+          "status": "pose_unavailable",
+          "tag_id": 1,
+          "x_error_m": null,
+          "x_m": null,
+          "yaw_deg": null
+        },
+        "scan": {
+          "after_ns": 1794234868941847085,
+          "camera_healthy": true,
+          "confidence_semantics": "ALVAR per-observation confidence not established; fresh-frame and geometry checks only",
+          "contract_match": true,
+          "decoded_expected_frames": null,
+          "expected_id": 1,
+          "ids": [],
+          "now_ns": 1794234869632403612,
+          "observations": [],
+          "observed_ids": [],
+          "pose_usable": false,
+          "position_usable": false,
+          "samples": 0,
+          "status": "no_tag"
+        },
+        "scan_attempted": true,
+        "search_actions": 0,
+        "search_scope": "bounded stationary new-frame observations, not a physical sweep",
+        "status": "partial",
+        "tag_observation": {
+          "accepted_expected_frames": 0,
+          "camera_healthy": true,
+          "camera_window_status": {
+            "ar_after_barrier": true,
+            "ar_source_matches": true,
+            "ar_stamp_age_s": 0.220668468,
+            "image_after_barrier": true,
+            "image_callback_age_s": 0.09092637100002321,
+            "image_receipt_age_s": 0.09092637100002321,
+            "image_stamp_age_s": 0.114188579,
+            "last_image_result": "accepted",
+            "parameters_match": true,
+            "restart_barrier_ns": 0
+          },
+          "contract_match": true,
+          "decoded_expected_frames": 0,
+          "receiver_rejections_total": 0
+        },
+        "visual_micro": true,
+        "x_m": null
+      },
+      "observations": [],
+      "observed_ids": [],
+      "pixel_y_diagnostic": {
+        "body_commands": 0,
+        "camera_info": null,
+        "control_quality": "actual pixel corners and reprojection error are not supplied by this adapter",
+        "diagnostic_reasons": [
+          "ordinary target absent in main checkpoint; optional pixel reread skipped"
+        ],
+        "extra_observation": false,
+        "head_camera_fallback": false,
+        "image_header": null,
+        "ordinary_target_loss": true,
+        "reference": {
+          "active_image_bounds_xy_inclusive": [
+            2,
+            3,
+            801,
+            602
+          ],
+          "active_image_size": [
+            800,
+            600
+          ],
+          "bands_field_calibrated": false,
+          "bands_v_over_h": [
+            0.55,
+            0.65
+          ],
+          "camera_native_resolution_verified": false,
+          "diagnostic_only": true,
+          "load": "empty",
+          "manual_estimate_uncertainty_px": 5,
+          "near_code_center_v_px_approx": 360,
+          "near_code_vertical_extent_px_approx": [
+            332,
+            387
+          ],
+          "screenshot_size": [
+            805,
+            608
+          ],
+          "source": "user screenshot 2026-11-04, subsequently clarified as unloaded",
+          "target_id": null
+        },
+        "samples": [],
+        "status": "diagnostic_only"
+      },
+      "reason": "no fresh verified Tag heading",
+      "status": "timeout",
+      "summary_note": "位置为消息原始frame下的米；不是已验证相机坐标/机器人位置。方差小不等于标定或物理成功。",
+      "tag_position_summary": [],
+      "topic": "/chest/ar_pose_marker",
+      "type": "AR_TAG_ALVAR"
+    },
+    "stage": 3,
+    "startup_timing": {
+      "first_body": {
+        "action": "grab_double",
+        "protocol_completed_s": 9.820690863999971,
+        "submitted_s": 6.188132848000009
+      },
+      "first_route_action": {
+        "action": "grab_double",
+        "protocol_completed_s": 9.82069258699994,
+        "submitted_s": 6.188137680999944
+      },
+      "owner_prepare_s": 0.024645667000072535,
+      "preflight": {
+        "elapsed_s": 1.5773416470000257,
+        "overlap_s": 0.8445325180000509,
+        "probe_s": 1.5507329800000207,
+        "sensor_s": 0.8445325180000509
+      },
+      "preparation_calls": [
+        {
+          "action": "horizontal_pair_capability",
+          "returned_s": 0.5479627589999154,
+          "submitted_s": 0.06767996299993229
+        },
+        {
+          "action": "pickup_level_backward8_capability",
+          "returned_s": 1.0377744069999153,
+          "submitted_s": 0.6127776659999427
+        },
+        {
+          "action": "placement_strafe_capability",
+          "returned_s": 1.5286469430000125,
+          "submitted_s": 1.0963960550000138
+        },
+        {
+          "action": "begin",
+          "returned_s": 1.991579387999991,
+          "submitted_s": 1.6303818320000119
+        }
+      ]
+    },
+    "status": "stage3_trial_unconfirmed"
+  },
+  "schema": "r3.console.task-report.v1",
+  "summary_zh": {
+    "diagnostics": [
+      "Tag 1 最近一窗 · 检测器报出 0 帧 · 程序接受 0 帧",
+      "上位机启动耗时 · SSH 连接 0.72 秒 · 启动前状态核对 0.67 秒 · 发令至树莓派接收 0.36 秒",
+      "Tag 1 找码后仍未取得位姿，按预设步数走向 Tag 2。",
+      "连续后退 8 步 · 纠偏前 -1.00° · 未发转向 · 余差 -1.00°",
+      "中转区左跨第 1 组 · 跨后偏航 -9.00° · 已执行小右转 · 余差 -1.00°",
+      "中转区左跨第 2 组 · 跨后偏航 -4.00° · 未发转向",
+      "中转区左跨第 3 组 · 跨后偏航 -9.00° · 已执行小右转 · 余差 -1.00°",
+      "中转区左跨第 4 组 · 跨后偏航 +2.00° · 未发转向",
+      "Tag 2 提前读码 · 第 8 步 · 剩余直行 2 → 0 步 · 距码约 24.3 cm · 航向 +7.64°",
+      "Tag 2 已复用当前动作结束后的有效帧",
+      "Tag 1 → 2 · MCU 动作回执 8/8 个名义直行步",
+      "人工摆放区未确认方块数量 · 已执行默认双抱，实物件数待确认",
+      "Tag 2 距码约 24.3 cm · Tag 2 measured lateral position is outside the corridor departure range",
+      "入口扫码 · 入口转向后仍未取得可信的新位姿，已记录复测结果。",
+      "最近航向诊断 · 侧跨后航向 · 纠偏前 +18.00° · execution disabled, unsafe, capture freshness unverified, or calibration/load unavailable"
+    ],
+    "reason": "Tag 2 横偏超出通道范围，尚未确认侧跨余量。"
+  }
+}
