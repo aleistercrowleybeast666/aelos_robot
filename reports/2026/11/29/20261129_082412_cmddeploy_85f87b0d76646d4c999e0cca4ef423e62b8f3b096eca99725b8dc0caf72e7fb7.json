@@ -1,0 +1,13 @@
+{
+  "after_update": false,
+  "command": "deploy",
+  "received_at": "2026-11-29T08:24:12.968+08:00",
+  "result": {
+    "backup": "/home/lemon/.aelos_auto_r3_python.r3-48cc61b7061a41ee9fb14753184cd304/app",
+    "id": "48cc61b7061a41ee9fb14753184cd304",
+    "owner_reloaded": true,
+    "path": "/home/lemon/aelos_auto_r3_python",
+    "status": "deployed"
+  },
+  "schema": "r3.console.task-report.v1"
+}
