@@ -6,7 +6,7 @@ import math
 
 from checkpoint_alignment import (Checkpoint_AlignEmptyMarker as ReturnTrial_AlignEmptyMarker,
                                   Checkpoint_AlignEmptyDeparture,
-                                  Checkpoint_EmptyDepartureConflict, Checkpoint_EmptyBlankTime,
+                                  Checkpoint_EmptyDepartureConflict, Checkpoint_EmptyBlankTime, Checkpoint_EmptyBlankCurrent,
                                   Checkpoint_MeasureEmptyMarker as _empty_marker_geometry,
                                   Checkpoint_EmptyMarkerCurrent as _empty_marker_current,
                                   Checkpoint_EmptyTurnAction, EMPTY_VISUAL_TURN_TRIGGER_DEG)
@@ -828,7 +828,7 @@ def _stage_handoff_strafe(robot, nav, view, result, minimum):
             robot.check()
             if (robot.load_kind != 'empty' or robot.last_action_completed_ros_ns != before
                     or (pose and not _empty_marker_current(robot,nav,1,pose['latest_stamp_ns']))
-                    or (not pose and not 0 <= nav.io.ros_now_ns()-blank_time <= nav.cfg['max_age_s']*1e9)):
+                    or (not pose and not Checkpoint_EmptyBlankCurrent(robot, nav, blank_time))):
                 raise _ReturnStanceExpired()
         try:
             robot.finite('empty_backward2',configured=True,checkpoint_follows=True,before_dispatch=verify)

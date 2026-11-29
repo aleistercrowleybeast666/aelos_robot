@@ -4163,7 +4163,7 @@ def _tag5_lost_gate_retreat(robot, leg):
             and sum(strides.get(op, 0) for op in actions) == sum(step['repeat'] for step in planned))
 
 
-def _tag5_heading_clearance(robot, nav, plan, settings):
+def _tag5_heading_clearance(robot, nav, plan, settings, *, full_after_slip=False):
     """Find a one-step move toward the gate center with clearance for a later turn."""
     bounds = plan.get('lateral_bounds_m')
     depth = plan.get('depth_bounds_m')
@@ -4183,8 +4183,9 @@ def _tag5_heading_clearance(robot, nav, plan, settings):
         return None
     small_ready = (not getattr(robot, 'magnetic_route_only', False)
                    and getattr(robot.backend, 'small_strafe_ready', lambda: False)())
-    moves = [(side, _LARGE_STRAFE_TRAVEL_UPPER_M, _TAG5_OUTSIDE_SIDE_DEPTH_M)]
-    if small_ready:
+    travel = _RECOVERY_STRAFE_UPPER_M if full_after_slip else _LARGE_STRAFE_TRAVEL_UPPER_M
+    moves = [(side, travel, _TAG5_OUTSIDE_SIDE_DEPTH_M)]
+    if small_ready and not full_after_slip:
         moves.insert(0, (SMALL_SIDE_ACTIONS[side], Cmd0Motion_SmallStrafeProfile(robot.backend)[1],
                          _TAG5_TIGHT_SIDE_DEPTH_M))
     measured = _tag5_has_heading_bounds(plan)
@@ -4199,6 +4200,24 @@ def _tag5_heading_clearance(robot, nav, plan, settings):
                 and sweep_near >= floor and sweep_far <= window[1]):
             return action
     return None
+
+
+def _tag5_full_after_stalled_clearance(robot, nav, plan, settings, alignment):
+    clearance = alignment.get('heading_clearance') or {}
+    measurements = alignment.get('small_strafe_measurements') or []
+    if (not measurements or 'heading_clearance_recovery' in alignment or not plan.get('lateral_recovery_allowed')
+            or not _tag5_has_heading_bounds(plan)):
+        return None
+    measured = measurements[-1]
+    inward = measured.get('observed_inward_bounds_m')
+    if (not inward or inward[1] >= .001 or measured['before_stamp_ns'] != clearance.get('before_stamp_ns')
+            or measured.get('after_stamp_ns') != plan['latest_stamp_ns']
+            or measured['completed_ros_ns'] != robot.last_action_completed_ros_ns):
+        return None
+    # The yaw can preclude a projected straight even when a side step has room.
+    # Check a full stride in the same direction against this stance's wall and center.
+    full = _tag5_heading_clearance(robot, nav, plan, settings, full_after_slip=True)
+    return full if SMALL_SIDE_ACTIONS.get(full) == measured['operation'] else None
 
 
 def _tag5_unseen_left_step(robot, settings, alignment, plan):
@@ -4386,12 +4405,23 @@ def _align_tag5_entry(robot, nav, profile, settings, checkpoint, alignment, *,
             if operation is not None and robot.count + reserve + 1 > robot.cfg['max_body_macros_per_journey']:
                 operation = None
                 plan['reason'] = 'Tag 5 side adjustment budget exhausted'
+        retreat_first = wall_retreat or (operation is None and retreat_available and _tag5_retreat_clearance(
+            plan, settings, stalled_small_step=stalled_small_step,
+            competition=robot.cfg.get('route_steps', {}).get('continue_estimated_route') is True))
+        if (operation is None and not retreat_first and last_side and last_side[0] in ineffective
+                and robot.count + reserve + 2 <= robot.cfg['max_body_macros_per_journey']):
+            full = _tag5_full_after_stalled_clearance(robot, nav, plan, settings, alignment)
+            if full is not None and full not in ineffective:
+                recovery_from, operation = last_side[0], full
+                alignment['heading_clearance_recovery'] = {'operation': full, 'before_heading_deg': plan['heading_deg'],
+                    'reason_zh': '小跨让位后横偏未减小，新站姿有同向大跨余量，补一大跨再扫码转正。'}
         if operation is not None and not wall_retreat:
             if operation == clearance:
                 label = '左跨' if '_left' in operation else '右跨'
                 reason = f"Tag 5 航向 {plan['heading_deg']:+.1f}° · 先{label}一步让位，再用新帧纠偏。"
                 _report_progress(robot, 'cmd0_tag5_entry_wait', 5, 5, reason_zh=reason)
                 alignment['heading_clearance'] = {'operation': operation, 'reason_zh': reason,
+                                                  'before_stamp_ns': plan.get('latest_stamp_ns'),
                                                   'before_heading_deg': plan['heading_deg'],
                                                   'before_lateral_m': plan['lateral_error_m']}
             dispatched = operation if clearance or ineffective else _tag5_group_centering(robot, nav, settings, plan, operation)
@@ -4411,9 +4441,7 @@ def _align_tag5_entry(robot, nav, profile, settings, checkpoint, alignment, *,
                     plan['side_recovery_operation'] = operation
             last_side = operation, error, plan
             idle_windows = 0
-        elif wall_retreat or (retreat_available
-              and _tag5_retreat_clearance(plan,settings,stalled_small_step=stalled_small_step,
-                    competition=robot.cfg.get('route_steps', {}).get('continue_estimated_route') is True)):
+        elif retreat_first:
             retreat = {'operation':'cmd0_carry_backward2','completed_steps':0,
                        'corrects_entry_depth': bool(plan.get('near_entry_depth_confirmed')),
                        'reason_zh':'Tag 5 门前纠偏余量不足，先退两步拉开距离，再用新位姿对门。'}

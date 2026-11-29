@@ -25,6 +25,7 @@ _TAG1_FORWARD_TRIAL_OFFSETS = (-2, 2, 4, 5)
 _TAG1_STANCE_REFERENCE_MAX_NS = 5_000_000_000
 TAG1_CLEARANCE_YAW_DEG = 20.
 _TAG1_CLEARANCE_SIDE_M = .10
+_TAG1_SMALL_SIDE_M = .08
 _TAG1_CLEARANCE_STRIDE_UPPER_M = .10
 _TAG1_CLEARANCE_DEPTH_M = (.11, .45)
 _TAG1_CLEARANCE_EDGE_MARGIN_M = .01
@@ -284,6 +285,28 @@ def _tag1_observe_after_recovery(robot, nav, goal, recovery):
     return alignment
 
 
+def _tag1_wider_step_after_stall(before, after, small_operation, yaw_limit):
+    if (min(before['samples'], after['samples']) < 3 or after['latest_stamp_ns'] <= before['latest_stamp_ns']
+            or after['max_abs_heading_deg'] > yaw_limit):
+        return None
+    near, far = after['distance_bounds_m']
+    if not _TAG1_CLEARANCE_DEPTH_M[0] <= near <= far <= _TAG1_CLEARANCE_DEPTH_M[1]:
+        return None
+    left, right = after['lateral_bounds_m']
+    old_left, old_right = before['lateral_bounds_m']
+    # Both window centers must still be within the other window's measured spread.
+    if not (old_left <= (left+right)/2 <= old_right and left <= (old_left+old_right)/2 <= right):
+        return None
+    wide = _tag1_clearance_strafe(after, lateral_limit=_TAG1_SMALL_SIDE_M)
+    if wide is None or SMALL_SIDE_ACTIONS[wide] != small_operation:
+        return None
+    # With full travel the feet may pass center, but must still finish closer
+    # than the nearest measured starting offset and within the opposite margin.
+    nearest = min(abs(left), abs(right))
+    overshoot = max(0., _TAG1_CLEARANCE_STRIDE_UPPER_M-nearest)
+    return wide if overshoot < min(nearest, _TAG1_SMALL_SIDE_M) else None
+
+
 def _tag1_center_departure(robot, nav, goal, alignment, result, reserved_actions):
     side = getattr(robot, 'corridor_side_action', None)
     fingerprint = (alignment.get('camera_info') or {}).get('fingerprint')
@@ -296,7 +319,7 @@ def _tag1_center_departure(robot, nav, goal, alignment, result, reserved_actions
     operation = _tag1_clearance_strafe(geometry)
     if operation is None and getattr(robot.backend, 'small_strafe_ready', lambda: False)():
         _, stride = Cmd0Motion_SmallStrafeProfile(robot.backend)
-        small = _tag1_clearance_strafe(geometry, lateral_limit=.08, stride_upper=stride)
+        small = _tag1_clearance_strafe(geometry, lateral_limit=_TAG1_SMALL_SIDE_M, stride_upper=stride)
         if small:
             operation = SMALL_SIDE_ACTIONS[small]
     if not operation or robot.count + reserved_actions + 1 > robot.cfg['max_body_macros_per_journey']:
@@ -309,14 +332,27 @@ def _tag1_center_departure(robot, nav, goal, alignment, result, reserved_actions
                 'before_lateral_bounds_m': geometry['lateral_bounds_m'],
                 'operation': operation, 'reobservations': []}
     result['tag1_lateral_recovery'] = recovery
-    side(operation)
-    current = _tag1_observe_after_recovery(robot, nav, goal, recovery)
-    if current is None or (current.get('camera_info') or {}).get('fingerprint') != fingerprint:
-        recovery['stance_unconfirmed'] = True
-        return None
-    updated = _tag1_recovery_geometry(robot, nav, current['scan'])
-    if updated is not None:
+    for attempt in range(2):
+        side(operation)
+        current = _tag1_observe_after_recovery(robot, nav, goal, recovery)
+        if current is None or (current.get('camera_info') or {}).get('fingerprint') != fingerprint:
+            recovery['stance_unconfirmed'] = True
+            return None
+        updated = _tag1_recovery_geometry(robot, nav, current['scan'])
+        if updated is None:
+            return current
         recovery['after_lateral_bounds_m'] = updated['lateral_bounds_m']
+        yaw_limit = nav.cfg['visual_micro']['deadband_deg']
+        if attempt or operation not in SMALL_SIDE_ACTIONS.values() or abs(current['error_deg']) > yaw_limit:
+            break
+        wider = _tag1_wider_step_after_stall(geometry, updated, operation, yaw_limit)
+        if (wider is None or robot.count + reserved_actions + 1 > robot.cfg['max_body_macros_per_journey']
+                or not live(updated['latest_stamp_ns'])):
+            return current
+        robot.check()
+        recovery.update(after_small_lateral_bounds_m=updated['lateral_bounds_m'], wider_operation=wider,
+                        reason_zh='Tag 1 小跨后仍在原侧，横偏未见可分辨的改善，按新位姿补一次大跨并重扫。')
+        operation = wider
     return current
 
 

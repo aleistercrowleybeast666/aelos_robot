@@ -3,7 +3,7 @@ import math
 from enum import Enum
 
 from checkpoint_errors import VisualCamera_GetFreshnessCheck, VisualCamera_IsFresh
-from checkpoint_scan import Checkpoint_Observe, CheckpointScanResult
+from checkpoint_scan import Checkpoint_Observe, Checkpoint_OptionalScanTime, CheckpointScanResult
 from heading_guard import MagneticDataUnavailable, MagneticLoss_IsRecoverable
 from nav_observation import wrap
 from route_pose import RoutePose_PartialCheckpointGeometry
@@ -666,7 +666,7 @@ def _empty_departure_move_after_blanks(robot, nav, report, current, first_blank,
     def verify():
         robot.check()
         if (robot.load_kind != 'empty' or robot.last_action_completed_ros_ns != settled_at
-                or not 0 <= nav.io.ros_now_ns() - current['scan']['now_ns'] <= nav.cfg['max_age_s']*1e9):
+                or not Checkpoint_EmptyBlankCurrent(robot, nav, current['scan']['now_ns'])):
             raise _EmptyMarkerExpired()
     try:
         robot.finite(action, configured=True, checkpoint_follows=True, before_dispatch=verify)
@@ -686,6 +686,11 @@ def _empty_departure_rescan(robot, nav, leg, *, reuse_cache=True, collect_partia
     leg.update(scan=current.get('scan'), camera_info=current.get('camera_info') or {},
                detected=current['detected'])
     return current
+
+
+def Checkpoint_EmptyBlankCurrent(robot, nav, blank_time):
+    now = Checkpoint_OptionalScanTime(nav.io, robot.check)
+    return now is not None and 0 <= now - blank_time <= nav.cfg['max_age_s'] * 1e9
 
 
 def Checkpoint_EmptyBlankTime(nav, current, stance):
